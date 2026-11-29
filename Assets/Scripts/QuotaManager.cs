@@ -19,8 +19,6 @@ public class QuotaManager : MonoBehaviour
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _timeWarningText;
-    [SerializeField] private TMP_Text _quotaText;
-    [SerializeField] private TMP_Text _roundText;
     [SerializeField] private TMP_Text _canisterText;
     [SerializeField] private TMP_Text _nextRoundText;
     [Header("Label Animations")]
@@ -59,6 +57,7 @@ public class QuotaManager : MonoBehaviour
     private int _quota;
     private int _round = 1;
     private bool _running;
+    private bool _quotaMet;
     private bool _timeWarningPlaying; //prevents warning SFX from being spammed
     private string _previousCanister;
     private string _extra;
@@ -103,15 +102,13 @@ public class QuotaManager : MonoBehaviour
             return;
         }
         //
-
         // canisters quota
         // 
-        /* Only have this if the round should end if Quotas are reached. 
         if (_resource.Get(_canister) >= _quota)
         {
-            Resolve();
+            _quotaMet = true; //bool exists so QUOTA MET! label shows up on quota label
             return;
-        }*/
+        }
         RefreshUI();
     }
 
@@ -171,6 +168,7 @@ public class QuotaManager : MonoBehaviour
         if(total >= _quota)
         {
             // QUOTA MET!
+            _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
             float overshoot = (total - _quota) / (float)_quota;
             float growth = 0.8f;
             float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
@@ -179,6 +177,7 @@ public class QuotaManager : MonoBehaviour
             _resource.Add(_canister, -total);
             _quota = Mathf.RoundToInt(_quota * (1f + growth));
             _round++;
+            _quotaMet = false;
             CheckRoundPoolChanges();
             _currentRoundTime = Mathf.Min(_currentRoundTime + _timePerRound, _maxRoundTime);
             StartCoroutine(Intermission(reward));
@@ -232,10 +231,10 @@ public class QuotaManager : MonoBehaviour
             int t = Mathf.CeilToInt(Mathf.Max(_timeLeft, 0f));
             _timerText.text = $"<b>{t / 60}:{t % 60:00}</b>";
         }
-        if (_roundText) _roundText.text = $"<b>Round #{_round}:</b>";
         if (_canisterText)
         {
-            _canisterText.text = $"{_resource.Get(_canister)}";
+            if (!_quotaMet) _canisterText.text = $"<b>Round #{_round}:</b> {_resource.Get(_canister)} / {_quota}";
+            else _canisterText.text = $"<b>Round #{_round}:</b> {_resource.Get(_canister)} / {_quota}\nQUOTA MET!";
             if (_previousCanister != _canisterText.text)
             {
                 Tween.PunchScale(_canisterText.transform, _quotaAnimation);
@@ -243,7 +242,6 @@ public class QuotaManager : MonoBehaviour
             }
             _previousCanister = _canisterText.text;
         }
-        if (_quotaText) _quotaText.text = $"/ {_quota}";
     }
 
     private IEnumerator Intermission(int reward)
