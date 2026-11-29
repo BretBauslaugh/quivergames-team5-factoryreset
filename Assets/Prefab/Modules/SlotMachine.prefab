@@ -33,7 +33,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 526785320495084880}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4520434663982429311
@@ -51,7 +52,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 125711113443891216}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -128,6 +129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildingInstance
   _data: {fileID: 11400000, guid: 15e2859f707d87c4baf5ef1ff81d66ac, type: 2}
   _resources: {fileID: 11400000, guid: ff5d5703e3f67aa4886368787cbc2d70, type: 2}
+  _coinResource: {fileID: 0}
 --- !u!114 &6219963640004418006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141,7 +143,81 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotMachine
   _resources: {fileID: 11400000, guid: ff5d5703e3f67aa4886368787cbc2d70, type: 2}
-  _failLoss:
-  - Type: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
-    Amount: 50
-  _chance: 0.1
+--- !u!1001 &2290065458522434164
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8078439213480845745}
+    m_Modifications:
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589923953202113053, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+      propertyPath: m_Name
+      value: SlotMachine_Rig
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+--- !u!4 &526785320495084880 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1767792680057757476, guid: fa27e2f91a1504c3a894bb51481abf66, type: 3}
+  m_PrefabInstance: {fileID: 2290065458522434164}
+  m_PrefabAsset: {fileID: 0}
