@@ -16,17 +16,19 @@ MonoBehaviour:
   Description: 
   structureIcon: {fileID: 0}
   Cost: []
-  prefab: {fileID: 0}
+  prefab: {fileID: 2035708025594728392, guid: b93facbf7a587be4596cc383957baf7e, type: 3}
   Event:
-    Enabled: 0
+    Enabled: 21
     LookAtResource: {fileID: 0}
     Time: 1
-    MinTime: 1
-    MaxTime: 1
+    MinTime: 15
+    MaxTime: 15
     MinValue: 1
     MaxValue: 1
     PressNeeded: 1
-    Reward: []
+    Reward:
+    - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
+      Amount: -1
     FailLost: []
     Chance: 0.1
     Divider: 1
@@ -64,5 +66,7 @@ MonoBehaviour:
         Data3: 0
         Data4: 0
       Path: 
-  Production: []
-  GeneratePeriod: 0
+  Production:
+  - Type: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
+    Amount: 25
+  GeneratePeriod: 10

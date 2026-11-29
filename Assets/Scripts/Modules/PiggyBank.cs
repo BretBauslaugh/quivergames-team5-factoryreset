@@ -5,10 +5,10 @@ using System.Collections;
 
 public class PiggyBank : TimeModule
 {
+
     [Header("UI")]
     [SerializeField] GameObject _ui;
     [SerializeField] private TMP_Text _labelText;
-    [SerializeField] private TMP_Text _timeText;
     [SerializeField] private Image _image;
 
     public bool EventActive => _qteActive;
@@ -21,7 +21,7 @@ public class PiggyBank : TimeModule
     private Camera _cam;
     private bool _success;    
     private int _counter;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     protected override void Start()
     {
         base.Start();
@@ -29,6 +29,7 @@ public class PiggyBank : TimeModule
         _uiData = Building.Data.UI;
         _sfx = Building.Data.Sfx;
         
+        _counter = _event.MinValue;
 
         _ui.SetActive(false);
         _cam = Camera.main;
@@ -49,25 +50,21 @@ public class PiggyBank : TimeModule
     private IEnumerator RunQTE()
     {
         _image.color = Color.white;
-        _pressed = 0;
         _qteActive = true;
         _ui.SetActive(true);
 
-        float time = _event.Time;
-        while (time > 0f && _pressed < _event.PressNeeded)
+        //float time = _event.Time;
+        while (_qteActive)
         {
-            time -= Time.deltaTime;
+            //time -= Time.deltaTime;
 
             _ui.transform.position = _cam.WorldToScreenPoint(transform.position) + (Vector3)_uiData.ScreenOffset;
 
-            _labelText.text = $"PRESS {_pressed}/{_event.PressNeeded}";
-            _timeText.text = $"({Mathf.CeilToInt(time)}s)";
+            _labelText.text = _uiData.Prompt;
             yield return null;
 
         }
-        _counter += Mathf.Min(_pressed, _event.PressNeeded);
-        _qteActive = false;
-        _labelText.text = $"PRESS {_pressed}/{_event.PressNeeded}";
+        _qteActive = false;        
         yield return new WaitForSeconds(_uiData.UIShowTime);
         _ui.SetActive(false);
     }
@@ -78,7 +75,11 @@ public class PiggyBank : TimeModule
         if (_qteActive)
         {
             _counter++;
+            Building.PayOut(_event.Reward);
+
         }
+        Debug.Log(_counter);
+        _qteActive = false;
     }
 
     protected override void OnTick()
@@ -87,8 +88,8 @@ public class PiggyBank : TimeModule
         {
             Building.PayOut(r.Type, r.Amount * _counter);
         }
-        Building.CountProduction();
-        if (_counter > 0) _counter--;
+        Building.CountProduction(); 
+        Debug.Log(_counter);
 
     }
 
