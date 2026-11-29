@@ -63,6 +63,15 @@ public class QuotaManager : MonoBehaviour
     private string _previousCanister;
     private string _extra;
 
+    private float _addedTime;
+
+    public static QuotaManager Instance { get; private set; }
+
+    void Awake()
+    {
+        Instance = this;
+    }
+
     void Start()
     {
         _timeTickingInstance = RuntimeManager.CreateInstance(timeTickingSfx);
@@ -254,7 +263,7 @@ public class QuotaManager : MonoBehaviour
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
         Time.timeScale = 1f;
         _scrappyAnimator.SetBool("Happy", false);
-        _timeLeft = _currentRoundTime;
+        _timeLeft = _currentRoundTime + Mathf.Max(_addedTime, 0f);      //edit to add time from Time Dialator
         _running = true;
     }
 
@@ -272,5 +281,17 @@ public class QuotaManager : MonoBehaviour
 
     public void AddCoins(int i){
         _resource.Add(_coin, i);
+    }
+
+    public void AddTime(float time)
+    {
+        if (time <= 0f) return;
+        _addedTime += time;
+    }
+
+    public void RemoveTime(float time)
+    {
+        if (time <= 0f) return;
+        _addedTime -= time;
     }
 }
