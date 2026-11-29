@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
+using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class QuotaManager : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private Shop _shop;
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
+    [SerializeField] private TMP_Text _timeWarningText;
     [SerializeField] private TMP_Text _quotaText;
     [SerializeField] private TMP_Text _roundText;
     [SerializeField] private TMP_Text _canisterText;
@@ -41,21 +43,29 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private float _maxCoinMultiplier = 3f;
     [SerializeField] private float _timePerRound = 15f;
     [SerializeField] private float _maxRoundTime = 300f;
+    [SerializeField] private float firstWarning = 30f;
+    [SerializeField] private float secondWarning = 10f;
     [Header("FMOD")]
     [SerializeField] private EventReference canisterCollectSfx;
     [SerializeField] private EventReference quotaMetSfx;
-
+    [SerializeField] private EventReference timeTickingSfx;
+    [SerializeField] private EventReference firstWarningSfx;
+    [SerializeField] private EventReference secondWarningSfx; 
+    
+    private EventInstance _timeTickingInstance; //declares instance for time ticking warning sfx so it would be played later in CheckTimeForWarnings()
     private float _timeLeft;
     private float _currentRoundTime;
     private float _timeChanged;
     private int _quota;
     private int _round = 1;
     private bool _running;
+    private bool _timeWarningPlaying; //prevents warning SFX from being spammed
     private string _previousCanister;
     private string _extra;
 
     void Start()
     {
+        _timeTickingInstance = RuntimeManager.CreateInstance(timeTickingSfx);
         Time.timeScale = 1f;
         _quota = _startQuota;
         _currentRoundTime = _roundTime;
@@ -64,6 +74,7 @@ public class QuotaManager : MonoBehaviour
         if (_gameOverPanel) _gameOverPanel.SetActive(false);
         if (_victoryPanel) _victoryPanel.SetActive(false);
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
+        if (_timeWarningText) _timeWarningText.text = ""; //makes sure warning text is blank at start
         _previousCanister = $"{_resource.Get(_canister)}";
         RefreshUI();
         _scrappyAnimator.SetBool("Happy", false);
@@ -75,8 +86,9 @@ public class QuotaManager : MonoBehaviour
         if (!_running) return;
         //_timeLeft = _timeChanged;
         _timeLeft -= Time.deltaTime;
+        CheckTimeForWarnings();
         //Tween.PunchScale(_timerText.transform, _timerAnimation);
-        if (_timeLeft <= 0f) 
+        if (_timeLeft <= -1f) 
         { 
             Resolve();
             return;
@@ -94,11 +106,62 @@ public class QuotaManager : MonoBehaviour
         RefreshUI();
     }
 
+        // WARNING TIMES AND TIME TICKING SFX
+    void CheckTimeForWarnings() //checking _timeLeft if it passes the warning. this function will also play the time ticking sfx.
+    {
+        int time = (int)_timeLeft;
+        if (time == firstWarning - 1)
+        {
+            if (!_timeWarningPlaying) Playsfx(firstWarningSfx);
+            _timeWarningPlaying = true;
+            _timeWarningText.text = $"{firstWarning} seconds left!";
+            TimeTickingSFX(0);
+            StartCoroutine(removeWarning(2));
+        }
+
+        if (time == secondWarning - 1)
+        {
+            if (!_timeWarningPlaying) Playsfx(secondWarningSfx);
+            _timeWarningPlaying = true;
+            _timeWarningText.text = $"{secondWarning} seconds left!";
+            TimeTickingSFX(1);
+            StartCoroutine(removeWarning(2));
+        }
+    }
+
+    IEnumerator removeWarning(int time) //simple coroutine to disable warning label from above
+    {
+        yield return new WaitForSeconds(time);
+        _timeWarningText.text = "";
+        _timeWarningPlaying = false;
+    }
+
+    private void TimeTickingSFX(int value) //separate function because time ticking uses PARAMETERS. integer required to set value for parameter.
+    {
+        //if (instancePlaying(_timeTickingInstance)) _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
+        _timeTickingInstance.setParameterByName("Urgent", value);
+        if (!instancePlaying(_timeTickingInstance)) _timeTickingInstance.start();
+    }
+
+    public void PauseTimeTickingSFX(bool isPaused) //this public function exists so the pause screen can toggle the instance when someone pauses/unpauses the game. 
+    {
+        _timeTickingInstance.setPaused(isPaused);
+    }
+
+    bool instancePlaying(EventInstance instance)
+    {
+        PLAYBACK_STATE state;
+        instance.getPlaybackState(out state);
+        return state != PLAYBACK_STATE.STOPPED;
+    }
+    // 
+
     private void Resolve()
     {
         int total = _resource.Get(_canister);
         if(total >= _quota)
         {
+            // QUOTA MET!
             float overshoot = (total - _quota) / (float)_quota;
             float growth = 0.8f;
             float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
@@ -113,9 +176,11 @@ public class QuotaManager : MonoBehaviour
         }
         else
         {
+            // GAME OVER
             _running = false;
             _timeLeft = 0f;
             Time.timeScale = 0f;
+            _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
             if (_gameOverPanel) _gameOverPanel.SetActive(true);
         }
     }
