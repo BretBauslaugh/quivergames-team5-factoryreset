@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3438965467528161018}
   m_Layer: 7
   m_Name: SavingsAccountModule
-  m_TagString: Untagged
+  m_TagString: Module
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -128,6 +128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildingInstance
   _data: {fileID: 11400000, guid: 4a008359b80122f45a41c50774d9c0b0, type: 2}
   _resources: {fileID: 11400000, guid: ff5d5703e3f67aa4886368787cbc2d70, type: 2}
+  _coinResource: {fileID: 0}
 --- !u!114 &3438965467528161018
 MonoBehaviour:
   m_ObjectHideFlags: 0

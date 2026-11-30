@@ -395,7 +395,7 @@ GameObject:
   - component: {fileID: 3015299226892294633}
   m_Layer: 7
   m_Name: ReactionButton
-  m_TagString: Untagged
+  m_TagString: Module
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

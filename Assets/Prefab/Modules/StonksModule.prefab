@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -1096558230316424663}
   m_Layer: 7
   m_Name: StonksModule
-  m_TagString: Untagged
+  m_TagString: Module
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -142,8 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7cab355c46a7894f9b826ca6ba599e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StonksModule
-  _baseBonus: 0.1
-  _bonusPerSuccess: 0.1
+  _growth: 0.1
   _wreckagePrefab: {fileID: 125711113443891216, guid: 78bd0e055f0177e48af326116ea177ae, type: 3}
 --- !u!1001 &1608224625217013493
 PrefabInstance:

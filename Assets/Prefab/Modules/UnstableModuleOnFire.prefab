@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5842111772823241907, guid: f4cce29c5f513954e854be289a6ff299, type: 3}
       propertyPath: m_Name
-      value: UnstableModule Variant
+      value: UnstableModuleOnFire
       objectReference: {fileID: 0}
     - target: {fileID: 7783006748520584084, guid: f4cce29c5f513954e854be289a6ff299, type: 3}
       propertyPath: m_LocalPosition.x
