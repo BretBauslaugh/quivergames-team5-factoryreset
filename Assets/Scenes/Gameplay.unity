@@ -6950,6 +6950,20 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4745467736930686251, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 205.5185
+      objectReference: {fileID: 0}
+    - target: {fileID: 5149124412157986798, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
+      propertyPath: m_text
+      value: 'Congratulations! you have met the quota for this round!
+
+        Collect
+        more canisters for even more coins!
+
+        The round will be over when
+        timer hits zero.'
+      objectReference: {fileID: 0}
     - target: {fileID: 7436329407480499391, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
       propertyPath: m_Pivot.x
       value: 0
