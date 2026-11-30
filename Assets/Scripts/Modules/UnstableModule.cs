@@ -110,7 +110,11 @@ public class UnstableModule : MonoBehaviour, IAutoPressable
     {
         //Explosion
         Playsfx(_sfx.Fail);
-        if(_event.DestroyOnFail) _building.TryDestroy(this.gameObject);
+        if(_event.DestroyOnFail)
+        {
+            _building.TryDestroy(this.gameObject);
+            Playsfx(_sfx.Explosion);
+        }
 
     }
 

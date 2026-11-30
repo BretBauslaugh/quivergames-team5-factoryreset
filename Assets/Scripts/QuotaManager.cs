@@ -16,11 +16,14 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private ResourceType _coin;
     [SerializeField] private Animator _scrappyAnimator;
     [SerializeField] private Shop _shop;
+    [SerializeField] private GameObject _ambience; //we need to reference the gameobject thats playing the ambience SFX so we can turn it off when the game is over
+    [SerializeField] private GameObject _pauseButton; //we need to reference the pause button gameobject because it needs to be disabled when its game over
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _timeWarningText;
     [SerializeField] private TMP_Text _canisterText;
     [SerializeField] private TMP_Text _nextRoundText;
+    [SerializeField] private TMP_Text _postGameDetails; //for game over screen
     [Header("Label Animations")]
     [SerializeField] private ShakeSettings _timerAnimation;
     [SerializeField] private ShakeSettings _quotaAnimation;
@@ -55,6 +58,7 @@ public class QuotaManager : MonoBehaviour
     private float _currentRoundTime;
     private float _timeChanged;
     private int _quota;
+    private int _totalCanisters; //counting all canisters to show the total at the game over screen
     private int _round = 1;
     private bool _running;
     private bool _quotaMet;
@@ -168,6 +172,7 @@ public class QuotaManager : MonoBehaviour
         if(total >= _quota)
         {
             // QUOTA MET!
+            _totalCanisters += _resource.Get(_canister); //adding current canisters to total
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
             float overshoot = (total - _quota) / (float)_quota;
             float growth = 0.8f;
@@ -185,11 +190,23 @@ public class QuotaManager : MonoBehaviour
         else
         {
             // GAME OVER
+            _totalCanisters += _resource.Get(_canister);  //adding current quota to total (including any quota made during the current round) 
             _running = false;
             _timeLeft = 0f;
             Time.timeScale = 0f;
+            _ambience.SetActive(false); //disables ambience gameobject, which would turn the sound off.
+            _pauseButton.SetActive(false); //disables pause button when game is over
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
             if (_gameOverPanel) _gameOverPanel.SetActive(true);
+            if (_postGameDetails)
+            {
+                if (_totalCanisters == 0)
+                {
+                    _postGameDetails.text = $"and you didn't even make any steam canisters!";
+                    return;
+                }
+                _postGameDetails.text = $"But hey, you got to Quota #{_round}\nand made {_totalCanisters} steam canisters!";
+            }
         }
     }
 
