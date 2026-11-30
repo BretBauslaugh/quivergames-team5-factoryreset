@@ -38,13 +38,6 @@ public class SelectionManager : MonoBehaviour
             hovered = hit;
             if (hovered != null) hovered.SetHovered(true);
         }
-
-        if(mouse.leftButton.wasPressedThisFrame && !overUI)
-        {
-            if (selected != null) selected.SetSelected(false);
-            selected = hovered;
-            if (selected != null) selected.SetSelected(true);
-        }
     }
 
     public void ClickSelect()
