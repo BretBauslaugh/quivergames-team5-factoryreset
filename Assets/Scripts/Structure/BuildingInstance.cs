@@ -19,7 +19,11 @@ public  class BuildingInstance : MonoBehaviour
     private static FloatingText _popupPrefab;
     private static GameObject _wreckagePrefab;
     private float _chargeMult = 1f;
+    private bool _exploded;
+
     public bool Charged { get; private set; }
+    public static event System.Action<BuildingInstance> ModuleExploded;
+
 
     protected virtual string ExtraInfo => "";
     protected virtual void Start()
@@ -117,6 +121,7 @@ public  class BuildingInstance : MonoBehaviour
     public void PayOut(ResourceType type, int amount)
     {
         if (type == null) return;
+        if(_exploded) return;
         int paid = amount;
         System.Collections.Generic.List<IPayoutListener> boosted = null;
 
@@ -195,6 +200,12 @@ public  class BuildingInstance : MonoBehaviour
 
     public void TryDestroy(GameObject moduleToDestory)  //Destroy stuff goes in here
     {
+        if(moduleToDestory.TryGetComponent(out BuildingInstance b) && !b._exploded)
+        {
+            b._exploded = true;
+            ModuleExploded?.Invoke(b);
+        }
+
         if (_wreckagePrefab == null) _wreckagePrefab = Resources.Load<GameObject>("Wreckage");
         if (_wreckagePrefab == null) return;
 
