@@ -13,12 +13,17 @@ namespace UI //Rider standard
         public void UpdateTutorial(int tutorialNum)
         {
             if (skipTutorial) return;
+            ClearTutorial();
+            tutorialObjects[tutorialNum].SetActive(true); //shows selected object
+            tutorialIndex = tutorialNum;
+        }
+
+        public void ClearTutorial()
+        {
             foreach (GameObject obj in tutorialObjects)
             {
                 obj.SetActive(false); //hides every tutorial object
-            }
-            tutorialObjects[tutorialNum].SetActive(true); //shows selected object
-            tutorialIndex = tutorialNum;
+            } 
         }
 
         public void SetSkipTutorialMode(bool skip) //so buttons can call Tutorial.cs to either skip the tutorial or re-enable it.

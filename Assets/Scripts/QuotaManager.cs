@@ -20,6 +20,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private GameObject _gameAudio; //we need to reference the gameobject thats playing Ambience and Music so we can turn it off when the game is over
     [SerializeField] private GameObject _pauseButton; //we need to reference the pause button gameobject because it needs to be disabled when its game over
     [SerializeField] private GameObject _quotaMetText; //gameobject is needed because of animation and SFX that would also need to be enabled. this is also the label that shows when quota is met before time ends
+    [SerializeField] private UI.Tutorial tutorial;
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _timeWarningText;
@@ -111,7 +112,11 @@ public class QuotaManager : MonoBehaviour
         //
         // canisters quota
         // 
-        if (_resource.Get(_canister) >= _quota && _quotaMetText) _quotaMetText.SetActive(true);
+        if (_resource.Get(_canister) >= _quota && _quotaMetText)
+        {
+            if (tutorial != null && tutorial.tutorialIndex == 2) tutorial.UpdateTutorial(3); //showing quota met for tutorial
+            _quotaMetText.SetActive(true);
+        }
         RefreshUI();
     }
 
@@ -171,7 +176,8 @@ public class QuotaManager : MonoBehaviour
         if(total >= _quota)
         {
             // QUOTA MET!
-            _totalCanisters += _resource.Get(_canister); //adding current canisters to total
+            if (tutorial != null)  tutorial.ClearTutorial(); //wipe out any remaining tutorial popups
+            _totalCanisters += _resource.Get(_canister); //adding current canisters to total for the game over screen
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
             float overshoot = (total - _quota) / (float)_quota;
             float growth = 0.8f;
