@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: SavingsAccount
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Savings Account
-  Description: 
+  Description: Makes Canisters equal to 10x amount of Coins you have, then increase
+    Coins amount by 10%
   structureIcon: {fileID: 21300000, guid: f59b9df1c0753d143b59b245c227181d, type: 3}
-  Cost: []
+  Cost:
+  - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
+    Amount: 5
   prefab: {fileID: 1560091533256440074, guid: 25bb770bc98a94f4ea45c079360bdf5e, type: 3}
   Event:
     Enabled: 388
@@ -58,6 +61,13 @@ MonoBehaviour:
         Data4: 0
       Path: 
     Press:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    Explosion:
       Guid:
         Data1: 0
         Data2: 0
