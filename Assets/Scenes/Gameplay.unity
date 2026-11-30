@@ -119,6 +119,73 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &18770588
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 18770589}
+  - component: {fileID: 18770590}
+  m_Layer: 5
+  m_Name: SelectSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &18770589
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18770588}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 205287228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 240, y: -121.84003}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &18770590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18770588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1047960259
+      Data2: 1340233700
+      Data3: -346854501
+      Data4: -549759159
+    Path: event:/SFX/SFX_Item_Hover
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1001 &27005556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -904,6 +971,73 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 112468953}
   m_CullTransparentMesh: 1
+--- !u!1 &171963431
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 171963432}
+  - component: {fileID: 171963433}
+  m_Layer: 5
+  m_Name: PressSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &171963432
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171963431}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 205287228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 240, y: -176.40002}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &171963433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171963431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -363384255
+      Data2: 1295256155
+      Data3: 1224137609
+      Data4: 1660629243
+    Path: event:/UI/UI_MenuButton_OnPress
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!114 &174619780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1066,6 +1200,7 @@ GameObject:
   - component: {fileID: 205287231}
   - component: {fileID: 205287230}
   - component: {fileID: 205287229}
+  - component: {fileID: 205287232}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -1085,6 +1220,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 18770589}
+  - {fileID: 171963432}
   - {fileID: 1148529626}
   m_Father: {fileID: 1266484823}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1149,6 +1286,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 171963433}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &205287230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1187,6 +1336,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 205287227}
   m_CullTransparentMesh: 1
+--- !u!114 &205287232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 205287227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 18770590}
+          m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &219273101
 GameObject:
   m_ObjectHideFlags: 0
@@ -2608,6 +2786,73 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 599013109}
   m_CullTransparentMesh: 1
+--- !u!1 &624510732
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 624510733}
+  - component: {fileID: 624510734}
+  m_Layer: 5
+  m_Name: PressSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &624510733
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624510732}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2117263867}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 240, y: -176.40002}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &624510734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624510732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -363384255
+      Data2: 1295256155
+      Data3: 1224137609
+      Data4: 1660629243
+    Path: event:/UI/UI_MenuButton_OnPress
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &675096603
 GameObject:
   m_ObjectHideFlags: 0
@@ -5130,6 +5375,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -647.7
       objectReference: {fileID: 0}
+    - target: {fileID: 4028052202866617236, guid: adca69ef333b6aa43b74c095b781c518, type: 3}
+      propertyPath: EventReference.Path
+      value: event:/UI/UI_MenuButton_OnPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 4028052202866617236, guid: adca69ef333b6aa43b74c095b781c518, type: 3}
+      propertyPath: EventReference.Guid.Data1
+      value: -363384255
+      objectReference: {fileID: 0}
+    - target: {fileID: 4028052202866617236, guid: adca69ef333b6aa43b74c095b781c518, type: 3}
+      propertyPath: EventReference.Guid.Data2
+      value: 1295256155
+      objectReference: {fileID: 0}
+    - target: {fileID: 4028052202866617236, guid: adca69ef333b6aa43b74c095b781c518, type: 3}
+      propertyPath: EventReference.Guid.Data3
+      value: 1224137609
+      objectReference: {fileID: 0}
+    - target: {fileID: 4028052202866617236, guid: adca69ef333b6aa43b74c095b781c518, type: 3}
+      propertyPath: EventReference.Guid.Data4
+      value: 1660629243
+      objectReference: {fileID: 0}
     - target: {fileID: 4064622823611090658, guid: adca69ef333b6aa43b74c095b781c518, type: 3}
       propertyPath: m_Name
       value: FR-OptionsPanel
@@ -6735,6 +7000,73 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_ActionId: 24908448-c609-4bc3-a128-ea258674378a
+--- !u!1 &1903728878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1903728879}
+  - component: {fileID: 1903728880}
+  m_Layer: 5
+  m_Name: SelectSound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1903728879
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903728878}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2117263867}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 240, y: -121.84003}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1903728880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903728878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1047960259
+      Data2: 1340233700
+      Data3: -346854501
+      Data4: -549759159
+    Path: event:/SFX/SFX_Item_Hover
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1909269198
 GameObject:
   m_ObjectHideFlags: 0
@@ -7267,6 +7599,7 @@ GameObject:
   - component: {fileID: 2117263870}
   - component: {fileID: 2117263869}
   - component: {fileID: 2117263868}
+  - component: {fileID: 2117263872}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -7286,6 +7619,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1903728879}
+  - {fileID: 624510733}
   - {fileID: 236388808}
   m_Father: {fileID: 1266484823}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7350,6 +7685,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 624510734}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 2117263868}
         m_TargetAssemblyTypeName: UIComponents.SceneHandler, UIComponents.Runtime
         m_MethodName: LoadScene
@@ -7400,6 +7747,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2117263866}
   m_CullTransparentMesh: 1
+--- !u!114 &2117263872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117263866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1903728880}
+          m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+          m_MethodName: Play
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &2127581476
 GameObject:
   m_ObjectHideFlags: 0
@@ -7825,6 +8201,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 23991839336969107, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Path
+      value: event:/UI/UI_MenuButton_OnPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 23991839336969107, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data1
+      value: -363384255
+      objectReference: {fileID: 0}
+    - target: {fileID: 23991839336969107, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data2
+      value: 1295256155
+      objectReference: {fileID: 0}
+    - target: {fileID: 23991839336969107, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data3
+      value: 1224137609
+      objectReference: {fileID: 0}
+    - target: {fileID: 23991839336969107, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data4
+      value: 1660629243
+      objectReference: {fileID: 0}
     - target: {fileID: 127942518743242476, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -7948,6 +8344,26 @@ PrefabInstance:
     - target: {fileID: 1193873540350793174, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1278622178523575164, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Path
+      value: event:/UI/UI_MenuButton_OnPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 1278622178523575164, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data1
+      value: -363384255
+      objectReference: {fileID: 0}
+    - target: {fileID: 1278622178523575164, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data2
+      value: 1295256155
+      objectReference: {fileID: 0}
+    - target: {fileID: 1278622178523575164, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data3
+      value: 1224137609
+      objectReference: {fileID: 0}
+    - target: {fileID: 1278622178523575164, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data4
+      value: 1660629243
       objectReference: {fileID: 0}
     - target: {fileID: 1460569692084917334, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
       propertyPath: m_AnchorMax.y
@@ -8604,6 +9020,26 @@ PrefabInstance:
     - target: {fileID: 6655900964287062080, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7138487568290914451, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Path
+      value: event:/UI/UI_MenuButton_OnPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 7138487568290914451, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data1
+      value: -363384255
+      objectReference: {fileID: 0}
+    - target: {fileID: 7138487568290914451, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data2
+      value: 1295256155
+      objectReference: {fileID: 0}
+    - target: {fileID: 7138487568290914451, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data3
+      value: 1224137609
+      objectReference: {fileID: 0}
+    - target: {fileID: 7138487568290914451, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
+      propertyPath: EventReference.Guid.Data4
+      value: 1660629243
       objectReference: {fileID: 0}
     - target: {fileID: 7575579345216309840, guid: 53524e4c929e21b4cac8dce219ae2791, type: 3}
       propertyPath: m_IsActive
