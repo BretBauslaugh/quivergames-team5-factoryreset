@@ -16,6 +16,8 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private ResourceType _coin;
     [SerializeField] private Animator _scrappyAnimator;
     [SerializeField] private Shop _shop;
+    [SerializeField] private GameObject _ambience; //we need to reference the gameobject thats playing the ambience SFX so we can turn it off when the game is over
+    [SerializeField] private GameObject _pauseButton; //we need to reference the pause button gameobject because it needs to be disabled when its game over
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _timeWarningText;
@@ -188,6 +190,8 @@ public class QuotaManager : MonoBehaviour
             _running = false;
             _timeLeft = 0f;
             Time.timeScale = 0f;
+            _ambience.SetActive(false); //disables ambience gameobject, which would turn the sound off.
+            _pauseButton.SetActive(false); //disables pause button when game is over
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
             if (_gameOverPanel) _gameOverPanel.SetActive(true);
         }
