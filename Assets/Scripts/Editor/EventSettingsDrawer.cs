@@ -17,8 +17,9 @@ public class EventSettingsDrawer : PropertyDrawer
         (EventProp.FailLost,      "FailLost",               new[] { "FailLost" }),
         (EventProp.Chance,        "Chance",                 new[] { "Chance" }),
         (EventProp.LookAtResource,"LookAtResource",         new[] { "LookAtResource" }),
+        (EventProp.Multiplier,    "Multiplier",             new[] { "Multiplier" }),
         (EventProp.Divider,       "Divider",                new[] { "Divider" }),
-        (EventProp.DestroyOnFail, "TryDestroy On Fail",        new[] { "DestroyOnFail" }),        
+        (EventProp.DestroyOnFail, "TryDestroy On Fail",     new[] { "DestroyOnFail" }),        
         
     };
     

@@ -18,6 +18,8 @@ public class SlotMachine : TimeModule
         _sfx = Building.Data.Sfx;
     }
 
+
+
     protected override void OnTick()
     {
         if (Random.value < _event.Chance)

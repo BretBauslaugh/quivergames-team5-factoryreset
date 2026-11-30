@@ -13,8 +13,9 @@ public enum EventProp
     FailLost = 32,
     Chance = 64,
     LookAtResource = 128,
-    Divider = 256,
-    DestroyOnFail = 512,
+    Multiplier = 256,
+    Divider = 512,
+    DestroyOnFail = 1024,
 }
 
 [System.Serializable]
@@ -32,7 +33,7 @@ public class EventSettings
     public ResourceAmount[] Reward;
     public ResourceAmount[] FailLost;
     [Range(0f, 1f)] public float Chance = 0.1f;
-    //public float Multiplier = 1f;
+    public float Multiplier = 1f;
     public float Divider = 1;
     public bool DestroyOnFail;
 

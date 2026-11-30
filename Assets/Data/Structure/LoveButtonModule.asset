@@ -31,6 +31,7 @@ MonoBehaviour:
       Amount: 250
     FailLost: []
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
     DestroyOnFail: 0
   UI:
