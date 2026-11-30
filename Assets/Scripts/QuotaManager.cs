@@ -14,10 +14,12 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private Resource _resource;
     [SerializeField] private ResourceType _canister;
     [SerializeField] private ResourceType _coin;
+    [Header("References")]
     [SerializeField] private Animator _scrappyAnimator;
     [SerializeField] private Shop _shop;
-    [SerializeField] private GameObject _ambience; //we need to reference the gameobject thats playing the ambience SFX so we can turn it off when the game is over
+    [SerializeField] private GameObject _gameAudio; //we need to reference the gameobject thats playing Ambience and Music so we can turn it off when the game is over
     [SerializeField] private GameObject _pauseButton; //we need to reference the pause button gameobject because it needs to be disabled when its game over
+    [SerializeField] private GameObject _quotaMetText; //gameobject is needed because of animation and SFX that would also need to be enabled. this is also the label that shows when quota is met before time ends
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _timeWarningText;
@@ -63,7 +65,7 @@ public class QuotaManager : MonoBehaviour
     private bool _running;
     private bool _quotaMet;
     private bool _timeWarningPlaying; //prevents warning SFX from being spammed
-    private string _previousCanister;
+    private string _previousCanister; //check to see when canister value is changed so the popup animation and SFX will play
     private string _extra;
 
     private float _addedTime;
@@ -87,6 +89,7 @@ public class QuotaManager : MonoBehaviour
         if (_victoryPanel) _victoryPanel.SetActive(false);
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
         if (_timeWarningText) _timeWarningText.text = ""; //makes sure warning text is blank at start
+        if (_quotaMetText) _quotaMetText.SetActive(false);
         _previousCanister = $"{_resource.Get(_canister)}";
         RefreshUI();
         _scrappyAnimator.SetBool("Happy", false);
@@ -108,11 +111,7 @@ public class QuotaManager : MonoBehaviour
         //
         // canisters quota
         // 
-        if (_resource.Get(_canister) >= _quota)
-        {
-            _quotaMet = true; //bool exists so QUOTA MET! label shows up on quota label
-            return;
-        }
+        if (_resource.Get(_canister) >= _quota && _quotaMetText) _quotaMetText.SetActive(true);
         RefreshUI();
     }
 
@@ -194,7 +193,7 @@ public class QuotaManager : MonoBehaviour
             _running = false;
             _timeLeft = 0f;
             Time.timeScale = 0f;
-            _ambience.SetActive(false); //disables ambience gameobject, which would turn the sound off.
+            _gameAudio.SetActive(false); //disables ambience and music gameobject, which would turn those sounds off.
             _pauseButton.SetActive(false); //disables pause button when game is over
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
             if (_gameOverPanel) _gameOverPanel.SetActive(true);
@@ -250,9 +249,8 @@ public class QuotaManager : MonoBehaviour
         }
         if (_canisterText)
         {
-            if (!_quotaMet) _canisterText.text = $"<b>Round #{_round}:</b> {_resource.Get(_canister)} / {_quota}";
-            else _canisterText.text = $"<b>Round #{_round}:</b> {_resource.Get(_canister)} / {_quota}\nQUOTA MET!";
-            if (_previousCanister != _canisterText.text)
+            _canisterText.text = $"<b>Round #{_round}:</b> {_resource.Get(_canister)} / {_quota}";
+            if (_previousCanister != _canisterText.text) //checking if canister text actually changed
             {
                 Tween.PunchScale(_canisterText.transform, _quotaAnimation);
                 Playsfx(canisterCollectSfx);
@@ -265,6 +263,7 @@ public class QuotaManager : MonoBehaviour
     {
         _running = false;
         Time.timeScale = 0f;
+        if (_gameAudio) _gameAudio.SetActive(false); //turns off ambience and music
         if (_nextRoundPanel) _nextRoundPanel.SetActive(true);
         if (_nextRoundText)
         {
@@ -276,6 +275,8 @@ public class QuotaManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(_intermissionTime);
 
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
+        if (_quotaMetText) _quotaMetText.SetActive(false);
+        if (_gameAudio) _gameAudio.SetActive(true); //re-enables ambience and music. Will restart to beginning
         Time.timeScale = 1f;
         _scrappyAnimator.SetBool("Happy", false);
         _timeLeft = _currentRoundTime + Mathf.Max(_addedTime, 0f);      //edit to add time from Time Dialator
