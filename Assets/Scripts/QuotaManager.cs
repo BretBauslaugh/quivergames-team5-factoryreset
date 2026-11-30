@@ -177,7 +177,7 @@ public class QuotaManager : MonoBehaviour
         {
             // QUOTA MET!
             if (tutorial != null)  tutorial.ClearTutorial(); //wipe out any remaining tutorial popups
-            _totalCanisters += _resource.Get(_canister); //adding current canisters to total for the game over screen
+            _totalCanisters += total; //adding current canisters to total for the game over screen
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
             float overshoot = (total - _quota) / (float)_quota;
             float growth = 0.8f;
