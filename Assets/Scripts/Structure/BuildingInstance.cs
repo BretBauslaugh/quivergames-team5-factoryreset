@@ -18,6 +18,8 @@ public  class BuildingInstance : MonoBehaviour
     private int _produceCount;
     private static FloatingText _popupPrefab;
     private static GameObject _wreckagePrefab;
+    private float _chargeMult = 1f;
+    public bool Charged { get; private set; }
 
     protected virtual string ExtraInfo => "";
     protected virtual void Start()
@@ -133,6 +135,7 @@ public  class BuildingInstance : MonoBehaviour
 
             if (_grid.IsRowFull(Cell.z)) mult *= LineBonus(_grid.Row(Cell.z));
             if (_grid.IsColumnFull(Cell.x)) mult *= LineBonus(_grid.Column(Cell.x));
+            if (Charged) { mult *= _chargeMult; Charged = false; }
             paid = Mathf.RoundToInt((amount + flat) * mult);
         }
 
@@ -181,7 +184,15 @@ public  class BuildingInstance : MonoBehaviour
         int c = _produceCount;
         return c;
     }
-    
+
+    public bool TryCharge(float mult)
+    {
+        if (Charged) return false;
+        Charged = true;
+        _chargeMult = mult;
+        return true;
+    }
+
     public void TryDestroy(GameObject moduleToDestory)  //Destroy stuff goes in here
     {
         if (_wreckagePrefab == null) _wreckagePrefab = Resources.Load<GameObject>("Wreckage");
