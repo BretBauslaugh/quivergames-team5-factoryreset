@@ -104,6 +104,7 @@ public class PlaceObject : MonoBehaviour
             SetLayer(placed, LayerMask.NameToLayer("Placeable"));
             _canPlace = false;
             PlaySFX(_placeItemSFX);
+            if (tutorial != null && tutorial.tutorialIndex == 1) tutorial.UpdateTutorial(2); //update tutorial slide if tutorial is active
             //if (_shopReference.currentPool == 0) _shopReference.currentPool = 1;  
             _shopReference.PlacedObject();
             lastButtonHit.BuyItem();
@@ -229,7 +230,7 @@ public class PlaceObject : MonoBehaviour
     public void PlaySFX(EventReference SFX)
     {
         EventInstance instance = RuntimeManager.CreateInstance(SFX);
-        instance.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position)); //added to prevent warnings
+        instance.set3DAttributes(RuntimeUtils.To3DAttributes(transform.position)); //added to prevent warnings
         RuntimeManager.PlayOneShot(SFX, transform.position);
     }
 }
