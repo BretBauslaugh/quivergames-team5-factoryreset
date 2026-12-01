@@ -16,7 +16,11 @@ public class GrandpaSpawner : MonoBehaviour
     {
         testTimer--;
         if(testTimer == 0){
-            Instantiate(grandpa, gameObject.transform.position, Quaternion.identity);
+            
         }
+    }
+
+    public void SpawnGrandpa(){
+        Instantiate(grandpa, gameObject.transform.position, Quaternion.identity);
     }
 }

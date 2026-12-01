@@ -21,6 +21,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private GameObject _pauseButton; //we need to reference the pause button gameobject because it needs to be disabled when its game over
     [SerializeField] private GameObject _quotaMetText; //gameobject is needed because of animation and SFX that would also need to be enabled. this is also the label that shows when quota is met before time ends
     [SerializeField] private UI.Tutorial tutorial;
+    [SerializeField] private GameObject grandpaSpawner; //object with grandpaspawner
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _timeWarningText;
@@ -55,6 +56,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private EventReference timeTickingSfx;
     [SerializeField] private EventReference firstWarningSfx;
     [SerializeField] private EventReference secondWarningSfx; 
+
     
     private EventInstance _timeTickingInstance; //declares instance for time ticking warning sfx so it would be played later in CheckTimeForWarnings()
     private float _timeLeft;
@@ -315,5 +317,9 @@ public class QuotaManager : MonoBehaviour
     {
         if (time <= 0f) return;
         _addedTime -= time;
+    }
+
+    public void SpawnGrandpa(){
+        grandpaSpawner.GetComponent<GrandpaSpawner>().SpawnGrandpa();
     }
 }
