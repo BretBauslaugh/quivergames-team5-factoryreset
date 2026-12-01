@@ -13,14 +13,17 @@ MonoBehaviour:
   m_Name: AirPumpModule
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Air Pump
-  Description: 
+  Description: Produces 10 Canisters every second. Only produces for a limited time.
+    Completing event extends duration
   structureIcon: {fileID: 0}
-  Cost: []
+  Cost:
+  - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
+    Amount: 2
   prefab: {fileID: 0}
   Event:
     Enabled: 11
     LookAtResource: {fileID: 0}
-    Time: 2
+    Time: 4
     MinTime: 20
     MaxTime: 20
     MinValue: 1
@@ -29,6 +32,7 @@ MonoBehaviour:
     Reward: []
     FailLost: []
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
     DestroyOnFail: 0
   UI:
@@ -58,6 +62,13 @@ MonoBehaviour:
         Data4: 0
       Path: 
     Press:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    Explosion:
       Guid:
         Data1: 0
         Data2: 0

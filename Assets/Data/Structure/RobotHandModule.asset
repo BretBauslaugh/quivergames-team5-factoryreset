@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: RobotHandModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Robot Hand
-  Description: 
+  Description: Automatically completes events in adjacent tiles
   structureIcon: {fileID: 21300000, guid: 2d660a653be067e4ea2cb39474386274, type: 3}
-  Cost: []
+  Cost:
+  - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
+    Amount: 5
   prefab: {fileID: 8909793248899244287, guid: 275e802c8399e2d4ca8095147a32e2ec, type: 3}
   Event:
     Enabled: 2
@@ -29,6 +31,7 @@ MonoBehaviour:
     Reward: []
     FailLost: []
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
     DestroyOnFail: 0
   UI:
@@ -58,6 +61,13 @@ MonoBehaviour:
         Data4: 0
       Path: 
     Press:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    Explosion:
       Guid:
         Data1: 0
         Data2: 0

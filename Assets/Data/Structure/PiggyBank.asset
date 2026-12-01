@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: PiggyBank
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Piggy Bank
-  Description: 
+  Description: Spend 1 coin to beat event. Every 10 seconds, produce 25 Canisters
+    for every time game has succeeded
   structureIcon: {fileID: 21300000, guid: 29f3056a8fe092e4db35fd7a10feaa87, type: 3}
-  Cost: []
+  Cost:
+  - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
+    Amount: 2
   prefab: {fileID: 2035708025594728392, guid: b93facbf7a587be4596cc383957baf7e, type: 3}
   Event:
     Enabled: 21
@@ -31,6 +34,7 @@ MonoBehaviour:
       Amount: -1
     FailLost: []
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
     DestroyOnFail: 0
   UI:
@@ -66,6 +70,13 @@ MonoBehaviour:
         Data3: -1477818437
         Data4: -889147246
       Path: event:/UI/UI_EventPopup_OnPress
+    Explosion:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
   Production:
   - Type: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
     Amount: 25

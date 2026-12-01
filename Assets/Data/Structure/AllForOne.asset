@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: AllForOne
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: All For One Module
-  Description: Heavily boost 1 module at the cost of reducing others. Works best
-    with cheap, low-quality modules (including wreckage).
+  Description: DECREASES Canister production on 3 directions. Increases Canister
+    Production in 1 direction
   structureIcon: {fileID: 21300000, guid: 4cc4a7e277546a5468e59c2596d4777b, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
-    Amount: 4
+    Amount: 5
   prefab: {fileID: 6405503823590931017, guid: dad5b8cda675af74b98ce2a07f2266d6, type: 3}
   Event:
     Enabled: 0
