@@ -1156,6 +1156,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1455849284}
     - target: {fileID: 6493953686401419147, guid: ee1293c9fb66e5543b43dedec7e22598, type: 3}
+      propertyPath: _placeRotation
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6493953686401419147, guid: ee1293c9fb66e5543b43dedec7e22598, type: 3}
       propertyPath: _shopReference
       value: 
       objectReference: {fileID: 444395350}
@@ -2331,7 +2335,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4a008359b80122f45a41c50774d9c0b0, type: 2}
   - {fileID: 11400000, guid: 15e2859f707d87c4baf5ef1ff81d66ac, type: 2}
   - {fileID: 11400000, guid: 8d0f62d489f36aa48bcb47a406d32cd7, type: 2}
-  pool3: []
+  pool3:
+  - {fileID: 11400000, guid: a717d240cf1bec241b96d8161651e095, type: 2}
   freebie: 0
   _refreshShopButtonImage: {fileID: 289497639}
   _refreshShopButtonButton: {fileID: 289497638}

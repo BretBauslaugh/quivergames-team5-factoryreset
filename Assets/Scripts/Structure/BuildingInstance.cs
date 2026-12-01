@@ -120,6 +120,7 @@ public  class BuildingInstance : MonoBehaviour
 
     public void PayOut(ResourceType type, int amount)
     {
+        Debug.Log($"{name} PayOut {amount} {type?.name} enhanceable={type?.Enhanceable} grid null? {_grid == null}", this);
         if (type == null) return;
         if(_exploded) return;
         int paid = amount;
@@ -130,12 +131,14 @@ public  class BuildingInstance : MonoBehaviour
             float flat = 0f, mult = 1f;
             foreach (var n in _grid.Neighbours(Cell))
             {
+                Debug.Log($"{name} neighbor {n.name} hasDir={n.TryGetComponent(out IDirectionalEnhancer _)}", this);
                 if (n.TryGetComponent(out IFlatEnhancer f)) flat += f.FlatBonus;
                 if (n.TryGetComponent(out IEnhancer e))
                 {
                     mult *= e.Multiplier;
                     if (n.TryGetComponent(out IPayoutListener l)) (boosted ??= new()).Add(l);
                 }
+                if (n.TryGetComponent(out IDirectionalEnhancer dir)) mult *= dir.MultiplierFor(Cell);
             }
 
             if (_grid.IsRowFull(Cell.z)) mult *= LineBonus(_grid.Row(Cell.z));
