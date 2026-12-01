@@ -615,23 +615,23 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Path
-      value: event:/SFX/SFX_Item_Placed
+      value: event:/UI/UI_BuildMenu_Close
       objectReference: {fileID: 0}
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Guid.Data1
-      value: 1129083353
+      value: -1426467155
       objectReference: {fileID: 0}
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Guid.Data2
-      value: 1293006667
+      value: 1197349748
       objectReference: {fileID: 0}
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Guid.Data3
-      value: 1302359464
+      value: -1042416752
       objectReference: {fileID: 0}
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Guid.Data4
-      value: 729319011
+      value: -908143653
       objectReference: {fileID: 0}
     - target: {fileID: 6120133850771556476, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: m_text

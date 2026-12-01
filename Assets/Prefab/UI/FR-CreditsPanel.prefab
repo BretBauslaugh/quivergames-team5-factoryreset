@@ -482,9 +482,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Everyone at Quiver Games
+  m_text: 'Steampunk UI Asset Pack by GabrielaTot
 
-    Quin Henshaw for the UI Main Menu Template'
+    Used Cartoon FX Remaster FREE
+    by Jean Moreno
+
+    Quin Henshaw for the UI Main Menu Template
+
+    Everyone
+    at Quiver Games
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 019ba51b2db05ca4a8c7864f52284c72, type: 2}
   m_sharedMaterial: {fileID: -2956449108751519674, guid: 019ba51b2db05ca4a8c7864f52284c72, type: 2}
@@ -511,10 +519,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 32
-  m_fontSizeBase: 32
+  m_fontSize: 23.85
+  m_fontSizeBase: 28.64
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 16
   m_fontSizeMax: 24
   m_fontStyle: 0
@@ -648,10 +656,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 90
+  m_fontSize: 99.4
   m_fontSizeBase: 90
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 144
   m_fontStyle: 1
@@ -895,16 +903,21 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'William Bailey
+  m_text: 'William Bailey - 2D Artist / Shop + UI Programmer / Soundtrack Composer
+    / Sound Designer / Producer
 
-    Bret Bauslaugh
+    Bret Bauslaugh - Game Designer / Item Description
+    Programmer
 
-    Nathania Vishnevsky
+    Nathania Vishnvsky - 3D / Shader Artist
 
-    Benjamin
-    Xie
+    Cristi Ramosv -
+    3D Artist / Animator
 
-    Miles Stewart'
+    Benjamin Xie - Systems Programmer
+
+    Miles Stewart
+    - Systems Programmer'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 019ba51b2db05ca4a8c7864f52284c72, type: 2}
   m_sharedMaterial: {fileID: -2956449108751519674, guid: 019ba51b2db05ca4a8c7864f52284c72, type: 2}
@@ -931,11 +944,11 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 32
+  m_fontSize: 27
   m_fontSizeBase: 32
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 24
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 27
   m_fontSizeMax: 32
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -1372,23 +1385,23 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Path
-      value: event:/SFX/SFX_Item_Placed
+      value: event:/UI/UI_BuildMenu_Close
       objectReference: {fileID: 0}
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Guid.Data1
-      value: 1129083353
+      value: -1426467155
       objectReference: {fileID: 0}
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Guid.Data2
-      value: 1293006667
+      value: 1197349748
       objectReference: {fileID: 0}
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Guid.Data3
-      value: 1302359464
+      value: -1042416752
       objectReference: {fileID: 0}
     - target: {fileID: 995506151098460184, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: EventReference.Guid.Data4
-      value: 729319011
+      value: -908143653
       objectReference: {fileID: 0}
     - target: {fileID: 6120133850771556476, guid: edd580b3cc6cf5b4d8a5b5e2269bc967, type: 3}
       propertyPath: m_text
