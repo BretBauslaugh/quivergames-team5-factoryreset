@@ -17,7 +17,7 @@ MonoBehaviour:
   structureIcon: {fileID: 21300000, guid: 2e962e9717906da4aa16390abd3176b1, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
-    Amount: 4
+    Amount: 3
   prefab: {fileID: 6656758709929076083, guid: a20f6fc5897ce43439ceb1eec77463bc, type: 3}
   Event:
     Enabled: 0
@@ -31,6 +31,7 @@ MonoBehaviour:
     Reward: []
     FailLost: []
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
     DestroyOnFail: 0
   UI:
@@ -60,6 +61,13 @@ MonoBehaviour:
         Data4: 0
       Path: 
     Press:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    Explosion:
       Guid:
         Data1: 0
         Data2: 0

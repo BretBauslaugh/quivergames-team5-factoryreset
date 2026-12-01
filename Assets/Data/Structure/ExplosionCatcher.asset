@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: ExplosionCatcher
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Explosion Catcher
-  Description: 
+  Description: Produces Canisters when Adjacent Modules explode equal to 300xtheir
+    Coin value
   structureIcon: {fileID: 0}
-  Cost: []
+  Cost:
+  - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
+    Amount: 5
   prefab: {fileID: 8657260002778598019, guid: e65f0b1bc1f208a4693e7fded953a9ee, type: 3}
   Event:
     Enabled: 144

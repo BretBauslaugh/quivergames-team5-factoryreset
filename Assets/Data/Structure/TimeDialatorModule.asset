@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: TimeDialatorModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Time Dialator
-  Description: 
+  Description: At start of round, extends Quota duration by 5 seconds
   structureIcon: {fileID: 21300000, guid: 4409a437ce38a59408081c1c37fda198, type: 3}
-  Cost: []
+  Cost:
+  - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
+    Amount: 5
   prefab: {fileID: 38071294807980040, guid: b2db6edd3b8bba14080e2ec7f4ca0570, type: 3}
   Event:
     Enabled: 2
@@ -29,6 +31,7 @@ MonoBehaviour:
     Reward: []
     FailLost: []
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
     DestroyOnFail: 0
   UI:
@@ -64,3 +67,10 @@ MonoBehaviour:
         Data3: -1477818437
         Data4: -889147246
       Path: event:/UI/UI_EventPopup_OnPress
+    Explosion:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
