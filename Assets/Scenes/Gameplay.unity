@@ -2331,6 +2331,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1c398c7a57eed0642a55109adca467e3, type: 2}
   - {fileID: 11400000, guid: d2f21ec5bfb8dc74e8a478fae97c7206, type: 2}
   - {fileID: 11400000, guid: 4bec8cc840682dc4fa22059c46b86796, type: 2}
+  - {fileID: 11400000, guid: 8b111406482f5c649a1c162fff7c789e, type: 2}
   pool2:
   - {fileID: 11400000, guid: 4a008359b80122f45a41c50774d9c0b0, type: 2}
   - {fileID: 11400000, guid: 15e2859f707d87c4baf5ef1ff81d66ac, type: 2}

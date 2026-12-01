@@ -120,7 +120,6 @@ public  class BuildingInstance : MonoBehaviour
 
     public void PayOut(ResourceType type, int amount)
     {
-        Debug.Log($"{name} PayOut {amount} {type?.name} enhanceable={type?.Enhanceable} grid null? {_grid == null}", this);
         if (type == null) return;
         if(_exploded) return;
         int paid = amount;
@@ -131,7 +130,6 @@ public  class BuildingInstance : MonoBehaviour
             float flat = 0f, mult = 1f;
             foreach (var n in _grid.Neighbours(Cell))
             {
-                Debug.Log($"{name} neighbor {n.name} hasDir={n.TryGetComponent(out IDirectionalEnhancer _)}", this);
                 if (n.TryGetComponent(out IFlatEnhancer f)) flat += f.FlatBonus;
                 if (n.TryGetComponent(out IEnhancer e))
                 {
@@ -149,6 +147,7 @@ public  class BuildingInstance : MonoBehaviour
 
         _resources.Add(type, paid);
         ShowPopup(type, paid);
+        if (type.Enhanceable) NotifyStackers(amount);
 
         if (boosted != null)
             foreach (var l in boosted) l.OnBoostedPayout();
@@ -163,6 +162,14 @@ public  class BuildingInstance : MonoBehaviour
     public void PayOut(ResourceAmount[] rewards, int times)
     {
         foreach (var r in rewards) PayOut(r.Type, r.Amount * times);
+    }
+
+    private void NotifyStackers(int baseAmount)
+    {
+        if (_grid == null) return;
+        foreach (var n in new System.Collections.Generic.List<BuildingInstance>(_grid.Neighbours(Cell)))
+            if (n.TryGetComponent(out StackerModule s) && s.SourceCell == Cell)
+                s.OnSourceProduced(this, baseAmount);
     }
 
     private void ShowPopup(ResourceType type, int paid)

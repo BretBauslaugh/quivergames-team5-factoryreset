@@ -41,6 +41,7 @@ public class BuildingGrid : MonoBehaviour
             _cells.Remove(b.Cell);
         }
     }
+    public bool TryGet(Vector3Int c, out BuildingInstance b) => _cells.TryGetValue(c, out b);
     public IEnumerable<BuildingInstance> Neighbours(Vector3Int c)
     {
         foreach (var d in Dirs)
