@@ -15,7 +15,7 @@ MonoBehaviour:
   DisplayName: Reaction Button
   Description: Press the button within 3 seconds of it appearing to generate 150
     Canisters. Failing results in no canisters
-  structureIcon: {fileID: 21300000, guid: 7ac9924dc8ba4b94983267bfcebcc4e8, type: 3}
+  structureIcon: {fileID: 21300000, guid: 2d749d51ec9aa3344808b7ab06e11269, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 3
@@ -34,6 +34,7 @@ MonoBehaviour:
       Amount: 150
     FailLost: []
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
     DestroyOnFail: 0
   UI:
@@ -69,3 +70,10 @@ MonoBehaviour:
         Data3: -1477818437
         Data4: -889147246
       Path: event:/UI/UI_EventPopup_OnPress
+    Explosion:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
