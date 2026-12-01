@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Basic Button
   Description: Press Button when it appears to produce 100 Canisters
-  structureIcon: {fileID: 21300000, guid: 39dd75e9f9a70e24a8593f7e34846d43, type: 3}
+  structureIcon: {fileID: 21300000, guid: 4fdab65196145b342af7bf3e95850c4e, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 2
@@ -33,6 +33,7 @@ MonoBehaviour:
       Amount: 100
     FailLost: []
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
     DestroyOnFail: 0
   UI:
@@ -68,3 +69,10 @@ MonoBehaviour:
         Data3: -1477818437
         Data4: -889147246
       Path: event:/UI/UI_EventPopup_OnPress
+    Explosion:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 

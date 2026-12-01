@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Timer
   Description: 'Automatically makes 150 Canisters every 20 Seconds '
-  structureIcon: {fileID: 21300000, guid: 89807b27855239b43983700bec0505b7, type: 3}
+  structureIcon: {fileID: 21300000, guid: b9d35b9161573364b9c6dfa5ba8e292a, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 2
@@ -31,6 +31,7 @@ MonoBehaviour:
     Reward: []
     FailLost: []
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
     DestroyOnFail: 0
   UI:
@@ -60,6 +61,13 @@ MonoBehaviour:
         Data4: 0
       Path: 
     Press:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    Explosion:
       Guid:
         Data1: 0
         Data2: 0
