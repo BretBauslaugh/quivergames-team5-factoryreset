@@ -140,3 +140,8 @@ FMOD/fmod.log
 FMOD/fmod_editor.log
 FMOD/Metadata/ProfilerSession
 .DS_Store
+
+#JetBrains Rider
+.idea
+Assets/Art/UI/Krita/factoryreset_newlogowip.kra.meta
+Assets/Art/UI/Krita/factoryreset_newlogowip.kra~

@@ -1,6 +1,7 @@
 using FMOD.Studio;
 using FMODUnity;
 using System.Collections;
+using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,11 +17,14 @@ public class PlaceObject : MonoBehaviour
     [SerializeField] private Resource _resource;
     [SerializeField] private ResourceType _coin;
     [SerializeField] private Shop _shopReference; //reference needed so we can detect if its freebie mode and disable it
+    [SerializeField] private UI.Tutorial tutorial;
     
 
     [Header("FMOD")]
     [SerializeField] EventReference _placeItemSFX;
     [SerializeField] EventReference _hoverItemSFX;
+    [SerializeField] EventReference _buyItemSFX;
+    [SerializeField] EventReference _cannotBuyItemSFX;
 
     private GameObject _placeable;
     private GameObject _previewObject;
@@ -33,8 +37,10 @@ public class PlaceObject : MonoBehaviour
     private bool _canPlace = false;
     private bool _validSpot = true;
     public bool IsPlacing => _previewObject != null;
+    public int LastCancelFrame { get; private set; } =-1;
 
     public ShopButton shopButton; //reference needed so selected shop button would reference itself to this script to grab the correct prefab
+    private ShopButton lastButtonHit;
 
     void Start()
     {
@@ -63,15 +69,17 @@ public class PlaceObject : MonoBehaviour
     {
         GameObject prefab = shopButton.modulePrefab;
         Structure data = prefab.GetComponent<BuildingInstance>().Data;
-        
-        if (_resource.TryGetMissing(data.Cost , out var missing))
+        if (tutorial != null && tutorial.tutorialIndex == 0) tutorial.UpdateTutorial(1); //checking if this is the first placement to update the tutorial to next page
+        if (_resource.TryGetMissing(data.Cost , out var missing) && !shopButton.GetBought())
         {
             ErrorText.Show($"Not enough {missing.DisplayName}s!");
             CancelPlacement();
+            PlaySFX(_cannotBuyItemSFX);
             return;
         }
-
+        PlaySFX(_buyItemSFX);
         SelectPlaceable(prefab);
+        lastButtonHit = shopButton;
 
     }
 
@@ -96,7 +104,9 @@ public class PlaceObject : MonoBehaviour
             SetLayer(placed, LayerMask.NameToLayer("Placeable"));
             _canPlace = false;
             PlaySFX(_placeItemSFX);
-            if (_shopReference.freebie) _shopReference.TurnOffFreebieMode(); // if item placed was the free item, the shop will go back to the regular priced shop and also reset
+            //if (_shopReference.currentPool == 0) _shopReference.currentPool = 1;  
+            _shopReference.PlacedObject();
+            lastButtonHit.BuyItem();
             Destroy(_previewObject);
             _previewObject = null;
         }
@@ -115,6 +125,7 @@ public class PlaceObject : MonoBehaviour
 
     void Update()
     {
+
         if (Mouse.current == null) return;
         Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
         if (_previewObject == null) return;
@@ -195,6 +206,8 @@ public class PlaceObject : MonoBehaviour
 
     public void CancelPlacement()
     {
+        if(_previewObject != null) LastCancelFrame = Time.frameCount;
+
         _canPlace = false;
         _placeable = null;
         if (_previewObject != null)

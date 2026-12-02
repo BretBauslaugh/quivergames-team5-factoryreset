@@ -1,20 +1,23 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public  class BuildingInstance : MonoBehaviour
 {
     [SerializeField] private Structure _data;
     [SerializeField] private Resource _resources;
+    [SerializeField] private ResourceType _coinResource;    
 
     public Structure Data => _data;
     public BuildingGrid Grid => _grid;
     public Vector3Int Cell { get; private set; }
-    private Renderer rend;
-    private Color baseColor;
+    private Outline _outline;
     private BuildingGrid _grid;
     bool hovered, selected;
 
     private int _produceCount;
+    private static FloatingText _popupPrefab;
+    private static GameObject _wreckagePrefab;
 
     protected virtual string ExtraInfo => "";
     protected virtual void Start()
@@ -31,14 +34,24 @@ public  class BuildingInstance : MonoBehaviour
 
     void Awake()
     {
-        rend = GetComponentInChildren<Renderer>();
-        baseColor = rend.material.color;
+        _outline = gameObject.AddComponent<Outline>();
+        _outline.OutlineMode = Outline.Mode.OutlineAll;
+        _outline.OutlineWidth = 4f;
+        _outline.enabled = false;
     }
 
     public void SetHovered(bool v)
     {
         hovered = v;
         Refresh();
+        if (v) 
+        { 
+            DisplayDescription();
+        }
+        else
+        {
+            HideDescription();
+        }
     }
 
     public void SetSelected(bool v)
@@ -49,7 +62,9 @@ public  class BuildingInstance : MonoBehaviour
 
     void Refresh()
     {
-        rend.material.color = selected ? Color.green : hovered ? Color.yellow : baseColor;
+        if (_outline == null) return;
+        _outline.enabled = selected || hovered;
+        _outline.OutlineColor = selected ? Color.green : Color.yellow;
     }
 
     public void Init(BuildingGrid grid, Vector3Int cell)
@@ -57,6 +72,13 @@ public  class BuildingInstance : MonoBehaviour
         _grid = grid;
         Cell = cell;
         grid.Register(this, Cell);
+    }
+
+    private float LineBonus(System.Collections.Generic.IEnumerable<BuildingInstance> line)
+    {
+        foreach (var b in line)
+            if (b != this && b.TryGetComponent(out IRowEnhancer r)) return r.RowMultiplier;
+        return 1f;
     }
 
     private void OnDestroy()
@@ -92,12 +114,55 @@ public  class BuildingInstance : MonoBehaviour
 
     public void PayOut(ResourceType type, int amount)
     {
-        _resources.Add(type, Mathf.RoundToInt(amount * ProductionMultiplier()));
+        if (type == null) return;
+        int paid = amount;
+        System.Collections.Generic.List<IPayoutListener> boosted = null;
+
+        if (type.Enhanceable && _grid != null)
+        {
+            float flat = 0f, mult = 1f;
+            foreach (var n in _grid.Neighbours(Cell))
+            {
+                if (n.TryGetComponent(out IFlatEnhancer f)) flat += f.FlatBonus;
+                if (n.TryGetComponent(out IEnhancer e))
+                {
+                    mult *= e.Multiplier;
+                    if (n.TryGetComponent(out IPayoutListener l)) (boosted ??= new()).Add(l);
+                }
+            }
+
+            if (_grid.IsRowFull(Cell.z)) mult *= LineBonus(_grid.Row(Cell.z));
+            if (_grid.IsColumnFull(Cell.x)) mult *= LineBonus(_grid.Column(Cell.x));
+            paid = Mathf.RoundToInt((amount + flat) * mult);
+        }
+
+        _resources.Add(type, paid);
+        ShowPopup(type, paid);
+
+        if (boosted != null)
+            foreach (var l in boosted) l.OnBoostedPayout();
     }
 
     public void PayOut(ResourceAmount[] rewards)
     {
         foreach (var r in rewards) PayOut(r.Type, r.Amount);
+    }
+
+
+    public void PayOut(ResourceAmount[] rewards, int times)
+    {
+        foreach (var r in rewards) PayOut(r.Type, r.Amount * times);
+    }
+
+    private void ShowPopup(ResourceType type, int paid)
+    {
+        if (paid == 0 || type == null) return;
+        if (_popupPrefab == null) _popupPrefab = Resources.Load<FloatingText>("FloatingText");
+        if (_popupPrefab == null) return;
+
+        Vector3 pos = transform.position + Vector3.up * 1.5f + Vector3.right * Random.Range(-0.3f, 0.3f);
+        var popup = Instantiate(_popupPrefab, pos, Quaternion.identity);
+        popup.Show($"{(paid > 0 ? "+" : "")}{paid} {type.DisplayName}", type.PopupColor);
     }
 
     public void CountProduction() => _produceCount++;
@@ -116,15 +181,18 @@ public  class BuildingInstance : MonoBehaviour
         int c = _produceCount;
         return c;
     }
+    
+    public void TryDestroy(GameObject moduleToDestory)  //Destroy stuff goes in here
+    {
+        if (_wreckagePrefab == null) _wreckagePrefab = Resources.Load<GameObject>("Wreckage");
+        if (_wreckagePrefab == null) return;
 
-    //protected virtual void PrintCurrentInfo()
-    //{
-    //    Debug.Log($"Id = {StrucData.Id}, " + $"Name = {StrucData.DisplayName}, " +  
-    //        $"{ExtraInfo}", this);
-    //}
+        Transform moduleTransform = moduleToDestory.transform;
+        Destroy(moduleToDestory, 1f);
+        Instantiate(_wreckagePrefab, moduleTransform.position.Flatten(), moduleTransform.rotation);
+    }
 
-    public void OnPointerEnter(PointerEventData eventData){
-        Debug.Log("mouseOver");
+    public void DisplayDescription(){
         GameObject[] textBoxes = GameObject.FindGameObjectsWithTag("ModuleInfoUI");
         if(textBoxes[0]!=null){
             textBoxes[0].GetComponent<Hovertext>().SetDescriptionText(_data.Description);
@@ -132,13 +200,33 @@ public  class BuildingInstance : MonoBehaviour
         }
     }
 
-    public void OnPointerExit(PointerEventData eventData){
-        Debug.Log("mouseOut");
+    public void HideDescription(){
         GameObject[] textBoxes = GameObject.FindGameObjectsWithTag("ModuleInfoUI");
         if(textBoxes[0]!=null){
             textBoxes[0].GetComponent<Hovertext>().SetDescriptionText("");
             textBoxes[0].GetComponent<Hovertext>().SetNameText("");
         }
+    }
+
+    public int GetPrice(){
+        foreach (var cost in _data.Cost){
+                return cost.Amount;
+        }
+        return 0;
+    }
+
+    public void ReportSuccess()
+    {
+        if (_grid == null) return;
+        foreach (var n in new System.Collections.Generic.List<BuildingInstance>(_grid.Neighbours(Cell)))
+            if (n.TryGetComponent(out IOutcomeListener l)) l.OnNeighborSuccess();
+    }
+
+    public void ReportFailure()
+    {
+        if (_grid == null) return;
+        foreach (var n in new System.Collections.Generic.List<BuildingInstance>(_grid.Neighbours(Cell)))
+            if (n.TryGetComponent(out IOutcomeListener l)) l.OnNeighborFailure();
     }
 
 }

@@ -1,64 +1,220 @@
+using PrimeTween;
+using System.Collections;
+using FMOD.Studio;
+using FMODUnity;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
+using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class QuotaManager : MonoBehaviour
 {
+    [Header("Data")]
     [SerializeField] private Resource _resource;
     [SerializeField] private ResourceType _canister;
+    [SerializeField] private ResourceType _coin;
+    [SerializeField] private Animator _scrappyAnimator;
+    [SerializeField] private Shop _shop;
+    [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
-    [SerializeField] private TMP_Text _quotaText;
+    [SerializeField] private TMP_Text _timeWarningText;
+    [SerializeField] private TMP_Text _canisterText;
+    [SerializeField] private TMP_Text _nextRoundText;
+    [Header("Label Animations")]
+    [SerializeField] private ShakeSettings _timerAnimation;
+    [SerializeField] private ShakeSettings _quotaAnimation;
+    [Header("Panels")]
     [SerializeField] private GameObject _gameOverPanel;
     [SerializeField] private GameObject _victoryPanel;
+    [SerializeField] private GameObject _nextRoundPanel;
+    [Header("Values")]
     [SerializeField] private float _roundTime = 120f;
     [SerializeField] private int _startQuota = 1000;
     [SerializeField, Range(0f, 1f)] private float _baseGrowth = 0.10f;
     [SerializeField] private float _overshootWeight = 0.5f;
     [SerializeField] private float _maxGrowth = 1.0f;
-
+    [SerializeField] private float _intermissionTime = 3f;
+    [SerializeField] private int _coinBase = 10;
+    [SerializeField] private int _coinPerRound = 5;
+    [SerializeField] private float _coinOvershootWeight = 1f;
+    [SerializeField] private float _maxCoinMultiplier = 3f;
+    [SerializeField] private float _timePerRound = 15f;
+    [SerializeField] private float _maxRoundTime = 300f;
+    [SerializeField] private float firstWarning = 30f;
+    [SerializeField] private float secondWarning = 10f;
+    [Header("FMOD")]
+    [SerializeField] private EventReference canisterCollectSfx;
+    [SerializeField] private EventReference quotaMetSfx;
+    [SerializeField] private EventReference timeTickingSfx;
+    [SerializeField] private EventReference firstWarningSfx;
+    [SerializeField] private EventReference secondWarningSfx; 
+    
+    private EventInstance _timeTickingInstance; //declares instance for time ticking warning sfx so it would be played later in CheckTimeForWarnings()
     private float _timeLeft;
+    private float _currentRoundTime;
+    private float _timeChanged;
     private int _quota;
     private int _round = 1;
     private bool _running;
+    private bool _quotaMet;
+    private bool _timeWarningPlaying; //prevents warning SFX from being spammed
+    private string _previousCanister;
+    private string _extra;
+
+    private float _addedTime;
+
+    public static QuotaManager Instance { get; private set; }
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
+        _timeTickingInstance = RuntimeManager.CreateInstance(timeTickingSfx);
         Time.timeScale = 1f;
         _quota = _startQuota;
-        _timeLeft = _roundTime;
+        _currentRoundTime = _roundTime;
+        _timeLeft = _currentRoundTime;
         _running = true;
         if (_gameOverPanel) _gameOverPanel.SetActive(false);
         if (_victoryPanel) _victoryPanel.SetActive(false);
+        if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
+        if (_timeWarningText) _timeWarningText.text = ""; //makes sure warning text is blank at start
+        _previousCanister = $"{_resource.Get(_canister)}";
         RefreshUI();
+        _scrappyAnimator.SetBool("Happy", false);
     }
 
     void Update()
     {
+        // time
         if (!_running) return;
+        //_timeLeft = _timeChanged;
         _timeLeft -= Time.deltaTime;
-        if (_timeLeft <= 0f) Resolve();
-        if (_resource.Get(_canister) >= _quota) Resolve();
+        CheckTimeForWarnings();
+        //Tween.PunchScale(_timerText.transform, _timerAnimation);
+        if (_timeLeft <= -1f) 
+        { 
+            Resolve();
+            return;
+        }
+        //
+        // canisters quota
+        // 
+        if (_resource.Get(_canister) >= _quota)
+        {
+            _quotaMet = true; //bool exists so QUOTA MET! label shows up on quota label
+            return;
+        }
         RefreshUI();
     }
+
+        // WARNING TIMES AND TIME TICKING SFX
+    void CheckTimeForWarnings() //checking _timeLeft if it passes the warning. this function will also play the time ticking sfx.
+    {
+        int time = (int)_timeLeft;
+        if (time == firstWarning - 1)
+        {
+            if (!_timeWarningPlaying) Playsfx(firstWarningSfx);
+            _timeWarningPlaying = true;
+            _timeWarningText.text = $"{firstWarning} seconds left!";
+            TimeTickingSFX(0);
+            StartCoroutine(removeWarning(2));
+        }
+
+        if (time == secondWarning - 1)
+        {
+            if (!_timeWarningPlaying) Playsfx(secondWarningSfx);
+            _timeWarningPlaying = true;
+            _timeWarningText.text = $"{secondWarning} seconds left!";
+            TimeTickingSFX(1);
+            StartCoroutine(removeWarning(2));
+        }
+    }
+
+    IEnumerator removeWarning(int time) //simple coroutine to disable warning label from above
+    {
+        yield return new WaitForSeconds(time);
+        _timeWarningText.text = "";
+        _timeWarningPlaying = false;
+    }
+
+    private void TimeTickingSFX(int value) //separate function because time ticking uses PARAMETERS. integer required to set value for parameter.
+    {
+        //if (instancePlaying(_timeTickingInstance)) _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
+        _timeTickingInstance.setParameterByName("Urgent", value);
+        if (!instancePlaying(_timeTickingInstance)) _timeTickingInstance.start();
+    }
+
+    public void PauseTimeTickingSFX(bool isPaused) //this public function exists so the pause screen can toggle the instance when someone pauses/unpauses the game. 
+    {
+        _timeTickingInstance.setPaused(isPaused);
+    }
+
+    bool instancePlaying(EventInstance instance)
+    {
+        PLAYBACK_STATE state;
+        instance.getPlaybackState(out state);
+        return state != PLAYBACK_STATE.STOPPED;
+    }
+    // 
 
     private void Resolve()
     {
         int total = _resource.Get(_canister);
         if(total >= _quota)
         {
+            // QUOTA MET!
+            _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
             float overshoot = (total - _quota) / (float)_quota;
-            float growth = Mathf.Min(_baseGrowth + _overshootWeight * overshoot, _maxGrowth);
-            _quota = Mathf.RoundToInt(total * (1f + growth));
+            float growth = 0.8f;
+            float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
+            int reward = Mathf.RoundToInt((_coinBase + _coinPerRound * (_round - 1)) * coinMult);
+            _resource.Add(_coin, reward);
+            _resource.Add(_canister, -total);
+            _quota = Mathf.RoundToInt(_quota * (1f + growth));
             _round++;
-            _timeLeft = _roundTime;
+            _quotaMet = false;
+            CheckRoundPoolChanges();
+            _currentRoundTime = Mathf.Min(_currentRoundTime + _timePerRound, _maxRoundTime);
+            StartCoroutine(Intermission(reward));
         }
         else
         {
+            // GAME OVER
             _running = false;
             _timeLeft = 0f;
             Time.timeScale = 0f;
+            _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
             if (_gameOverPanel) _gameOverPanel.SetActive(true);
         }
+    }
+
+    private void CheckRoundPoolChanges()
+    {
+        switch (_round)
+        {
+            case 3:
+                _shop.currentPool = 2;
+                _shop.UpdateShopPool();
+                _extra = "\nMore items unlocked!";
+                break;
+            case 6:
+                _shop.currentPool = 3;
+                _shop.UpdateShopPool();
+                _extra = "\nMore items unlocked!";
+                break;
+            default:
+                _extra = "";
+                break;
+        }
+            
+        if (_round == 3) _shop.currentPool = 2;
+        if (_round == 6) _shop.currentPool = 3;
+        
     }
 
     public void Restart()
@@ -75,9 +231,65 @@ public class QuotaManager : MonoBehaviour
             int t = Mathf.CeilToInt(Mathf.Max(_timeLeft, 0f));
             _timerText.text = $"<b>{t / 60}:{t % 60:00}</b>";
         }
-        if (_quotaText)
+        if (_canisterText)
         {
-            _quotaText.text = $"<b>Round #{_round}: </b>{_resource.Get(_canister)} / {_quota}";
+            if (!_quotaMet) _canisterText.text = $"<b>Round #{_round}:</b> {_resource.Get(_canister)} / {_quota}";
+            else _canisterText.text = $"<b>Round #{_round}:</b> {_resource.Get(_canister)} / {_quota}\nQUOTA MET!";
+            if (_previousCanister != _canisterText.text)
+            {
+                Tween.PunchScale(_canisterText.transform, _quotaAnimation);
+                Playsfx(canisterCollectSfx);
+            }
+            _previousCanister = _canisterText.text;
         }
+    }
+
+    private IEnumerator Intermission(int reward)
+    {
+        _running = false;
+        Time.timeScale = 0f;
+        if (_nextRoundPanel) _nextRoundPanel.SetActive(true);
+        if (_nextRoundText)
+        {
+            _scrappyAnimator.SetBool("Happy", true);
+            _nextRoundText.text = $"<size=90>Quota Met!</size>\n+{reward} Coins\nNext quota: {_quota}{_extra}";
+            Playsfx(quotaMetSfx);
+        }
+
+        yield return new WaitForSecondsRealtime(_intermissionTime);
+
+        if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
+        Time.timeScale = 1f;
+        _scrappyAnimator.SetBool("Happy", false);
+        _timeLeft = _currentRoundTime + Mathf.Max(_addedTime, 0f);      //edit to add time from Time Dialator
+        _running = true;
+    }
+
+    public void Playsfx(EventReference sfx)
+    {
+        if (sfx.IsNull)
+        {
+            Debug.LogError("ERROR: [FMOD] Event not found.");
+            return;
+        }
+        EventInstance instance = RuntimeManager.CreateInstance(sfx);
+        instance.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position)); //added to prevent warnings
+        RuntimeManager.PlayOneShot(sfx, transform.position);
+    }
+
+    public void AddCoins(int i){
+        _resource.Add(_coin, i);
+    }
+
+    public void AddTime(float time)
+    {
+        if (time <= 0f) return;
+        _addedTime += time;
+    }
+
+    public void RemoveTime(float time)
+    {
+        if (time <= 0f) return;
+        _addedTime -= time;
     }
 }
