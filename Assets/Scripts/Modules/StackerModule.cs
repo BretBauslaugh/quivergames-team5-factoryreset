@@ -31,9 +31,8 @@ public class StackerModule : MonoBehaviour
 
         try
         {
-            int amount = source.TryGetComponent(out StackerModule _)
-                ? sourceAmount * _stackMultiplier
-                : _baseAmount;
+            long next = source.TryGetComponent(out StackerModule _) ? (long)sourceAmount * _stackMultiplier : _baseAmount;
+            int amount = (int)System.Math.Min(next, Resource.maxAmount);
             _building.PayOut(_canister, amount);
         }
         finally { _chain.Remove(this); }

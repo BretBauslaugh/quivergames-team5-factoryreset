@@ -136,13 +136,19 @@ public  class BuildingInstance : MonoBehaviour
                     mult *= e.Multiplier;
                     if (n.TryGetComponent(out IPayoutListener l)) (boosted ??= new()).Add(l);
                 }
-                if (n.TryGetComponent(out IDirectionalEnhancer dir)) mult *= dir.MultiplierFor(Cell);
+                if (n.TryGetComponent(out IDirectionalEnhancer dir))
+                {
+                    float m = dir.MultiplierFor(Cell);
+                    mult *= m;
+                    if (m > 1f && n.TryGetComponent(out IPayoutListener pl)) (boosted ??= new()).Add(pl);
+                }
             }
 
             if (_grid.IsRowFull(Cell.z)) mult *= LineBonus(_grid.Row(Cell.z));
             if (_grid.IsColumnFull(Cell.x)) mult *= LineBonus(_grid.Column(Cell.x));
             if (Charged) { mult *= _chargeMult; Charged = false; }
-            paid = Mathf.RoundToInt((amount + flat) * mult);
+            double raw = ((double)amount + flat) * mult;
+            paid = (int)System.Math.Clamp(System.Math.Round(raw), 0.0, Resource.maxAmount);
         }
 
         _resources.Add(type, paid);
@@ -161,7 +167,7 @@ public  class BuildingInstance : MonoBehaviour
 
     public void PayOut(ResourceAmount[] rewards, int times)
     {
-        foreach (var r in rewards) PayOut(r.Type, r.Amount * times);
+        foreach (var r in rewards) PayOut(r.Type, (int)System.Math.Min((long)r.Amount * times, Resource.maxAmount));
     }
 
     private void NotifyStackers(int baseAmount)
@@ -258,7 +264,7 @@ public  class BuildingInstance : MonoBehaviour
     {
         if (_grid == null) return;
         foreach (var n in new System.Collections.Generic.List<BuildingInstance>(_grid.Neighbours(Cell)))
-            if (n.TryGetComponent(out IOutcomeListener l)) l.OnNeighborFailure();
+            if (n.TryGetComponent(out IOutcomeListener l)) l.OnNeighborFailure(this);
     }
 
 }

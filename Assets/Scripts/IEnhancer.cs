@@ -13,5 +13,5 @@ public interface IFlatEnhancer
 public interface IOutcomeListener
 {
     void OnNeighborSuccess();
-    void OnNeighborFailure();
+    void OnNeighborFailure(BuildingInstance source);
 }

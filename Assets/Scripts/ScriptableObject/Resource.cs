@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class Resource : ScriptableObject
 {
     public ResourceAmount[] _startingAmount;
+    public const int maxAmount = int.MaxValue;
     [SerializeField] private GameEvent _onChanged;
 
     private readonly Dictionary<ResourceType, int> _amounts = new();
@@ -19,7 +20,7 @@ public class Resource : ScriptableObject
     public int Get(ResourceType t) => _amounts.TryGetValue(t, out var v) ? v : 0;
     public void Add(ResourceType t, int amount)
     {
-        _amounts[t] = Get(t) + amount;
+        _amounts[t] = (int)System.Math.Clamp((long)Get(t) + amount, int.MinValue, maxAmount);
         RaiseChanged();
     }
 

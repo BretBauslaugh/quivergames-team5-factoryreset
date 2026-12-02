@@ -187,7 +187,7 @@ public class QuotaManager : MonoBehaviour
             int reward = Mathf.RoundToInt((_coinBase + _coinPerRound * (_round - 1)) * coinMult);
             _resource.Add(_coin, reward);
             _resource.Add(_canister, -total);
-            _quota = Mathf.RoundToInt(_quota * (1f + growth));
+            _quota = (int)System.Math.Min(System.Math.Round(total * (1.0 + growth)), Resource.maxAmount);
             _round++;
             _quotaMet = false;
             CheckRoundPoolChanges();
