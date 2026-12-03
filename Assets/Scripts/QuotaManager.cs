@@ -3,6 +3,7 @@ using System.Collections;
 using FMOD.Studio;
 using FMODUnity;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
@@ -20,6 +21,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private Shop _shop;
     [SerializeField] private GameObject _shopCanvas; //this will be hidden during the game over sequence
     [SerializeField] private GameObject _gameAudio; //we need to reference the gameobject thats playing Ambience and Music so we can turn it off when the game is over
+    [SerializeField] private StudioEventEmitter _gameMusic; //music reference specifically needed to change the music parameters for the day and night cycles
     [SerializeField] private GameObject _pauseButton; //we need to reference the pause button gameobject because it needs to be disabled when its game over
     [SerializeField] private GameObject _quotaMetText; //gameobject is needed because of animation and SFX that would also need to be enabled. this is also the label that shows when quota is met before time ends
     [SerializeField] private UI.Tutorial tutorial;
@@ -38,6 +40,8 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private GameObject _victoryPanel;
     [SerializeField] private GameObject _nextRoundPanel;
     [Header("Values")]
+    public bool nightCycle { get; set; } //public get private set so other scripts can check if it is the night cycle
+    [SerializeField] private float _nightCycleTime = 30f;
     [SerializeField] private float _roundTime = 120f;
     [SerializeField] private int _startQuota = 1000;
     [SerializeField, Range(0f, 1f)] private float _baseGrowth = 0.10f;
@@ -54,6 +58,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private float secondWarning = 10f;
     [Header("GAME OVER")]
     [SerializeField] private float _gameOverExplodeTime = 0.15f; //the time in between each module would explode when time reaches 0
+    [SerializeField] private float _gameOverPanelTimeDelay = 1.5f; //the delay in when the game over pop up appears
     [SerializeField] private bool _gameOver; //game over panel will appear if this is true
     [Header("FMOD")]
     [SerializeField] private EventReference canisterCollectSfx;
@@ -61,6 +66,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private EventReference timeTickingSfx;
     [SerializeField] private EventReference firstWarningSfx;
     [SerializeField] private EventReference secondWarningSfx; 
+    [SerializeField] private EventReference dayTimeSfx; 
 
     
     private EventInstance _timeTickingInstance; //declares instance for time ticking warning sfx so it would be played later in CheckTimeForWarnings()
@@ -90,9 +96,8 @@ public class QuotaManager : MonoBehaviour
         _timeTickingInstance = RuntimeManager.CreateInstance(timeTickingSfx);
         Time.timeScale = 1f;
         _quota = _startQuota;
-        _currentRoundTime = _roundTime;
-        _timeLeft = _currentRoundTime;
         _running = true;
+        Nighttime();
         if (_gameOverPanel) _gameOverPanel.SetActive(false);
         if (_victoryPanel) _victoryPanel.SetActive(false);
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
@@ -103,17 +108,34 @@ public class QuotaManager : MonoBehaviour
         _scrappyAnimator.SetBool("Happy", false);
     }
 
+    private void Nighttime() //function that executes to set up the night cycle
+    {
+        nightCycle = true;
+        if (_gameMusic) _gameMusic.SetParameter("Time",0);
+        _currentRoundTime = _nightCycleTime;
+        _timeLeft = _currentRoundTime;
+    }
+    private void Daytime() //function that executes to set up the day cycle
+    {
+        nightCycle = false;
+        if (_gameMusic) _gameMusic.SetParameter("Time",1);
+        _currentRoundTime = _roundTime;
+        _timeLeft = _currentRoundTime;
+        Playsfx(dayTimeSfx);
+        _timeWarningText.text = $"Day Started!";
+        StartCoroutine(removeWarning(1));
+    }
+
     void Update()
     {
         // time
         if (!_running) return;
-        //_timeLeft = _timeChanged;
         _timeLeft -= Time.deltaTime;
-        CheckTimeForWarnings();
-        //Tween.PunchScale(_timerText.transform, _timerAnimation);
+        if (!nightCycle) CheckTimeForWarnings(); //these warnings only matter for daytime cycle
         if (_timeLeft <= -1f) 
-        { 
-            Resolve();
+        {
+            if (!nightCycle) Resolve();
+            else Daytime();
             return;
         }
         //
@@ -188,7 +210,7 @@ public class QuotaManager : MonoBehaviour
         if(total >= _quota)
         {
             // QUOTA MET!
-            if (tutorial != null)  tutorial.ClearTutorial(); //wipe out any remaining tutorial popups
+            if (tutorial) tutorial.ClearTutorial(); //wipe out any remaining tutorial popups
             _totalCanisters += total; //adding current canisters to total for the game over screen
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
             float overshoot = (total - _quota) / (float)_quota;
@@ -207,6 +229,7 @@ public class QuotaManager : MonoBehaviour
         else
         {
             // GAME OVER
+            if (tutorial) tutorial.ClearTutorial(); //wipe out any remaining tutorial popups
             _totalCanisters += _resource.Get(_canister);  //adding current quota to total (including any quota made during the current round) 
             _running = false;
             _timeLeft = 0f;
@@ -214,6 +237,7 @@ public class QuotaManager : MonoBehaviour
             _pauseButton.SetActive(false); //disables pause button when game is over
             _shopCanvas.SetActive(false);
             StartCoroutine(DestroyAll(_gameOverExplodeTime)); //modules will start exploding
+            StartCoroutine(ShowGameOverPanel(_gameOverPanelTimeDelay));
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
             if (_postGameDetails) //updating game over panel
             {
@@ -231,17 +255,22 @@ public class QuotaManager : MonoBehaviour
     {
         foreach(var b in _buildingGrid.AllBuildings())
         {
-            int buildingCount = _buildingGrid.AllBuildings().Count + 1;
+            int buildingCount = _buildingGrid.AllBuildings().Count;
             b.TryDestroy(b.gameObject);
             _explodedModules++; //check _explodedModules integer for more information
             yield return new WaitForSeconds(time);
-            if (_explodedModules >= buildingCount && _gameOverPanel)
-            {
-                _gameOverPanel.SetActive(true); //showing game over panel
-                _timeWarningText.text = ""; //getting rid of quota failed text
-                _timeWarningPlaying = false;
-            } 
         }
+    }
+
+    public IEnumerator ShowGameOverPanel(float time)
+    { 
+        yield return new WaitForSeconds(time);
+        if (_gameOverPanel)
+        {
+            _gameOverPanel.SetActive(true); //showing game over panel
+            _timeWarningText.text = ""; //getting rid of quota failed text
+            _timeWarningPlaying = false;
+        } 
     }
 
     private void CheckRoundPoolChanges()
