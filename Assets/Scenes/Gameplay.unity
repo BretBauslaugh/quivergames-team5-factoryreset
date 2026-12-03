@@ -8175,7 +8175,7 @@ MonoBehaviour:
   _gameOverPanel: {fileID: 1721409134}
   _victoryPanel: {fileID: 0}
   _nextRoundPanel: {fileID: 1062154472}
-  _roundTime: 60
+  _roundTime: 3
   _startQuota: 800
   _baseGrowth: 0.2
   _overshootWeight: 0
@@ -8189,6 +8189,8 @@ MonoBehaviour:
   _maxRoundTime: 300
   firstWarning: 30
   secondWarning: 10
+  _gameOverExplodeTime: 0.5
+  _gameOver: 0
   canisterCollectSfx:
     Guid:
       Data1: -633295120

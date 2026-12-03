@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42fa89835bae59845b280bc98d6d8c4e, type: 3}
   m_Name: Resource_Canister
   m_EditorClassIdentifier: Assembly-CSharp::ResourceType
-  DisplayName: Steam Canister
+  DisplayName: Steam Canisters
   PopupColor: {r: 0, g: 1, b: 0, a: 1}
   Enhanceable: 1

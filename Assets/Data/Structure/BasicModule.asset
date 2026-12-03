@@ -71,8 +71,8 @@ MonoBehaviour:
       Path: event:/UI/UI_EventPopup_OnPress
     Explosion:
       Guid:
-        Data1: 0
-        Data2: 0
-        Data3: 0
-        Data4: 0
-      Path: 
+        Data1: -251100853
+        Data2: 1092926214
+        Data3: -1266880631
+        Data4: 1956712973
+      Path: event:/SFX/SFX_UnstableModule_Explode
