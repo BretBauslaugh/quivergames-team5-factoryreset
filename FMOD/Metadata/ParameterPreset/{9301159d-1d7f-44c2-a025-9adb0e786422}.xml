@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{9301159d-1d7f-44c2-a025-9adb0e786422}">
+		<property name="name">
+			<value>Time</value>
+		</property>
+		<relationship name="folder">
+			<destination>{677848a0-5f7d-4385-81d1-385debe913ed}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{82eb7c1f-9411-4b20-88af-7c606bfa1aae}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{82eb7c1f-9411-4b20-88af-7c606bfa1aae}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Night</value>
+			<value>Day</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
