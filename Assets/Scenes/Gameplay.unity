@@ -2057,6 +2057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _grid: {fileID: 45728441}
+  _floor: {fileID: 1455849285}
 --- !u!65 &1455849285
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2247,6 +2248,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 185777785}
+    - target: {fileID: 2629033664028662661, guid: d1788770317bc4a45ab851bb0fdf15fa, type: 3}
+      propertyPath: pool0.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629033664028662661, guid: d1788770317bc4a45ab851bb0fdf15fa, type: 3}
+      propertyPath: 'pool0.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 8d0f62d489f36aa48bcb47a406d32cd7, type: 2}
     - target: {fileID: 2632215970067680700, guid: d1788770317bc4a45ab851bb0fdf15fa, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3274,6 +3283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _grid: {fileID: 45728441}
+  _floor: {fileID: 1455849285}
 --- !u!1 &2055186730
 GameObject:
   m_ObjectHideFlags: 0

@@ -77,13 +77,6 @@ public  class BuildingInstance : MonoBehaviour
         grid.Register(this, Cell);
     }
 
-    private float LineBonus(System.Collections.Generic.IEnumerable<BuildingInstance> line)
-    {
-        foreach (var b in line)
-            if (b != this && b.TryGetComponent(out IRowEnhancer r)) return r.RowMultiplier;
-        return 1f;
-    }
-
     private void OnDestroy()
     {
         if(_grid != null)
@@ -141,8 +134,7 @@ public  class BuildingInstance : MonoBehaviour
                 }
             }
 
-            if (_grid.IsRowFull(Cell.z)) mult *= LineBonus(_grid.Row(Cell.z));
-            if (_grid.IsColumnFull(Cell.x)) mult *= LineBonus(_grid.Column(Cell.x));
+            mult *= _grid.AreaMultiplier(this);
             if (Charged) { mult *= _chargeMult; Charged = false; }
             double raw = ((double)amount + flat) * mult;
             paid = (int)System.Math.Clamp(System.Math.Round(raw), 0.0, Resource.maxAmount);

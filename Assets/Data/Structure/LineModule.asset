@@ -21,7 +21,7 @@ MonoBehaviour:
     Amount: 5
   prefab: {fileID: 6656758709929076083, guid: 2d224b7c37ce85048bbf3297bbc300a4, type: 3}
   Event:
-    Enabled: 0
+    Enabled: 4
     LookAtResource: {fileID: 0}
     Time: 1
     MinTime: 1
