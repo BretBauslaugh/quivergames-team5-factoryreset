@@ -18,6 +18,7 @@ public class QuotaManager : MonoBehaviour
     [Header("References")]
     [SerializeField] private Animator _scrappyAnimator;
     [SerializeField] private Shop _shop;
+    [SerializeField] private GameObject _shopCanvas; //this will be hidden during the game over sequence
     [SerializeField] private GameObject _gameAudio; //we need to reference the gameobject thats playing Ambience and Music so we can turn it off when the game is over
     [SerializeField] private GameObject _pauseButton; //we need to reference the pause button gameobject because it needs to be disabled when its game over
     [SerializeField] private GameObject _quotaMetText; //gameobject is needed because of animation and SFX that would also need to be enabled. this is also the label that shows when quota is met before time ends
@@ -52,8 +53,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private float firstWarning = 30f;
     [SerializeField] private float secondWarning = 10f;
     [Header("GAME OVER")]
-    [SerializeField] private float _gameOverExplodeTime = 0.5f; //the time in between each module would explode when time reaches 0
-    [SerializeField] private float _gameOverExplodeTimeSubtractor = 0.2f; //make explode time a little faster if there are many modules 
+    [SerializeField] private float _gameOverExplodeTime = 0.15f; //the time in between each module would explode when time reaches 0
     [SerializeField] private bool _gameOver; //game over panel will appear if this is true
     [Header("FMOD")]
     [SerializeField] private EventReference canisterCollectSfx;
@@ -148,6 +148,11 @@ public class QuotaManager : MonoBehaviour
             TimeTickingSFX(1);
             StartCoroutine(removeWarning(2));
         }
+
+        if (time <= -1)
+        {
+            _timeWarningText.text = $"Quota Failed!";
+        }
     }
 
     IEnumerator removeWarning(int time) //simple coroutine to disable warning label from above
@@ -207,6 +212,7 @@ public class QuotaManager : MonoBehaviour
             _timeLeft = 0f;
             _gameAudio.SetActive(false); //disables ambience and music gameobject, which would turn those sounds off.
             _pauseButton.SetActive(false); //disables pause button when game is over
+            _shopCanvas.SetActive(false);
             StartCoroutine(DestroyAll(_gameOverExplodeTime)); //modules will start exploding
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
             if (_postGameDetails) //updating game over panel
@@ -225,12 +231,16 @@ public class QuotaManager : MonoBehaviour
     {
         foreach(var b in _buildingGrid.AllBuildings())
         {
-            int buildingCount = _buildingGrid.AllBuildings().Count;
+            int buildingCount = _buildingGrid.AllBuildings().Count + 1;
             b.TryDestroy(b.gameObject);
             _explodedModules++; //check _explodedModules integer for more information
-            _gameOverExplodeTime -= _gameOverExplodeTimeSubtractor;
             yield return new WaitForSeconds(time);
-            if (_explodedModules >= buildingCount && _gameOverPanel) _gameOverPanel.SetActive(true); 
+            if (_explodedModules >= buildingCount && _gameOverPanel)
+            {
+                _gameOverPanel.SetActive(true); //showing game over panel
+                _timeWarningText.text = ""; //getting rid of quota failed text
+                _timeWarningPlaying = false;
+            } 
         }
     }
 
