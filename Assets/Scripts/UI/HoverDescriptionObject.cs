@@ -9,13 +9,11 @@ public class HoverDescriptionObject : MonoBehaviour, IPointerEnterHandler, IPoin
 
     void Start()
     {
-        GameObject[] textBoxes = GameObject.FindGameObjectsWithTag("ModuleInfoUI");
-        if(textBoxes[0] != null){
-            textDescriptionBox = textBoxes[0];
-        }
+        FindBox();
     }
 
     public void OnPointerEnter(PointerEventData eventData){
+        FindBox();
         if(textDescriptionBox!=null){
             textDescriptionBox.GetComponent<Hovertext>().SetDescriptionText(moduleDescription);
             textDescriptionBox.GetComponent<Hovertext>().SetNameText(moduleName);
@@ -23,6 +21,7 @@ public class HoverDescriptionObject : MonoBehaviour, IPointerEnterHandler, IPoin
     }
 
     public void OnPointerExit(PointerEventData eventData){
+        FindBox();
         if(textDescriptionBox!=null){
             textDescriptionBox.GetComponent<Hovertext>().SetDescriptionText("");
             textDescriptionBox.GetComponent<Hovertext>().SetNameText("");
@@ -32,6 +31,13 @@ public class HoverDescriptionObject : MonoBehaviour, IPointerEnterHandler, IPoin
     public void SetInfo(string s1, string s2){
         moduleName = s1;
         moduleDescription = s2;
+    }
+
+    public void FindBox(){
+        GameObject[] textBoxes = GameObject.FindGameObjectsWithTag("ModuleInfoUI");
+        if(textBoxes[0] != null){
+            textDescriptionBox = textBoxes[0];
+        }
     }
 
 

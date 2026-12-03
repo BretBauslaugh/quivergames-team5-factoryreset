@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Grandpa : MoveToPointObject
 {
+    private int grandpaHP = 5;
     public float walkingDistance = 50f;
     public override void FindTarget(){
         GameObject[] modules = GameObject.FindGameObjectsWithTag("Module");
@@ -38,6 +39,13 @@ public class Grandpa : MoveToPointObject
                 targetObject.gameObject.GetComponent<BuildingInstance>().TryDestroy(targetObject);
                 Destroy(gameObject);
             }
+            Destroy(gameObject);
+        }
+    }
+
+    public void DamageGrandpa(){
+        grandpaHP--;
+        if(grandpaHP <= 0){
             Destroy(gameObject);
         }
     }
