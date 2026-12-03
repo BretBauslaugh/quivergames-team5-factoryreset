@@ -10,30 +10,33 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 183a7dbc8cbf992408f4c117b0d6b523, type: 3}
-  m_Name: UnstableGenerator
+  m_Name: SlotMachine
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
-  DisplayName: Unstable Module
-  Description: Generates 100 Canisters every 8 seconds. Periodically has an event.
-    Failure to beat event causes machine to EXPLODE
-  structureIcon: {fileID: 21300000, guid: 6721595ecf1e0364e92f4433d2cd7a5a, type: 3}
+  DisplayName: Slot Machine
+  Description: Every 10 seconds, 10% chance to generate 1000 canisters and 90% chance
+    to DESTROY 50 Canisters
+  structureIcon: {fileID: 21300000, guid: 5c41147aaa23e0c43b0da2a175200a16, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
-    Amount: 3
-  prefab: {fileID: 5842111772823241907, guid: f4cce29c5f513954e854be289a6ff299, type: 3}
+    Amount: 4
+  prefab: {fileID: 125711113443891216, guid: 417efb257a8b208479f983a8f87fccc8, type: 3}
   Event:
-    Enabled: 11
+    Enabled: 32
     LookAtResource: {fileID: 0}
-    Time: 4
-    MinTime: 10
-    MaxTime: 20
-    MinValue: 0
-    MaxValue: 0
-    PressNeeded: 3
+    Time: 0
+    MinTime: 0
+    MaxTime: 0
+    MinValue: 1
+    MaxValue: 1
+    PressNeeded: 1
     Reward: []
-    FailLost: []
+    FailLost:
+    - Type: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
+      Amount: 50
     Chance: 0.1
+    Multiplier: 1
     Divider: 1
-    DestroyOnFail: 1
+    DestroyOnFail: 0
   UI:
     Prompt: ' '
     ScreenOffset: {x: 0, y: 200}
@@ -76,5 +79,5 @@ MonoBehaviour:
       Path: event:/SFX/SFX_UnstableModule_Explode
   Production:
   - Type: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
-    Amount: 100
-  GeneratePeriod: 5
+    Amount: 1000
+  GeneratePeriod: 10

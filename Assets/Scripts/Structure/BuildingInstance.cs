@@ -1,3 +1,5 @@
+using FMOD.Studio;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -6,7 +8,7 @@ public  class BuildingInstance : MonoBehaviour
 {
     [SerializeField] private Structure _data;
     [SerializeField] private Resource _resources;
-    [SerializeField] private ResourceType _coinResource;    
+    [SerializeField] private ResourceType _coinResource;
 
     public Structure Data => _data;
     public BuildingGrid Grid => _grid;
@@ -31,11 +33,6 @@ public  class BuildingInstance : MonoBehaviour
         if(gameObject.layer == LayerMask.NameToLayer("Preview")) return;
         //PrintCurrentInfo();
 
-    }
-
-    void Update()
-    {
-        
     }
 
     void Awake()
@@ -214,20 +211,34 @@ public  class BuildingInstance : MonoBehaviour
         return true;
     }
 
-    public void TryDestroy(GameObject moduleToDestory)  //Destroy stuff goes in here
+    public void TryDestroy(GameObject moduleToDestroy)  //Destroy stuff goes in here
     {
-        if(moduleToDestory.TryGetComponent(out BuildingInstance b) && !b._exploded)
+        if(moduleToDestroy.TryGetComponent(out BuildingInstance b) && !b._exploded)
         {
             b._exploded = true;
+            Instantiate(_resources._VFX, b.transform.position, b.transform.rotation);
+            Playsfx(_data.Sfx.Explosion);
             ModuleExploded?.Invoke(b);
         }
 
         if (_wreckagePrefab == null) _wreckagePrefab = Resources.Load<GameObject>("Wreckage");
         if (_wreckagePrefab == null) return;
 
-        Transform moduleTransform = moduleToDestory.transform;
-        Destroy(moduleToDestory, 1f);
+        Transform moduleTransform = moduleToDestroy.transform;
+        Destroy(moduleToDestroy);
         Instantiate(_wreckagePrefab, moduleTransform.position.Flatten(), moduleTransform.rotation);
+    }
+    
+    public void Playsfx(EventReference sfx)
+    {
+        if (sfx.IsNull)
+        {
+            Debug.LogError("ERROR: [FMOD] Event not found.");
+            return;
+        }
+        EventInstance instance = RuntimeManager.CreateInstance(sfx);
+        instance.set3DAttributes(RuntimeUtils.To3DAttributes(transform.position)); //added to prevent warnings
+        RuntimeManager.PlayOneShot(sfx, transform.position);
     }
 
     public void DisplayDescription(){

@@ -143,8 +143,9 @@ public class Outline : MonoBehaviour {
       // Remove outline shaders
       var materials = renderer.sharedMaterials.ToList();
 
-      materials.Remove(outlineMaskMaterial);
-      materials.Remove(outlineFillMaterial);
+      if (outlineMaskMaterial) materials.Remove(outlineMaskMaterial);
+      if (outlineFillMaterial) materials.Remove(outlineFillMaterial);
+      // added if statements to prevent outline errors with game over explosion
 
       renderer.materials = materials.ToArray();
     }

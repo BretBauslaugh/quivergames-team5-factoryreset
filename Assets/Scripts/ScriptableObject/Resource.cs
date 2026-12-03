@@ -9,6 +9,7 @@ public class Resource : ScriptableObject
     public ResourceAmount[] _startingAmount;
     public const int maxAmount = int.MaxValue;
     [SerializeField] private GameEvent _onChanged;
+    public GameObject _VFX; //explosion prefab to instantiate
 
     private readonly Dictionary<ResourceType, int> _amounts = new();
 
