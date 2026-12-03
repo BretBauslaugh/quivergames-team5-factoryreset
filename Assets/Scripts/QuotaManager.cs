@@ -14,6 +14,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private Resource _resource;
     [SerializeField] private ResourceType _canister;
     [SerializeField] private ResourceType _coin;
+    [SerializeField] private BuildingGrid _buildingGrid;
     [Header("References")]
     [SerializeField] private Animator _scrappyAnimator;
     [SerializeField] private Shop _shop;
@@ -201,6 +202,7 @@ public class QuotaManager : MonoBehaviour
             Time.timeScale = 0f;
             _gameAudio.SetActive(false); //disables ambience and music gameobject, which would turn those sounds off.
             _pauseButton.SetActive(false); //disables pause button when game is over
+            DestroyAll();
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
             if (_gameOverPanel) _gameOverPanel.SetActive(true);
             if (_postGameDetails)
@@ -212,6 +214,14 @@ public class QuotaManager : MonoBehaviour
                 }
                 _postGameDetails.text = $"But hey, you got to Quota #{_round}\nand made {_totalCanisters} steam canisters!";
             }
+        }
+    }
+
+    public void DestroyAll()
+    {
+        foreach(var b in _buildingGrid.AllBuildings())
+        {
+            b.TryDestroy(b.gameObject);
         }
     }
 
