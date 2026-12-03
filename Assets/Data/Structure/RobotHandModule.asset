@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Robot Hand
   Description: Automatically completes events in adjacent tiles
-  structureIcon: {fileID: 21300000, guid: 2d660a653be067e4ea2cb39474386274, type: 3}
+  structureIcon: {fileID: 21300000, guid: feb1af22c9fe4bb46bc577c883420327, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 5

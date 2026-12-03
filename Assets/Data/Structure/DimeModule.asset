@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Dime Module
   Description: Adjacent Modules produce 10 more Canisters
-  structureIcon: {fileID: 21300000, guid: 2e962e9717906da4aa16390abd3176b1, type: 3}
+  structureIcon: {fileID: 21300000, guid: 692ec12c0b69f1b4cbc32474470cb6be, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 3

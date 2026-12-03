@@ -15,7 +15,7 @@ MonoBehaviour:
   DisplayName: Unstable Module
   Description: Generates 100 Canisters every 8 seconds. Periodically has an event.
     Failure to beat event causes machine to EXPLODE
-  structureIcon: {fileID: 21300000, guid: 6721595ecf1e0364e92f4433d2cd7a5a, type: 3}
+  structureIcon: {fileID: 21300000, guid: 495ccce25abfcdc47b19ef82bb4b2f23, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 3
