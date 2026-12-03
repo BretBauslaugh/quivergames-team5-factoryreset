@@ -9,6 +9,8 @@ public class BuildingGrid : MonoBehaviour
     private readonly Dictionary<Vector3Int, BuildingInstance> _cells = new();
     private static readonly Vector3Int[] Dirs = { new(1, 0, 0), new(-1, 0, 0), new(0, 0, 1), new(0, 0, -1) };
 
+    public List<BuildingInstance> AllBuildings() => new List<BuildingInstance>(_cells.Values);
+
     public Vector3Int ToCell(Vector3 world)
     {
         var c = _grid.WorldToCell(world);

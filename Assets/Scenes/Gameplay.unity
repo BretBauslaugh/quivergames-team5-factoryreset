@@ -8119,6 +8119,7 @@ MonoBehaviour:
   _resource: {fileID: 11400000, guid: ff5d5703e3f67aa4886368787cbc2d70, type: 2}
   _canister: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
   _coin: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
+  _buildingGrid: {fileID: 1455849284}
   _scrappyAnimator: {fileID: 1896168581}
   _shop: {fileID: 444395350}
   _gameAudio: {fileID: 675096603}
