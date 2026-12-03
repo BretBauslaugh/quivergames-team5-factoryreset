@@ -51,6 +51,10 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private float _maxRoundTime = 300f;
     [SerializeField] private float firstWarning = 30f;
     [SerializeField] private float secondWarning = 10f;
+    [Header("GAME OVER")]
+    [SerializeField] private float _gameOverExplodeTime = 0.5f; //the time in between each module would explode when time reaches 0
+
+    [SerializeField] private bool _gameOver; //game over panel will appear if this is true
     [Header("FMOD")]
     [SerializeField] private EventReference canisterCollectSfx;
     [SerializeField] private EventReference quotaMetSfx;
@@ -71,7 +75,7 @@ public class QuotaManager : MonoBehaviour
     private bool _timeWarningPlaying; //prevents warning SFX from being spammed
     private string _previousCanister; //check to see when canister value is changed so the popup animation and SFX will play
     private string _extra;
-
+    private int _explodedModules; //For the game over explosion section, we are counting how many modules have exploded and checking if it matches with the number of modules on the board so we can finish the sequence and display the game over panel. (check DestroyAll function)
     private float _addedTime;
 
     public static QuotaManager Instance { get; private set; }
@@ -201,29 +205,31 @@ public class QuotaManager : MonoBehaviour
             _totalCanisters += _resource.Get(_canister);  //adding current quota to total (including any quota made during the current round) 
             _running = false;
             _timeLeft = 0f;
-            Time.timeScale = 0f;
             _gameAudio.SetActive(false); //disables ambience and music gameobject, which would turn those sounds off.
             _pauseButton.SetActive(false); //disables pause button when game is over
-            DestroyAll();
+            StartCoroutine(DestroyAll(_gameOverExplodeTime)); //modules will start exploding
             _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
-            if (_gameOverPanel) _gameOverPanel.SetActive(true);
-            if (_postGameDetails)
+            if (_postGameDetails) //updating game over panel
             {
                 if (_totalCanisters == 0)
                 {
                     _postGameDetails.text = $"and you didn't even make any steam canisters!";
                     return;
                 }
-                _postGameDetails.text = $"But hey, you got to Quota #{_round}\nand made {_totalCanisters} steam canisters!";
+                _postGameDetails.text = $"But hey, you got to Day {_round}\nand made {_totalCanisters} steam canisters!";
             }
         }
     }
 
-    public void DestroyAll()
+    public IEnumerator DestroyAll(float time)
     {
         foreach(var b in _buildingGrid.AllBuildings())
         {
+            int buildingCount = _buildingGrid.AllBuildings().Count;
             b.TryDestroy(b.gameObject);
+            _explodedModules++; //check _explodedModules integer for more information
+            if (_explodedModules >= buildingCount && _gameOverPanel) _gameOverPanel.SetActive(true); 
+            yield return new WaitForSeconds(time);
         }
     }
 
@@ -267,7 +273,7 @@ public class QuotaManager : MonoBehaviour
         }
         if (_canisterText)
         {
-            _canisterText.text = $"<b>Round #{_round}:</b> {_resource.Get(_canister)} / {_quota}";
+            _canisterText.text = $"<b>Day {_round}:</b> {_resource.Get(_canister)} / {_quota}";
             if (_previousCanister != _canisterText.text) //checking if canister text actually changed
             {
                 Tween.PunchScale(_canisterText.transform, _quotaAnimation);
