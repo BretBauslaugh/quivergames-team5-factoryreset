@@ -53,7 +53,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private float secondWarning = 10f;
     [Header("GAME OVER")]
     [SerializeField] private float _gameOverExplodeTime = 0.5f; //the time in between each module would explode when time reaches 0
-
+    [SerializeField] private float _gameOverExplodeTimeSubtractor = 0.2f; //make explode time a little faster if there are many modules 
     [SerializeField] private bool _gameOver; //game over panel will appear if this is true
     [Header("FMOD")]
     [SerializeField] private EventReference canisterCollectSfx;
@@ -228,8 +228,9 @@ public class QuotaManager : MonoBehaviour
             int buildingCount = _buildingGrid.AllBuildings().Count;
             b.TryDestroy(b.gameObject);
             _explodedModules++; //check _explodedModules integer for more information
-            if (_explodedModules >= buildingCount && _gameOverPanel) _gameOverPanel.SetActive(true); 
+            _gameOverExplodeTime -= _gameOverExplodeTimeSubtractor;
             yield return new WaitForSeconds(time);
+            if (_explodedModules >= buildingCount && _gameOverPanel) _gameOverPanel.SetActive(true); 
         }
     }
 
