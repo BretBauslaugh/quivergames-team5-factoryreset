@@ -26,6 +26,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private GameObject _quotaMetText; //gameobject is needed because of animation and SFX that would also need to be enabled. this is also the label that shows when quota is met before time ends
     [SerializeField] private UI.Tutorial tutorial;
     [SerializeField] private GameObject grandpaSpawner; //object with grandpaspawner
+    [SerializeField] private GameObject _startDayButton; //start day button that should only appear in nighttime
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _timeWarningText;
@@ -110,13 +111,17 @@ public class QuotaManager : MonoBehaviour
 
     private void Nighttime() //function that executes to set up the night cycle
     {
+        _startDayButton.SetActive(true);
         nightCycle = true;
         if (_gameMusic) _gameMusic.SetParameter("Time",0);
         _currentRoundTime = _nightCycleTime;
         _timeLeft = _currentRoundTime;
     }
+
+    public void SkipToDaytime() => Daytime(); //for skip/start day button
     private void Daytime() //function that executes to set up the day cycle
     {
+        _startDayButton.SetActive(false);
         nightCycle = false;
         if (_gameMusic) _gameMusic.SetParameter("Time",1);
         _currentRoundTime = _roundTime;
