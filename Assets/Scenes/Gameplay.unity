@@ -8004,8 +8004,8 @@ MonoBehaviour:
   _gameOverPanel: {fileID: 1721409134}
   _victoryPanel: {fileID: 0}
   _nextRoundPanel: {fileID: 1062154472}
-  _roundTime: 15
-  _startQuota: 7000000
+  _roundTime: 60
+  _startQuota: 700
   _baseGrowth: 0.2
   _overshootWeight: 0
   _maxGrowth: 1
