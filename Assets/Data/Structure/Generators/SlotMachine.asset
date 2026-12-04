@@ -15,7 +15,7 @@ MonoBehaviour:
   DisplayName: Slot Machine
   Description: Every 10 seconds, 10% chance to generate 1000 canisters and 90% chance
     to DESTROY 50 Canisters
-  structureIcon: {fileID: 21300000, guid: 5c41147aaa23e0c43b0da2a175200a16, type: 3}
+  structureIcon: {fileID: 21300000, guid: a4e269a92e338064e925d085f2227d55, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 4

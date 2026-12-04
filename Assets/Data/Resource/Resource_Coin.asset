@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42fa89835bae59845b280bc98d6d8c4e, type: 3}
   m_Name: Resource_Coin
   m_EditorClassIdentifier: Assembly-CSharp::ResourceType
-  DisplayName: Coins
+  DisplayName: Coin
   PopupColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   Enhanceable: 0
