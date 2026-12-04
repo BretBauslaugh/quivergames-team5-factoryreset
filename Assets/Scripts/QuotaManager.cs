@@ -41,8 +41,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private GameObject _victoryPanel;
     [SerializeField] private GameObject _nextRoundPanel;
     [Header("Values")]
-    public bool nightCycle { get; set; } //public get private set so other scripts can check if it is the night cycle
-    [SerializeField] private float _nightCycleTime = 30f;
+    [SerializeField] private float _firstRoundTime = 120f;
     [SerializeField] private float _roundTime = 120f;
     [SerializeField] private int _startQuota = 1000;
     [SerializeField, Range(0f, 1f)] private float _baseGrowth = 0.10f;
@@ -98,7 +97,9 @@ public class QuotaManager : MonoBehaviour
         Time.timeScale = 1f;
         _quota = _startQuota;
         _running = true;
-        Nighttime();
+        _currentRoundTime = _firstRoundTime;
+        _timeLeft = _currentRoundTime;
+        if (_gameMusic) _gameMusic.SetParameter("Time",0);
         if (_gameOverPanel) _gameOverPanel.SetActive(false);
         if (_victoryPanel) _victoryPanel.SetActive(false);
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
@@ -109,38 +110,14 @@ public class QuotaManager : MonoBehaviour
         _scrappyAnimator.SetBool("Happy", false);
     }
 
-    private void Nighttime() //function that executes to set up the night cycle
-    {
-        _startDayButton.SetActive(true);
-        nightCycle = true;
-        if (_gameMusic) _gameMusic.SetParameter("Time",0);
-        _currentRoundTime = _nightCycleTime;
-        _timeLeft = _currentRoundTime;
-    }
-
-    public void SkipToDaytime() => Daytime(); //for skip/start day button
-    private void Daytime() //function that executes to set up the day cycle
-    {
-        _startDayButton.SetActive(false);
-        nightCycle = false;
-        if (_gameMusic) _gameMusic.SetParameter("Time",1);
-        _currentRoundTime = _roundTime;
-        _timeLeft = _currentRoundTime;
-        Playsfx(dayTimeSfx);
-        _timeWarningText.text = $"Day Started!";
-        StartCoroutine(removeWarning(1));
-    }
-
     void Update()
     {
         // time
         if (!_running) return;
         _timeLeft -= Time.deltaTime;
-        if (!nightCycle) CheckTimeForWarnings(); //these warnings only matter for daytime cycle
         if (_timeLeft <= -1f) 
         {
-            if (!nightCycle) Resolve();
-            else Daytime();
+            Resolve();
             return;
         }
         //
@@ -228,7 +205,11 @@ public class QuotaManager : MonoBehaviour
             _round++;
             _quotaMet = false;
             CheckRoundPoolChanges();
-            _currentRoundTime = Mathf.Min(_currentRoundTime + _timePerRound, _maxRoundTime);
+            if (_round == 2)
+            {
+                _currentRoundTime = _roundTime; //set the time to back to the actual round time for day 2
+            }
+            else _currentRoundTime = Mathf.Min(_currentRoundTime + _timePerRound, _maxRoundTime);
             StartCoroutine(Intermission(reward));
         }
         else
@@ -350,6 +331,7 @@ public class QuotaManager : MonoBehaviour
         _scrappyAnimator.SetBool("Happy", false);
         _timeLeft = _currentRoundTime + Mathf.Max(_addedTime, 0f);      //edit to add time from Time Dialator
         _running = true;
+        if (_gameMusic && _round >= 2) _gameMusic.SetParameter("Time",1);
     }
 
     public void Playsfx(EventReference sfx)
