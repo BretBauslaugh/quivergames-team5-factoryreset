@@ -83,9 +83,11 @@ public class Outline : MonoBehaviour {
   void Awake() {
 
     // Cache renderers
-    renderers = GetComponentsInChildren<Renderer>();
+    renderers = GetComponentsInChildren<Renderer>()
+      .Where(r => r is MeshRenderer || r is SkinnedMeshRenderer)
+      .ToArray();
 
-    // Instantiate outline materials
+        // Instantiate outline materials
     outlineMaskMaterial = Instantiate(Resources.Load<Material>(@"Materials/OutlineMask"));
     outlineFillMaterial = Instantiate(Resources.Load<Material>(@"Materials/OutlineFill"));
 
@@ -101,6 +103,7 @@ public class Outline : MonoBehaviour {
 
   void OnEnable() {
     foreach (var renderer in renderers) {
+      if (renderer == null) continue;
 
       // Append outline shaders
       var materials = renderer.sharedMaterials.ToList();
@@ -138,15 +141,17 @@ public class Outline : MonoBehaviour {
   }
 
   void OnDisable() {
-    foreach (var renderer in renderers) {
+      if (renderers == null) return;
+      foreach (var renderer in renderers) {
+        if (renderer == null) continue;
 
-      // Remove outline shaders
-      var materials = renderer.sharedMaterials.ToList();
+        // Remove outline shaders
+        var materials = renderer.sharedMaterials.ToList();
 
-      materials.Remove(outlineMaskMaterial);
-      materials.Remove(outlineFillMaterial);
+        materials.Remove(outlineMaskMaterial);
+        materials.Remove(outlineFillMaterial);
 
-      renderer.materials = materials.ToArray();
+        renderer.materials = materials.ToArray();
     }
   }
 
