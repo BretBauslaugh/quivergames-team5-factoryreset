@@ -233,19 +233,48 @@ public  class BuildingInstance : MonoBehaviour
         RuntimeManager.PlayOneShot(sfx, transform.position);
     }
 
-    public void DisplayDescription(){
+    private Hovertext FindHoverText()
+    {
         GameObject[] textBoxes = GameObject.FindGameObjectsWithTag("ModuleInfoUI");
-        if(textBoxes[0]!=null){
-            textBoxes[0].GetComponent<Hovertext>().SetDescriptionText(_data.Description);
-            textBoxes[0].GetComponent<Hovertext>().SetNameText(_data.DisplayName);
+        foreach (GameObject box in textBoxes)
+        {
+            if(box.TryGetComponent(out Hovertext hovertext))
+            {
+                return hovertext;
+            }
         }
+        return null;
+
+        
+    }
+
+    public void DisplayDescription(){
+        //GameObject[] textBoxes = GameObject.FindGameObjectsWithTag("ModuleInfoUI");
+        //if(textBoxes[0]!=null){
+        //    textBoxes[0].GetComponent<Hovertext>().SetDescriptionText(_data.Description);
+        //    textBoxes[0].GetComponent<Hovertext>().SetNameText(_data.DisplayName);
+        //}
+        Hovertext hovertext = FindHoverText();
+        if(hovertext != null)
+        {
+            hovertext.SetDescriptionText(_data.Description);
+            hovertext.SetNameText(_data.DisplayName);
+        }
+
     }
 
     public void HideDescription(){
-        GameObject[] textBoxes = GameObject.FindGameObjectsWithTag("ModuleInfoUI");
-        if(textBoxes[0]!=null){
-            textBoxes[0].GetComponent<Hovertext>().SetDescriptionText("");
-            textBoxes[0].GetComponent<Hovertext>().SetNameText("");
+        //GameObject[] textBoxes = GameObject.FindGameObjectsWithTag("ModuleInfoUI");
+        //if(textBoxes[0]!=null){
+        //    textBoxes[0].GetComponent<Hovertext>().SetDescriptionText("");
+        //    textBoxes[0].GetComponent<Hovertext>().SetNameText("");
+        //}
+
+        Hovertext hovertext = FindHoverText();
+        if (hovertext != null)
+        {
+            hovertext.SetDescriptionText("");
+            hovertext.SetNameText("");
         }
     }
 

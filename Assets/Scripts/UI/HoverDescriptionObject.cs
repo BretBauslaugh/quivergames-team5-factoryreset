@@ -5,7 +5,8 @@ public class HoverDescriptionObject : MonoBehaviour, IPointerEnterHandler, IPoin
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public string moduleName, moduleDescription;
-    protected GameObject textDescriptionBox;
+    //protected GameObject textDescriptionBox;
+    protected Hovertext _hoverText;
 
     void Start()
     {
@@ -13,18 +14,19 @@ public class HoverDescriptionObject : MonoBehaviour, IPointerEnterHandler, IPoin
     }
 
     public void OnPointerEnter(PointerEventData eventData){
-        FindBox();
-        if(textDescriptionBox!=null){
-            textDescriptionBox.GetComponent<Hovertext>().SetDescriptionText(moduleDescription);
-            textDescriptionBox.GetComponent<Hovertext>().SetNameText(moduleName);
+        if(_hoverText == null) FindBox();
+        
+        if(_hoverText != null){
+            _hoverText.SetDescriptionText(moduleDescription);
+            _hoverText.SetNameText(moduleName);
         }
     }
 
     public void OnPointerExit(PointerEventData eventData){
-        FindBox();
-        if(textDescriptionBox!=null){
-            textDescriptionBox.GetComponent<Hovertext>().SetDescriptionText("");
-            textDescriptionBox.GetComponent<Hovertext>().SetNameText("");
+        if (_hoverText == null) FindBox();        
+        if(_hoverText != null){
+            _hoverText.SetDescriptionText("");
+            _hoverText.SetNameText("");
         }
     }
 
@@ -35,9 +37,19 @@ public class HoverDescriptionObject : MonoBehaviour, IPointerEnterHandler, IPoin
 
     public void FindBox(){
         GameObject[] textBoxes = GameObject.FindGameObjectsWithTag("ModuleInfoUI");
-        if(textBoxes[0] != null){
-            textDescriptionBox = textBoxes[0];
+        foreach(GameObject box in textBoxes)
+        {
+            if(box.TryGetComponent(out Hovertext found))
+            {
+                _hoverText = found;
+                return;
+            }
         }
+
+        Debug.LogWarning($"[HoverDescriptionObject] Found {textBoxes.Length} objects with tag 'ModuleInfoUI', but none had a Hovertext component!");
+        //if(textBoxes[0] != null){
+        //    _hoverText = textBoxes[0];
+        //}
     }
 
 
