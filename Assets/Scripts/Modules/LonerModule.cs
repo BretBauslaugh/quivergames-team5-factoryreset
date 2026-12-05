@@ -21,7 +21,6 @@ public class LonerModule : TimeModule
     protected override void OnTick()
     {
         int count = CountAdjacent();
-        Debug.Log(count);
         if(count >= 4)
         {
             OnFailed();

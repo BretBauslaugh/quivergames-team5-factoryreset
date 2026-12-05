@@ -1,6 +1,7 @@
 using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -23,6 +24,13 @@ public  class BuildingInstance : MonoBehaviour
     private float _chargeMult = 1f;
     private bool _exploded;
 
+    private readonly List<MonoBehaviour> _sleeping = new();
+    private void OnEnable() => DayNight.NightChanged += OnNightChanged;
+    private void OnDisable() => DayNight.NightChanged -= OnNightChanged;
+
+
+
+
     public bool Charged { get; private set; }
     public static event System.Action<BuildingInstance> ModuleExploded;
 
@@ -32,6 +40,7 @@ public  class BuildingInstance : MonoBehaviour
     {
         if(gameObject.layer == LayerMask.NameToLayer("Preview")) return;
         //PrintCurrentInfo();
+        if (DayNight.IsNight) Sleep();
 
     }
 
@@ -42,6 +51,37 @@ public  class BuildingInstance : MonoBehaviour
         _outline.OutlineWidth = 4f;
         _outline.enabled = false;
     }
+
+    private void OnNightChanged(bool night)
+    {
+        if (night)
+        {
+            Debug.Log("its night");
+            Sleep();
+        }
+        else
+        {
+            Debug.Log("is day");
+            WakeUp();
+        }
+    }
+
+    private void Sleep()
+    {
+        foreach(var s in GetComponents<MonoBehaviour>())
+        {
+            if(s == this || !s.enabled) continue;
+            s.enabled = false;
+            _sleeping.Add(s);
+        }
+    }
+
+    private void WakeUp()
+    {
+        foreach(var s in _sleeping) if (s != null) s.enabled = true;
+        _sleeping.Clear();
+    }
+
 
     public void SetHovered(bool v)
     {

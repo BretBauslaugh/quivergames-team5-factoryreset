@@ -40,7 +40,19 @@ public class PrestigeButton : MonoBehaviour,IAutoPressable
         _ui.SetActive(false);
         _cam = Camera.main;
         _image.color = Color.white;
-        StartCoroutine(RandomTrigger());
+        StartLoop();
+    }
+
+    void OnEnable()
+    {
+        if (_building != null) StartLoop();
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        _qteActive = false;
+        if (_ui != null) _ui.SetActive(false);
     }
 
 
@@ -109,5 +121,7 @@ public class PrestigeButton : MonoBehaviour,IAutoPressable
         if(_counter == 0 && _event.DestroyOnFail) _building.TryDestroy(this.gameObject);
 
     }
+
+    private void StartLoop() => StartCoroutine(RandomTrigger());
 
 }

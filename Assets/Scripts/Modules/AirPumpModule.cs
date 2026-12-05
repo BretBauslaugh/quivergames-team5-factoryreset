@@ -35,9 +35,21 @@ public class AirPumpModule : TimeModule, IAutoPressable
         _ui.SetActive(false);
         _cam = Camera.main;
         _image.color = Color.white;
-        StartCoroutine(RandomTrigger());        
+        StartLoop();
     }
-    
+
+    void OnEnable()
+    {
+        if (Building != null) StartLoop();
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        _qteActive = false;
+        if (_ui != null) _ui.SetActive(false);
+    }
+
     private IEnumerator RandomTrigger()
     {
 
@@ -99,4 +111,6 @@ public class AirPumpModule : TimeModule, IAutoPressable
         
 
     }
+
+    private void StartLoop() => StartCoroutine(RandomTrigger());
 }

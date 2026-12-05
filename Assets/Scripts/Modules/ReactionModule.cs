@@ -40,9 +40,22 @@ public class ReactionModule : MonoBehaviour, IAutoPressable
         _ui.SetActive(false);
         _cam = Camera.main;
         _image.color = Color.white;
-        StartCoroutine(RandomTrigger());
+        StartLoop();
+
     }
-    
+
+    void OnEnable()
+    {
+        if (_building != null) StartLoop();
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        _qteActive = false;
+        if (_ui != null) _ui.SetActive(false);
+    }
+
     public void Playsfx(EventReference sfx)
     {
         if (sfx.IsNull)
@@ -111,4 +124,6 @@ public class ReactionModule : MonoBehaviour, IAutoPressable
     {
         Playsfx(_sfx.Fail);        
     }
+
+    private void StartLoop() => StartCoroutine(RandomTrigger());
 }

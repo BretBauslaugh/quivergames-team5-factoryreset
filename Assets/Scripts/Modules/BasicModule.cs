@@ -39,9 +39,21 @@ public class BasicModule : MonoBehaviour, IAutoPressable
         _ui.SetActive(false);
         _cam = Camera.main;
         _image.color = Color.white;
-        StartCoroutine(StartTimer());
+        StartLoop();
     }
-    
+
+    void OnEnable()
+    {
+        if (_building != null) StartLoop();
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        _qteActive = false;
+        if (_ui != null) _ui.SetActive(false);
+    }
+
     public void Playsfx(EventReference sfx)
     {
         if (sfx.IsNull)
@@ -96,5 +108,7 @@ public class BasicModule : MonoBehaviour, IAutoPressable
             _qteActive = false;
         }
     }
+
+    private void StartLoop() => StartCoroutine(StartTimer());
 
 }
