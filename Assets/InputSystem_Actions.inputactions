@@ -97,6 +97,46 @@
                     "priority": 0
                 },
                 {
+                    "name": "PlaceShopItem-1",
+                    "type": "Button",
+                    "id": "18120fb8-a029-44f3-8462-1538defa786b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "PlaceShopItem-2",
+                    "type": "Button",
+                    "id": "a27a5d48-4d9a-4d3f-9aa1-63eda99c5ac7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "PlaceShopItem-3",
+                    "type": "Button",
+                    "id": "8f9a90e2-4fec-4099-b752-9c5b3f31ed9e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "PlaceShopItem-4",
+                    "type": "Button",
+                    "id": "275a284f-3d4e-4685-b364-45d70c51c974",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Pause",
                     "type": "Button",
                     "id": "fb67ed7e-bfc1-4624-b90a-4dc12429e763",
@@ -367,6 +407,50 @@
                     "processors": "",
                     "groups": "",
                     "action": "Remove",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a4f9015b-6b0c-4aa9-9203-41b769df9261",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "PlaceShopItem-1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e20f73f5-f2a9-4125-921f-52696f0a0fa4",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "PlaceShopItem-2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9864a4eb-8aa7-4cb0-b53d-60b30b5b666a",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "PlaceShopItem-3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e8400235-727a-4526-8fde-8157402a5bf2",
+                    "path": "<Keyboard>/4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "PlaceShopItem-4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
