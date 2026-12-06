@@ -5487,7 +5487,7 @@ PrefabInstance:
     - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: shopHover
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 716906197}
     - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: _shopReference
       value: 
@@ -5556,8 +5556,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Middle Click to move board around | Scroll Wheel to Zoom In/Out \nPress
-    G to sell selected for 50% value"
+  m_text: "Middle Click or WASD to move board around | Scroll Wheel to Zoom In/Out
+    \nPress G to sell selected for 50% value"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 019ba51b2db05ca4a8c7864f52284c72, type: 2}
   m_sharedMaterial: {fileID: -2956449108751519674, guid: 019ba51b2db05ca4a8c7864f52284c72, type: 2}
@@ -7008,7 +7008,7 @@ PrefabInstance:
     - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: shopHover
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 716906197}
     - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: _shopReference
       value: 
@@ -9774,7 +9774,7 @@ PrefabInstance:
     - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: shopHover
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 716906197}
     - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: _shopReference
       value: 
@@ -13498,7 +13498,7 @@ PrefabInstance:
     - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: shopHover
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 716906197}
     - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: _shopReference
       value: 
