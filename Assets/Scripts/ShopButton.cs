@@ -16,6 +16,7 @@ public class ShopButton : MonoBehaviour
     private bool itemBought;
     public Sprite lockedIcon;
     [SerializeField] private GameObject keyboardButton; //gameobject that holds keyboard image and inputactionlistener for keyboard controls
+    [SerializeField] private ShopHover shopHover; //shop hover for when the player is placing an object, so players can know which item they are placing down and spending.
 
     private Button _button;
     private EventTrigger _eventTrigger;
@@ -63,6 +64,7 @@ public class ShopButton : MonoBehaviour
         moduleName.text = "SOLD";
         modulePriceLabel.text = "";
         moduleIcon.sprite = lockedIcon;
+        shopHover.HideHover(); //disables hover as you can't hover when an item is sold
         HoverInfo("SOLD", "This item is sold out. Try refreshing the shop");
     }
 

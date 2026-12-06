@@ -18,6 +18,7 @@ public class PlaceObject : MonoBehaviour
     [SerializeField] private ResourceType _coin;
     [SerializeField] private Shop _shopReference; //reference needed so we can detect if its freebie mode and disable it
     [SerializeField] private UI.Tutorial tutorial;
+    [SerializeField] private ShopHover shopHover; //referenced needed so all shop hovers are disabled when cancelling a placement.
     
 
     [Header("FMOD")]
@@ -216,6 +217,7 @@ public class PlaceObject : MonoBehaviour
             Destroy(_previewObject);
             _previewObject = null;
         }
+        if (shopHover) shopHover.HideHover(); //hiding all hovers if shop hover game object is referenced.
     }
 
     // FMOD

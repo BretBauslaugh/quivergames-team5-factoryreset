@@ -1,16 +1,27 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ShopHover : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    //this script belongs in the ShopHoverCanvas game object.
+    [SerializeField] private Image[] hoverImages; //all hover images will be in array so they will be disabled. these must be added manually to save on memory.
+
+    private void Start()
     {
-        
+        HideHover(); //so all hover images are not visible at start
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ShowHover(Image hoverImage)
     {
-        
+        HideHover();
+        hoverImage.enabled = true;
+    }
+
+    public void HideHover()
+    {
+        foreach (Image hover in hoverImages)
+        {
+            hover.enabled = false; //disables all images
+        } 
     }
 }
