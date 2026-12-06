@@ -3455,6 +3455,7 @@ MonoBehaviour:
   _nextRoundPanel: {fileID: 1062154472}
   _firstRoundTime: 90
   _roundTime: 60
+  _nightTime: 60
   _startQuota: 800
   _baseGrowth: 0.2
   _overshootWeight: 0
@@ -3513,6 +3514,8 @@ MonoBehaviour:
       Data3: 446387600
       Data4: -838944318
     Path: event:/SFX/SFX_Day_Started
+  _dayEvent: {fileID: 11400000, guid: 80b49c8d845cf4347b36ebba777784b2, type: 2}
+  _nightEvent: {fileID: 11400000, guid: 0693644567e62e847931a6df0a9d2021, type: 2}
 --- !u!4 &2055186732
 Transform:
   m_ObjectHideFlags: 0

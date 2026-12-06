@@ -43,6 +43,7 @@ public class QuotaManager : MonoBehaviour
     [Header("Values")]
     [SerializeField] private float _firstRoundTime = 120f;
     [SerializeField] private float _roundTime = 120f;
+    [SerializeField] private float _nightTime = 60f;
     [SerializeField] private int _startQuota = 1000;
     [SerializeField, Range(0f, 1f)] private float _baseGrowth = 0.10f;
     [SerializeField] private float _overshootWeight = 0.5f;
@@ -66,7 +67,11 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private EventReference timeTickingSfx;
     [SerializeField] private EventReference firstWarningSfx;
     [SerializeField] private EventReference secondWarningSfx; 
-    [SerializeField] private EventReference dayTimeSfx; 
+    [SerializeField] private EventReference dayTimeSfx;
+    [Header("Event")]
+    [SerializeField] private GameEvent _dayEvent;
+    [SerializeField] private GameEvent _nightEvent;
+
 
     
     private EventInstance _timeTickingInstance; //declares instance for time ticking warning sfx so it would be played later in CheckTimeForWarnings()
@@ -83,6 +88,7 @@ public class QuotaManager : MonoBehaviour
     private string _extra;
     private int _explodedModules; //For the game over explosion section, we are counting how many modules have exploded and checking if it matches with the number of modules on the board so we can finish the sequence and display the game over panel. (check DestroyAll function)
     private float _addedTime;
+    private bool _isNight;
 
     public static QuotaManager Instance { get; private set; }
 
@@ -97,13 +103,14 @@ public class QuotaManager : MonoBehaviour
         Time.timeScale = 1f;
         _quota = _startQuota;
         _running = true;
+        _isNight = false;
         _currentRoundTime = _firstRoundTime;
         _timeLeft = _currentRoundTime;
         if (_gameMusic) _gameMusic.SetParameter("Time",0);
         if (_gameOverPanel) _gameOverPanel.SetActive(false);
         if (_victoryPanel) _victoryPanel.SetActive(false);
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
-        if (_timeWarningText) _timeWarningText.text = ""; //makes sure warning text is blank at start
+        if (_timeWarningText) _timeWarningText.text = ""; //makes sure warning dayNightText is blank at start
         if (_quotaMetText) _quotaMetText.SetActive(false);
         _previousCanister = $"{_resource.Get(_canister)}";
         RefreshUI();
@@ -117,8 +124,16 @@ public class QuotaManager : MonoBehaviour
         _timeLeft -= Time.deltaTime;
         if (_timeLeft <= -1f) 
         {
-            Resolve();
-            return;
+            if (_isNight)
+            {
+                StartDay();
+                return;
+            }
+            else
+            {
+                Resolve();
+                return;
+            }
         }
         //
         // canisters quota
@@ -254,7 +269,7 @@ public class QuotaManager : MonoBehaviour
         if (_gameOverPanel)
         {
             _gameOverPanel.SetActive(true); //showing game over panel
-            _timeWarningText.text = ""; //getting rid of quota failed text
+            _timeWarningText.text = ""; //getting rid of quota failed dayNightText
             _timeWarningPlaying = false;
         } 
     }
@@ -299,8 +314,10 @@ public class QuotaManager : MonoBehaviour
         }
         if (_canisterText)
         {
-            _canisterText.text = $"<b>Day {_round}:</b> {_resource.Get(_canister)} / {_quota}";
-            if (_previousCanister != _canisterText.text) //checking if canister text actually changed
+            string dayNightText = _isNight ? "Night" : "Day";
+            int round = _isNight ? _round - 1 : _round;
+            _canisterText.text = $"<b>{dayNightText} {round}:</b> {_resource.Get(_canister)} / {_quota}";
+            if (_previousCanister != _canisterText.text) //checking if canister dayNightText actually changed
             {
                 Tween.PunchScale(_canisterText.transform, _quotaAnimation);
                 Playsfx(canisterCollectSfx);
@@ -329,9 +346,27 @@ public class QuotaManager : MonoBehaviour
         if (_gameAudio) _gameAudio.SetActive(true); //re-enables ambience and music. Will restart to beginning
         Time.timeScale = 1f;
         _scrappyAnimator.SetBool("Happy", false);
-        _timeLeft = _currentRoundTime + Mathf.Max(_addedTime, 0f);      //edit to add time from Time Dialator
-        _running = true;
+
+        StartNight();
+
+        
+        //_running = true;
         if (_gameMusic && _round >= 2) _gameMusic.SetParameter("Time",1);
+    }
+
+    private void StartDay()
+    {
+        _isNight = false;
+        _dayEvent.Raise();
+        _timeLeft = _currentRoundTime + Mathf.Max(_addedTime, 0f);      //edit to add time from Time Dialator
+    }
+
+    private void StartNight()
+    {
+        _isNight = true;
+        _nightEvent.Raise();
+        _timeLeft = _nightTime;
+        _running = true;
     }
 
     public void Playsfx(EventReference sfx)
