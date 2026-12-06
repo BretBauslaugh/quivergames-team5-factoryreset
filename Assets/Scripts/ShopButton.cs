@@ -15,6 +15,7 @@ public class ShopButton : MonoBehaviour
     private string modDescription;
     private bool itemBought;
     public Sprite lockedIcon;
+    [SerializeField] private GameObject keyboardButton; //gameobject that holds keyboard image and inputactionlistener for keyboard controls
 
     private Button _button;
     private EventTrigger _eventTrigger;
@@ -36,6 +37,7 @@ public class ShopButton : MonoBehaviour
         modDescription = mDescription;
         HoverInfo(name, mDescription);
         itemBought = false;
+        keyboardButton.SetActive(true); //keyboard input gets re-enabled
         _button.enabled = true; //button and event trigger get re-enabled so they can actually be clicked after a sold item was there
         _eventTrigger.enabled = true;
         //BuyItem();
@@ -55,6 +57,7 @@ public class ShopButton : MonoBehaviour
     //Disables a time slot
     public void BuyItem(){
         itemBought = true;
+        keyboardButton.SetActive(false); //keyboard input gets disabled so players don't get the option to place an object they can't place
         _button.enabled = false; //button and event trigger get disabled so SFX and VFX from Button Component cannot be played
         _eventTrigger.enabled = false;
         moduleName.text = "SOLD";
