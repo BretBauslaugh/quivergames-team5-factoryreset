@@ -1897,6 +1897,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4672240202310449672, guid: c2440fa020e14c34286d9a357513d75b, type: 3}
+      propertyPath: _toLoad.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4672240202310449672, guid: c2440fa020e14c34286d9a357513d75b, type: 3}
+      propertyPath: '_toLoad.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 9937cf3f70a73bf4e98aa97225cc0d04, type: 2}
+    - target: {fileID: 4672240202310449672, guid: c2440fa020e14c34286d9a357513d75b, type: 3}
+      propertyPath: '_toLoad.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 07591f63bd6aa74459ee997ac0a7039d, type: 2}
     - target: {fileID: 4917535534893346740, guid: c2440fa020e14c34286d9a357513d75b, type: 3}
       propertyPath: m_Name
       value: LoadSettings
@@ -2675,6 +2687,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 9219209074647932362}
+    - target: {fileID: 9000192442995808893, guid: adca69ef333b6aa43b74c095b781c518, type: 3}
+      propertyPath: tutorial
+      value: 
+      objectReference: {fileID: 1117429491}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3082,30 +3098,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1596638245509858097, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1596638245509858097, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1596638245509858097, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1596638245509858097, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1596638245509858097, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1596638245509858097, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1899941195276865296, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3178,20 +3170,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4745467736930686251, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 205.5185
-      objectReference: {fileID: 0}
-    - target: {fileID: 5149124412157986798, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
-      propertyPath: m_text
-      value: 'Congratulations! you have met the quota for this round!
-
-        Collect
-        more canisters for even more coins!
-
-        The round will be over when
-        timer hits zero.'
-      objectReference: {fileID: 0}
+    - target: {fileID: 6539571725312604761, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
+      propertyPath: skipTutorial
+      value: 
+      objectReference: {fileID: 11400000, guid: 07591f63bd6aa74459ee997ac0a7039d, type: 2}
     - target: {fileID: 7436329407480499391, guid: 6a50b8beb85754a458f2ac7a33df7cdd, type: 3}
       propertyPath: m_Pivot.x
       value: 0
