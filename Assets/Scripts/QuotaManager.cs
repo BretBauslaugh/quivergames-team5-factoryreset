@@ -27,6 +27,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private UI.Tutorial tutorial;
     [SerializeField] private GameObject grandpaSpawner; //object with grandpaspawner
     [SerializeField] private GameObject _startDayButton; //start day button that should only appear in nighttime
+    
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _timeWarningText;
@@ -97,16 +98,15 @@ public class QuotaManager : MonoBehaviour
     }
 
     void Start()
-    {
+    {   
         _timeTickingInstance = RuntimeManager.CreateInstance(timeTickingSfx);
         Time.timeScale = 1f;
         _quota = _startQuota;
         _running = true;
         _isNight = true;
-        _nightEvent?.Raise();
-        DayNight.SetNight(true);
+        _nightEvent.Raise();
         _currentRoundTime = _roundTime;
-        _timeLeft = _nightTime;
+        _timeLeft = _currentRoundTime;
         if (_gameOverPanel) _gameOverPanel.SetActive(false);
         if (_victoryPanel) _victoryPanel.SetActive(false);
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
