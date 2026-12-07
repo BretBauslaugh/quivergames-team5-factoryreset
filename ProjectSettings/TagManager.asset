@@ -8,6 +8,7 @@ TagManager:
   - Module
   - QuotaManager
   - CanDelivery
+  - CoinDelivery
   layers:
   - Default
   - TransparentFX
