@@ -67,9 +67,9 @@ public  class BuildingInstance : MonoBehaviour
 
     private void Sleep()
     {
-        foreach(var s in GetComponents<MonoBehaviour>())
+        foreach (var s in GetComponents<MonoBehaviour>())
         {
-            if(s == this || !s.enabled) continue;
+            if (s == this || s is Outline || s is AdjacencyIndicator || !s.enabled) continue;
             s.enabled = false;
             _sleeping.Add(s);
         }
@@ -77,8 +77,9 @@ public  class BuildingInstance : MonoBehaviour
 
     private void WakeUp()
     {
-        foreach(var s in _sleeping) if (s != null) s.enabled = true;
+        foreach (var s in _sleeping) if (s != null) s.enabled = true;
         _sleeping.Clear();
+        Refresh();
     }
 
 
