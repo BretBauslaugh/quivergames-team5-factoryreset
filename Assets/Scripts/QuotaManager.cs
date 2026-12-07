@@ -41,7 +41,6 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private GameObject _victoryPanel;
     [SerializeField] private GameObject _nextRoundPanel;
     [Header("Values")]
-    [SerializeField] private float _firstRoundTime = 120f;
     [SerializeField] private float _roundTime = 120f;
     [SerializeField] private float _nightTime = 60f;
     [SerializeField] private int _startQuota = 1000;
@@ -103,10 +102,9 @@ public class QuotaManager : MonoBehaviour
         Time.timeScale = 1f;
         _quota = _startQuota;
         _running = true;
-        _isNight = false;
-        _currentRoundTime = _firstRoundTime;
+        _isNight = true;
+        _currentRoundTime = _roundTime;
         _timeLeft = _currentRoundTime;
-        if (_gameMusic) _gameMusic.SetParameter("Time",0);
         if (_gameOverPanel) _gameOverPanel.SetActive(false);
         if (_victoryPanel) _victoryPanel.SetActive(false);
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
@@ -124,16 +122,13 @@ public class QuotaManager : MonoBehaviour
         _timeLeft -= Time.deltaTime;
         if (_timeLeft <= -1f) 
         {
-            if (_isNight)
+            if (_isNight) //checks if its night after time ran out and changes to day instead of ending the quota
             {
                 StartDay();
                 return;
-            }
-            else
-            {
-                Resolve();
-                return;
-            }
+            } 
+            Resolve(); 
+            return;
         }
         //
         // canisters quota
@@ -354,19 +349,29 @@ public class QuotaManager : MonoBehaviour
         if (_gameMusic && _round >= 2) _gameMusic.SetParameter("Time",1);
     }
 
+    public void SkipToDay() => StartDay();
     private void StartDay()
     {
+        if (_gameMusic) _gameMusic.SetParameter("Time",1);
+        if (_startDayButton) _startDayButton.SetActive(false);
         _isNight = false;
         _dayEvent.Raise();
         _timeLeft = _currentRoundTime + Mathf.Max(_addedTime, 0f);      //edit to add time from Time Dialator
+        _timeWarningText.text = "Day Started!";
+        StartCoroutine(removeWarning(2));
+        Playsfx(dayTimeSfx);
     }
 
     private void StartNight()
     {
+        if (_gameMusic) _gameMusic.SetParameter("Time",0);
+        if (_startDayButton) _startDayButton.SetActive(true);
         _isNight = true;
         _nightEvent.Raise();
         _timeLeft = _nightTime;
         _running = true;
+        _timeWarningText.text = "Night Time";
+        StartCoroutine(removeWarning(2));
     }
 
     public void Playsfx(EventReference sfx)
