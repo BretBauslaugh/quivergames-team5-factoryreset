@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4448086005273382047}
   - component: {fileID: 2018643158842648675}
   - component: {fileID: 3389979429222898676}
+  - component: {fileID: -167331632357866066}
   m_Layer: 7
   m_Name: CounterModule
   m_TagString: Module
@@ -164,6 +165,28 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3, y: 3, z: 5}
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &-167331632357866066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3120524935484378457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b42fe36c0cf71c04ba21a0381f016318, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdjacencyIndicator
+  _pattern: 5
+  _worldAligned: 1
+  _outColor: {r: 0.2, g: 0.6, b: 1, a: 0.9}
+  _inColor: {r: 1, g: 0.8, b: 0.2, a: 0.9}
+  _cellSize: 1
+  _arrowScale: 7
+  _distance: 4
+  _height: 0.5
+  _bobAmount: 0.06
+  _material: {fileID: 0}
 --- !u!1001 &3754229671892973913
 PrefabInstance:
   m_ObjectHideFlags: 0

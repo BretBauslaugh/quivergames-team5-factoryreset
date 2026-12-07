@@ -23,13 +23,11 @@ public  class BuildingInstance : MonoBehaviour
     private static GameObject _wreckagePrefab;
     private float _chargeMult = 1f;
     private bool _exploded;
+    private AdjacencyIndicator _indicator;
 
     private readonly List<MonoBehaviour> _sleeping = new();
     private void OnEnable() => DayNight.NightChanged += OnNightChanged;
     private void OnDisable() => DayNight.NightChanged -= OnNightChanged;
-
-
-
 
     public bool Charged { get; private set; }
     public static event System.Action<BuildingInstance> ModuleExploded;
@@ -50,6 +48,7 @@ public  class BuildingInstance : MonoBehaviour
         _outline.OutlineMode = Outline.Mode.OutlineAll;
         _outline.OutlineWidth = 4f;
         _outline.enabled = false;
+        _indicator = GetComponent<AdjacencyIndicator>();
     }
 
     private void OnNightChanged(bool night)
@@ -108,6 +107,7 @@ public  class BuildingInstance : MonoBehaviour
         if (_outline == null) return;
         _outline.enabled = selected || hovered;
         _outline.OutlineColor = selected ? Color.green : Color.yellow;
+        if (_indicator != null) _indicator.SetVisible(selected || hovered);
     }
 
     public void Init(BuildingGrid grid, Vector3Int cell)
