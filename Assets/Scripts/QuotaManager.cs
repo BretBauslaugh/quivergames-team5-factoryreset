@@ -103,8 +103,10 @@ public class QuotaManager : MonoBehaviour
         _quota = _startQuota;
         _running = true;
         _isNight = true;
+        _nightEvent?.Raise();
+        DayNight.SetNight(true);
         _currentRoundTime = _roundTime;
-        _timeLeft = _currentRoundTime;
+        _timeLeft = _nightTime;
         if (_gameOverPanel) _gameOverPanel.SetActive(false);
         if (_victoryPanel) _victoryPanel.SetActive(false);
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
