@@ -1,6 +1,7 @@
 using System;
 using NUnit.Framework;
 using System.Collections.Generic;
+using Settings;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,8 +20,12 @@ public class Shop : MonoBehaviour
     [SerializeField] private Structure[] pool2;
     [SerializeField] private Structure[] pool3;
     private int _poolsLength;
-
     private Dictionary<int, Structure[]> shopPools = new Dictionary<int, Structure[]>();
+
+    [Header("References")]
+    [SerializeField] private UI.Tutorial tutorial;
+    private int _soldItems; //counting how many items are sold so when it reaches to max sold items first time, a hint to refresh the shop can be enabled by the tutorial.
+    private bool _hintDone; //so hint doesn't need to be shown twice
     
     [Header("Freebie Mode")]
     public bool freebie;
@@ -109,10 +114,22 @@ public class Shop : MonoBehaviour
         return 0;
     }
 
-    public void PlacedObject(){
+    public void PlacedObject(){ //executed after item is placed down (called by PlaceObject)
         if(currentPool == 0){
             currentPool++;
             UpdateShopPool();
         }
+
+        /*if (!_hintDone) re-enable if we want a non-linear hint (appearing right after all four items are bought
+        {
+            _soldItems++;
+            if (_soldItems >= shopButtons.Length)
+            {
+                //tutorial.ShowNonLinearTutorial(0); disabling the non-linear tutorial
+                _soldItems = 0;
+                _hintDone = true;
+            }
+        }*/
+
     }
 }
