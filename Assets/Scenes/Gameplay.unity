@@ -494,6 +494,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1455849284}
     - target: {fileID: 6493953686401419147, guid: ee1293c9fb66e5543b43dedec7e22598, type: 3}
+      propertyPath: _quotaManager
+      value: 
+      objectReference: {fileID: 2055186731}
+    - target: {fileID: 6493953686401419147, guid: ee1293c9fb66e5543b43dedec7e22598, type: 3}
       propertyPath: _placeRotation
       value: 90
       objectReference: {fileID: 0}

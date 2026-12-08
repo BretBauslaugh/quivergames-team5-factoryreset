@@ -91,7 +91,7 @@ public class QuotaManager : MonoBehaviour
     private string _extra;
     private int _explodedModules; //For the game over explosion section, we are counting how many modules have exploded and checking if it matches with the number of modules on the board so we can finish the sequence and display the game over panel. (check DestroyAll function)
     private float _addedTime;
-    private bool _isNight;
+    public bool _isNight { get; private set; } //public get so placeobject can read it 
 
     public static QuotaManager Instance { get; private set; }
 
@@ -365,7 +365,7 @@ public class QuotaManager : MonoBehaviour
     {
         RuntimeManager.StudioSystem.setParameterByName("Time", 1); //FMOD Music Global Parameter
         if (_startDayButton) _startDayButton.SetActive(false);
-        if (tutorial.tutorialIndex == 2) tutorial.UpdateTutorial(3); //update tutorial
+        if (tutorial.tutorialIndex == 2) tutorial.UpdateTutorial(3); //update tutorial to 4-FirstDay
         _isNight = false;
         _dayEvent.Raise();
         _timeLeft = _currentRoundTime + Mathf.Max(_addedTime, 0f);      //edit to add time from Time Dialator
