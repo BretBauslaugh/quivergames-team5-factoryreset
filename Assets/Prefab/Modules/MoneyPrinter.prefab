@@ -33,7 +33,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7010909183094253159}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1485520009996729223
@@ -141,3 +142,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10de14e2b88d7844d85bf0a5d20cbc51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Generator
+--- !u!1001 &8731334807664571221
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5428028203751754163}
+    m_Modifications:
+    - target: {fileID: 1325103702564030716, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.11905
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.07814
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071094
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.000000026692634
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071042
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.000000026692438
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5132753177345103007, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7025849511616256336, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7378715969112521990, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_Name
+      value: MoneyPrinterModule
+      objectReference: {fileID: 0}
+    - target: {fileID: 7766312303218460159, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f99a94991fb9b45cf90e684f78268404, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+--- !u!4 &7010909183094253159 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1756454975707469106, guid: 70722d71f8cad45c28ad62f69c86c330, type: 3}
+  m_PrefabInstance: {fileID: 8731334807664571221}
+  m_PrefabAsset: {fileID: 0}
