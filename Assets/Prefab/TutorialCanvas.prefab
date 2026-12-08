@@ -109,7 +109,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -20.9, y: -24.7}
+  m_AnchoredPosition: {x: -20.9, y: -24.700195}
   m_SizeDelta: {x: 169.791, y: 100}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &8070043438401965367
@@ -959,10 +959,13 @@ PrefabInstance:
       objectReference: {fileID: 6539571725312604761}
     - target: {fileID: 1830219806874636257, guid: fe8bdc17f8687254f8b0560b780d3c42, type: 3}
       propertyPath: m_text
-      value: 'If a wrench icon appears, click on it to fix the machine.
+      value: 'Majority of the machines you place will produce steam canisters.
 
         If
-        time runs out and you haven''t produced more canisters than the quota above,
+        a wrench icon appears, click on it to fix the machine.
+
+        If time runs
+        out and you haven''t produced more canisters than the quota above,
 
         it
         is GAME OVER.'
@@ -1211,8 +1214,8 @@ PrefabInstance:
       value: '<b>Browse the shop and check the ability of each module.</b>
 
 
-        <size=80%>Left
-        Click or [1,2,3,4] to select an item.</size>
+        <size=70%>Left
+        Click or [1,2,3,4] to select a module to buy.</size>
 
 
         <i><size=75%>(Don''t
