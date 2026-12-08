@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Timer
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Timer
-  Description: 'Automatically makes 150 Canisters every 20 Seconds '
+  Description: "\u03F820s: +150\u03F0"
   structureIcon: {fileID: 21300000, guid: b9d35b9161573364b9c6dfa5ba8e292a, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

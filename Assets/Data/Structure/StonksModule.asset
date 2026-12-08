@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: StonksModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Stonks Module
-  Description: Whenever Module in pointed direction makes Canisters, it makes 10%
-    more. Whenever that module Succeeds an event, increase this a further 10%. EXPLODE
-    if pointed module Fails an event
+  Description: "\u03F5: 1.1x \u03F0 production. On machine \u03F2, increase production
+    bonus by 0.1x. On machine \u03F5, this machine EXPLODES "
   structureIcon: {fileID: 21300000, guid: 6766b78d76f74f44fb226f7826a126a4, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

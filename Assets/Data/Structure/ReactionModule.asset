@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: ReactionModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Reaction Button
-  Description: Press the button within 3 seconds of it appearing to generate 150
-    Canisters. Failing results in no canisters
+  Description: "\u03F95-12s: Press the button within3s <br>\u03F2:+150\u03F0"
   structureIcon: {fileID: 21300000, guid: 2d749d51ec9aa3344808b7ab06e11269, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

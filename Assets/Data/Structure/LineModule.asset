@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: LineModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Line Module
-  Description: Modules in the same row and column produce 50% more canisters. Only
-    active if that row/column is completed full
+  Description: "Machines in same row/column have 1.5x \u03F0 production if all tiles
+    in that row/column are occupied"
   structureIcon: {fileID: 21300000, guid: b4a36616c06860a41a9cf2d9da8598de, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

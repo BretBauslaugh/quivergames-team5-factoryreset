@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RobotHandModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Robot Hand
-  Description: Automatically completes events in adjacent tiles
+  Description: "\u03F3\u03F4\u03F5\u03F6: \u03F9 are automatically completed"
   structureIcon: {fileID: 21300000, guid: feb1af22c9fe4bb46bc577c883420327, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

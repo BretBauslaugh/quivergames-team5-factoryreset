@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: LoveButtonModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Love Button
-  Description: Press Button to get 300 Canisters. Activates every 20 seconds, reduced
-    by 3 seconds for every adjacent module
+  Description: "\u03F920s, reduced by 3s per adjacent machine: Press Button <br>
+    \u03F2:+250\u03F0 "
   structureIcon: {fileID: 21300000, guid: f9e1b8d162088214b8dc461933e1945e, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
