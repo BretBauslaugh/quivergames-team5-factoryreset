@@ -9,10 +9,10 @@ namespace UI //Rider standard
     {
         public int tutorialIndex; //key to let other scripts know which part in the tutorial the player is in
         [SerializeField] private GameObject[] tutorialObjects; //list of tutorial objects
+        [SerializeField] private GameObject[] nonLinearTutorialObjects; //list of non-linear tutorial objects (objects that can run while mandatory tutorials are present)
         //public bool skipTutorial; //tutorial won't show up if its enabled. public so scriptable objects can modify this.
         [SerializeField] private bool autoStart; //starts first tutorialObject at Start()
         [SerializeField] private SkipTutorial skipTutorial;
-        [SerializeField] private GameObject[] nonLinearTutorialObjects; //list of non-linear tutorial objects (objects that can run while mandatory tutorials are present)
 
         
 
@@ -56,6 +56,7 @@ namespace UI //Rider standard
 
         private void Start()
         {
+            ClearTutorialAll();
             UpdateTutorial(0);
         }
     }

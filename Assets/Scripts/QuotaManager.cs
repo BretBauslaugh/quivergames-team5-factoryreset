@@ -71,6 +71,9 @@ public class QuotaManager : MonoBehaviour
     [Header("Event")]
     [SerializeField] private GameEvent _dayEvent;
     [SerializeField] private GameEvent _nightEvent;
+    [Header("Debug")] [SerializeField] private bool autoWin;
+
+    
 
 
     
@@ -201,6 +204,11 @@ public class QuotaManager : MonoBehaviour
     private void Resolve()
     {
         int total = _resource.Get(_canister);
+        if (autoWin)
+        {
+            Debug.LogWarning("Reminder: Quota Met because Auto Win is on. Disable it in QuotaManager!");
+            total = _quota + 1; //debug function
+        }
         if(total >= _quota)
         {
             // QUOTA MET!
@@ -217,11 +225,7 @@ public class QuotaManager : MonoBehaviour
             _round++;
             _quotaMet = false;
             CheckRoundPoolChanges();
-            if (_round == 2)
-            {
-                _currentRoundTime = _roundTime; //set the time to back to the actual round time for day 2
-            }
-            else _currentRoundTime = Mathf.Min(_currentRoundTime + _timePerRound, _maxRoundTime);
+            _currentRoundTime = Mathf.Min(_currentRoundTime + _timePerRound, _maxRoundTime);
             StartCoroutine(Intermission(reward));
         }
         else
@@ -313,7 +317,7 @@ public class QuotaManager : MonoBehaviour
         {
             string dayNightText = _isNight ? "Night" : "Day";
             int round = _isNight ? _round - 1 : _round;
-            _canisterText.text = $"<b>{dayNightText} {round}:</b> {_resource.Get(_canister)} / {_quota}";
+            _canisterText.text = $"<b>{dayNightText} {round}</b>\nProduced: {_resource.Get(_canister)}\n Quota: {_quota}";
             if (_previousCanister != _canisterText.text) //checking if canister dayNightText actually changed
             {
                 Tween.PunchScale(_canisterText.transform, _quotaAnimation);
@@ -343,19 +347,25 @@ public class QuotaManager : MonoBehaviour
         if (_gameAudio) _gameAudio.SetActive(true); //re-enables ambience and music. Will restart to beginning
         Time.timeScale = 1f;
         _scrappyAnimator.SetBool("Happy", false);
+        if (tutorial.tutorialIndex == 3) tutorial.UpdateTutorial(4); //show refresh shop tutorial
 
         StartNight();
 
         
         //_running = true;
-        if (_gameMusic && _round >= 2) _gameMusic.SetParameter("Time",1);
     }
 
-    public void SkipToDay() => StartDay();
+    public void SkipToDay()
+    {
+        StartDay();
+        _dayEvent.Raise();
+    }
+
     private void StartDay()
     {
-        if (_gameMusic) _gameMusic.SetParameter("Time",1);
+        RuntimeManager.StudioSystem.setParameterByName("Time", 1); //FMOD Music Global Parameter
         if (_startDayButton) _startDayButton.SetActive(false);
+        if (tutorial.tutorialIndex == 2) tutorial.UpdateTutorial(3); //update tutorial
         _isNight = false;
         _dayEvent.Raise();
         _timeLeft = _currentRoundTime + Mathf.Max(_addedTime, 0f);      //edit to add time from Time Dialator
@@ -366,7 +376,7 @@ public class QuotaManager : MonoBehaviour
 
     private void StartNight()
     {
-        if (_gameMusic) _gameMusic.SetParameter("Time",0);
+        RuntimeManager.StudioSystem.setParameterByName("Time", 0); //FMOD Music Global Parameter
         if (_startDayButton) _startDayButton.SetActive(true);
         _isNight = true;
         _nightEvent.Raise();
