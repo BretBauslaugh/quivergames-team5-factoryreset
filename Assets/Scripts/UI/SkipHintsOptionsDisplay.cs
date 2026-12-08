@@ -26,7 +26,8 @@ public class SkipHintsOptionsDisplay : MonoBehaviour
 
     public void ChangeBool()
     {
-        skipTutorial.tutorialSkipped = !skipTutorial.tutorialSkipped;
+        if (skipTutorial.tutorialSkipped) skipTutorial.SetValue(0);
+        else skipTutorial.SetValue(1);
         if (tutorial) tutorial.ClearTutorialAll(); //hides current visible tutorial hints in-game. if tutorial is needed because players can hide hints in the main menu before playing and it wouldn't make sense to throw an error since the tutorial object won't exist yet 
     }
     
