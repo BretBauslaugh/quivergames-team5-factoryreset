@@ -2366,6 +2366,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8d0f62d489f36aa48bcb47a406d32cd7, type: 2}
   pool3:
   - {fileID: 11400000, guid: a717d240cf1bec241b96d8161651e095, type: 2}
+  tutorial: {fileID: 0}
   freebie: 0
   _refreshShopButtonImage: {fileID: 5201950232403913039}
   _refreshShopButtonButton: {fileID: 6105914310393053564}
@@ -6594,7 +6595,7 @@ PrefabInstance:
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 7062702493479234557}
+      objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
@@ -6685,17 +6686,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2940926119674536617, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
   m_PrefabInstance: {fileID: 1622600337075719076}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7062702493479234557 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
-  m_PrefabInstance: {fileID: 1622600337075719076}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 148ef5e7057e71046a7643e757aafe2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShopButton
 --- !u!1001 &3114347101772955113
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6875,7 +6865,7 @@ PrefabInstance:
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 6899235524536049072}
+      objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
@@ -6967,17 +6957,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2940926119674536617, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
   m_PrefabInstance: {fileID: 3114347101772955113}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6899235524536049072 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
-  m_PrefabInstance: {fileID: 3114347101772955113}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 148ef5e7057e71046a7643e757aafe2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShopButton
 --- !u!1001 &5412571778424075890
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7161,7 +7140,7 @@ PrefabInstance:
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 4583029779188340267}
+      objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
@@ -7251,17 +7230,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
---- !u!114 &4583029779188340267 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
-  m_PrefabInstance: {fileID: 5412571778424075890}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 148ef5e7057e71046a7643e757aafe2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShopButton
 --- !u!224 &7191428247360050395 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2940926119674536617, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
@@ -7605,7 +7573,7 @@ PrefabInstance:
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 748343634261014932}
+      objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
@@ -7691,17 +7659,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
---- !u!114 &748343634261014932 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
-  m_PrefabInstance: {fileID: 9143932895860545997}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 148ef5e7057e71046a7643e757aafe2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShopButton
 --- !u!224 &6212014458627734372 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2940926119674536617, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
