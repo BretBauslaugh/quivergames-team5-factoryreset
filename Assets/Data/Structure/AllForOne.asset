@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AllForOne
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: All For One Module
-  Description: "\u03F3\u03F4\u03F5: 0.75x \u03F0 production \u03F6:3x \u03F0 production.
-    Only active if machine has 4 adjacent machines "
+  Description: "\u03F3\u03F4\u03F5: 0.75x \u03F0 production <br><br>\u03F6:3x \u03F0
+    production. Only active if machine has 4 adjacent machines "
   structureIcon: {fileID: 21300000, guid: 4cc4a7e277546a5468e59c2596d4777b, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
