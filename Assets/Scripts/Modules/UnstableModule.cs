@@ -121,8 +121,6 @@ public class UnstableModule : MonoBehaviour, IAutoPressable
         Playsfx(_sfx.Press);
         if (Time.timeScale == 0f) return;
         if (_qteActive) _pressed++;
-        Playsfx(_sfx.Object);
-        _animator.SetTrigger("TurnValve");
     }
 
     private void OnFailed()
