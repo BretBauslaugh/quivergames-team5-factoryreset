@@ -112,6 +112,7 @@ public class ReactionModule : MonoBehaviour, IAutoPressable
 
     public void OnPress()
     {
+        _animator.SetTrigger("PlayAnim");
         if (_qteActive)
         {
             _success = true;

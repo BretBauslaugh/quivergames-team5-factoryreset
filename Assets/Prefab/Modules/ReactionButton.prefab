@@ -147,7 +147,7 @@ MonoBehaviour:
   _labelText: {fileID: 4206032322651661603}
   _timeText: {fileID: 3753618025966393519}
   _image: {fileID: 8531052959611671450}
-  _animator: {fileID: 0}
+  _animator: {fileID: 3706324476649137222}
 --- !u!95 &3706324476649137222
 Animator:
   serializedVersion: 7
@@ -158,7 +158,7 @@ Animator:
   m_GameObject: {fileID: 6656758709929076083}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bc1ab1133b5bfc345ad40c23503acb9f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
