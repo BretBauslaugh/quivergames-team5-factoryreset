@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Time Dialator
   Description: 'Start of quota: Extend Quota duration by 5s'
-  structureIcon: {fileID: 21300000, guid: 4409a437ce38a59408081c1c37fda198, type: 3}
+  structureIcon: {fileID: 21300000, guid: 2dc98841b84f47d40b3243245c7239a0, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 5
