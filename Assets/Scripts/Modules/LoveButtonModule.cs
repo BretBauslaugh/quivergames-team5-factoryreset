@@ -46,7 +46,6 @@ public class LoveButtonModule : MonoBehaviour, IAutoPressable
     void OnEnable()
     {
         if (_building != null) StartLoop();
-        _animator.SetTrigger("ResetValve");
     }
 
     void OnDisable()
@@ -84,7 +83,7 @@ public class LoveButtonModule : MonoBehaviour, IAutoPressable
 
         _ui.SetActive(true);
         _qteActive = true;
-
+        _animator.SetTrigger("ResetValve");
 
         while (_qteActive)
         {

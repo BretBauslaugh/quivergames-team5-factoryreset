@@ -47,7 +47,6 @@ public class BasicModule : MonoBehaviour, IAutoPressable
     void OnEnable()
     {
         if (_building != null) StartLoop();
-        _animator.SetTrigger("ResetValve");
     }
 
     void OnDisable()
@@ -85,7 +84,7 @@ public class BasicModule : MonoBehaviour, IAutoPressable
         
         _ui.SetActive(true);
         Playsfx(_sfx.Appear);
-
+        _animator.SetTrigger("ResetValve");
         
         while (_qteActive)
         {

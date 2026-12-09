@@ -146,6 +146,7 @@ MonoBehaviour:
   _ui: {fileID: 3547065787319289441}
   _labelText: {fileID: 1882173462338588664}
   _image: {fileID: 6207197932825852225}
+  _animator: {fileID: 1897847979625483294}
 --- !u!1 &9054188430170468250
 GameObject:
   m_ObjectHideFlags: 0
@@ -405,6 +406,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!95 &1897847979625483294 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4525308896601659792, guid: b10ae6794c5f217428c6c9a5b2a49501, type: 3}
+  m_PrefabInstance: {fileID: 2637881061922461070}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &3415687224220128566 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 863943148775489720, guid: b10ae6794c5f217428c6c9a5b2a49501, type: 3}
