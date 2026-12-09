@@ -2525,6 +2525,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -537.5
       objectReference: {fileID: 0}
+    - target: {fileID: 1852281064969748235, guid: adca69ef333b6aa43b74c095b781c518, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2507038326468785605, guid: adca69ef333b6aa43b74c095b781c518, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0.5
@@ -2884,10 +2888,12 @@ MonoBehaviour:
   _maxActive: 40
   _flyTime: 0.7
   _delay: 0.05
-  _randomSpot: 0.4
-  _arcHeight: 1
+  _randomSpot: 30
+  _arcHeight: 80
   _endScale: 0.4
   _spin: 360
+  _drawAboveUI: 0
+  _sortOrder: 50
 --- !u!114 &1394787219
 MonoBehaviour:
   m_ObjectHideFlags: 0
