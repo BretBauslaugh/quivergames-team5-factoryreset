@@ -38,7 +38,7 @@ MonoBehaviour:
     Divider: 1
     DestroyOnFail: 0
   UI:
-    Prompt: 
+    Prompt: PRESS TO REPAIR
     ScreenOffset: {x: 0, y: 0}
     UIShowTime: 0.5
   Sfx:

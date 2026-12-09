@@ -37,7 +37,7 @@ MonoBehaviour:
     Divider: 1
     DestroyOnFail: 0
   UI:
-    Prompt: PRESS THE BUTTON
+    Prompt: PRESS TO TURN VALVE
     ScreenOffset: {x: 0, y: 200}
     UIShowTime: 0.5
   Sfx:

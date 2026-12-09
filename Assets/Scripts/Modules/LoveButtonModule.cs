@@ -89,7 +89,7 @@ public class LoveButtonModule : MonoBehaviour, IAutoPressable
         {
 
             _ui.transform.position = _cam.WorldToScreenPoint(transform.position) + (Vector3)_uiData.ScreenOffset;
-            _labelText.text = $"PRESS THE BUTTON";
+            _labelText.text = _uiData.Prompt;
             yield return null;
 
         }
