@@ -59,4 +59,5 @@ public class SfxSettings
     public EventReference Fail;
     public EventReference Press;
     public EventReference Explosion;
+    public EventReference Object;
 }
