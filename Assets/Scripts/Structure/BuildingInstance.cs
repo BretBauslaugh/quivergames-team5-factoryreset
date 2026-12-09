@@ -187,6 +187,8 @@ public  class BuildingInstance : MonoBehaviour
 
         if (boosted != null)
             foreach (var l in boosted) l.OnBoostedPayout();
+
+        ResourceEffect.Play(type, paid, transform.position);
     }
 
     public void PayOut(ResourceAmount[] rewards)

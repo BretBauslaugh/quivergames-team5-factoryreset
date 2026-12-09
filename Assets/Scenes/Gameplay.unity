@@ -593,14 +593,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8549091358436625315, guid: ee1293c9fb66e5543b43dedec7e22598, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1345749607}
   m_SourcePrefab: {fileID: 100100000, guid: ee1293c9fb66e5543b43dedec7e22598, type: 3}
 --- !u!114 &185777785 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6493953686401419147, guid: ee1293c9fb66e5543b43dedec7e22598, type: 3}
   m_PrefabInstance: {fileID: 185777784}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1345749605}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4cb2dfe5280b3c347bfadb4557ee1373, type: 3}
@@ -2792,6 +2795,40 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4873487750688871572, guid: e336c464f146aac48ad68aecf5bb7f4c, type: 3}
   m_PrefabInstance: {fileID: 1315212458}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1345749605 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8549091358436625315, guid: ee1293c9fb66e5543b43dedec7e22598, type: 3}
+  m_PrefabInstance: {fileID: 185777784}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1345749607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1345749605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb476a33aec694f4584ea167da6898f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceEffect
+  _entry:
+  - Type: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
+    Prefab: {fileID: 4603429325646133560, guid: a266dc0e73da36e46aca76bf55e833f9, type: 3}
+    Target: {fileID: 3911911876798875994}
+    AmountPerSpawn: 50
+  - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
+    Prefab: {fileID: 4603429325646133560, guid: 091aadfb9e48bbb469f4a5960eb06052, type: 3}
+    Target: {fileID: 5383665721826689626}
+    AmountPerSpawn: 1
+  _maxPerPay: 5
+  _maxActive: 40
+  _flyTime: 0.7
+  _delay: 0.05
+  _randomSpot: 0.4
+  _arcHeight: 1
+  _endScale: 0.4
+  _spin: 360
 --- !u!114 &1394787219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2971,7 +3008,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 1.0001, y: -9.5569}
+  m_AnchoredPosition: {x: 1.0000992, y: -9.5569}
   m_SizeDelta: {x: -30.0023, y: -49.6534}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1695669559
@@ -9574,7 +9611,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -1, y: -0}
+  m_AnchoredPosition: {x: -1, y: 0}
   m_SizeDelta: {x: 429.5045, y: 573.8641}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &5140163736369256960
@@ -9743,8 +9780,8 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 0
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
+  m_Camera: {fileID: 1239018918}
+  m_PlaneDistance: 1
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
