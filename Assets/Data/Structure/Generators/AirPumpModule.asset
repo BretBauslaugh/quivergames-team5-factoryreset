@@ -21,7 +21,7 @@ MonoBehaviour:
     Amount: 2
   prefab: {fileID: 0}
   Event:
-    Enabled: 11
+    Enabled: 267
     LookAtResource: {fileID: 0}
     Time: 4
     MinTime: 20
