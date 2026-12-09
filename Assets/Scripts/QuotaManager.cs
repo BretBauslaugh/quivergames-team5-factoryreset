@@ -221,7 +221,7 @@ public class QuotaManager : MonoBehaviour
             float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
             int reward = Mathf.RoundToInt((_coinBase + _coinPerRound * (_round - 1)) * coinMult);
             _resource.Add(_coin, reward);
-            ResourceEffect.Play(_coin, reward, _effectStart);
+            
             _resource.Add(_canister, -total);
             _quota = (int)System.Math.Min(System.Math.Round(_quota * (1.0 + growth)), Resource.maxAmount);
             _round++;
@@ -344,6 +344,7 @@ public class QuotaManager : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(_intermissionTime);
 
+        ResourceEffect.Play(_coin, reward, _effectStart);
         if (_nextRoundPanel) _nextRoundPanel.SetActive(false);
         if (_quotaMetText) _quotaMetText.SetActive(false);
         if (_gameAudio) _gameAudio.SetActive(true); //re-enables ambience and music. Will restart to beginning
