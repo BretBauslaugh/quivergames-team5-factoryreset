@@ -57,6 +57,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private float _maxRoundTime = 300f;
     [SerializeField] private float firstWarning = 30f;
     [SerializeField] private float secondWarning = 10f;
+    [SerializeField] private Vector3 _effectStart = new Vector3(0f,0f,0f);
     [Header("GAME OVER")]
     [SerializeField] private float _gameOverExplodeTime = 0.15f; //the time in between each module would explode when time reaches 0
     [SerializeField] private float _gameOverPanelTimeDelay = 1.5f; //the delay in when the game over pop up appears
@@ -220,6 +221,7 @@ public class QuotaManager : MonoBehaviour
             float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
             int reward = Mathf.RoundToInt((_coinBase + _coinPerRound * (_round - 1)) * coinMult);
             _resource.Add(_coin, reward);
+            ResourceEffect.Play(_coin, reward, _effectStart);
             _resource.Add(_canister, -total);
             _quota = (int)System.Math.Min(System.Math.Round(_quota * (1.0 + growth)), Resource.maxAmount);
             _round++;
@@ -400,6 +402,7 @@ public class QuotaManager : MonoBehaviour
 
     public void AddCoins(int i){
         _resource.Add(_coin, i);
+        
     }
 
     public void AddTime(float time)

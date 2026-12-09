@@ -4183,6 +4183,7 @@ MonoBehaviour:
   _maxRoundTime: 300
   firstWarning: 30
   secondWarning: 10
+  _effectStart: {x: 0, y: 0, z: 0}
   _gameOverExplodeTime: 0.15
   _gameOverPanelTimeDelay: 1.5
   _gameOver: 0
