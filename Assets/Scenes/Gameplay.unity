@@ -2892,7 +2892,7 @@ MonoBehaviour:
   _arcHeight: 80
   _endScale: 0.4
   _spin: 360
-  _drawAboveUI: 0
+  _drawAboveUI: 1
   _sortOrder: 50
 --- !u!114 &1394787219
 MonoBehaviour:
