@@ -13,6 +13,7 @@ public class UnstableModule : MonoBehaviour, IAutoPressable
     [SerializeField] private TMP_Text _labelText;
     [SerializeField] private TMP_Text _timeText;
     [SerializeField] private Image _image;
+    [SerializeField] private Animator _animator; //animator for the valve turn
     
 
     public bool EventActive => _qteActive;
@@ -94,7 +95,7 @@ public class UnstableModule : MonoBehaviour, IAutoPressable
 
             _ui.transform.position = _cam.WorldToScreenPoint(transform.position) +  (Vector3)_uiData.ScreenOffset;
 
-            _labelText.text = $"PRESS TO TURN VALVE\n{_pressed}/{_event.PressNeeded}";
+            _labelText.text = $"PRESS TO TURN VALVE {_pressed}/{_event.PressNeeded}";
             _timeText.text = $"({Mathf.CeilToInt(time)}s)";
             yield return null;
             
@@ -102,7 +103,7 @@ public class UnstableModule : MonoBehaviour, IAutoPressable
 
         _qteActive = false;
         bool success = _pressed >= _event.PressNeeded;
-        _labelText.text = $"PRESS TO TURN VALVE\n{_pressed}/{_event.PressNeeded}";
+        _labelText.text = $"PRESS TO TURN VALVE {_pressed}/{_event.PressNeeded}";
         _timeText.text = success ? "Success" : "Failed";
         _image.color = success ? Color.green : Color.red;
         if (!success) OnFailed();
@@ -116,6 +117,7 @@ public class UnstableModule : MonoBehaviour, IAutoPressable
         Playsfx(_sfx.Press);
         if (Time.timeScale == 0f) return;
         if (_qteActive) _pressed++;
+        _animator.SetTrigger("Pressed");
     }
 
     private void OnFailed()
