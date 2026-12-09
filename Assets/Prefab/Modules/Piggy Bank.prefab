@@ -245,7 +245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7e3c1101ce68b84d92776bdcd7a8149, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PiggyBank
-  _ui: {fileID: 0}
+  _ui: {fileID: 7707422721437893792}
   _labelText: {fileID: 4742610785494420793}
   _image: {fileID: 1003058114864397184}
 --- !u!1001 &3556943408520174146
@@ -431,6 +431,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &7707422721437893792 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6605242497152556770, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
+  m_PrefabInstance: {fileID: 3556943408520174146}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &8406255426075891703 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5041157367680929205, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}

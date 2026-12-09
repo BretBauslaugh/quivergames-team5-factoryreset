@@ -13,6 +13,8 @@ public class ReactionModule : MonoBehaviour, IAutoPressable
     [SerializeField] private TMP_Text _labelText;
     [SerializeField] private TMP_Text _timeText;
     [SerializeField] private Image _image;
+    [SerializeField] private Animator _animator;
+    
     
     public bool EventActive => _qteActive;
 
@@ -110,6 +112,7 @@ public class ReactionModule : MonoBehaviour, IAutoPressable
 
     public void OnPress()
     {
+        _animator.SetTrigger("PlayAnim");
         if (_qteActive)
         {
             _success = true;

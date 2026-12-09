@@ -1,6 +1,8 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using FMOD.Studio;
+using FMODUnity;
 using UnityEngine.UI;
 
 public class LoveButtonModule : MonoBehaviour, IAutoPressable
@@ -10,6 +12,7 @@ public class LoveButtonModule : MonoBehaviour, IAutoPressable
     [SerializeField] GameObject _ui;
     [SerializeField] private TMP_Text _labelText;
     [SerializeField] private Image _image;
+    [SerializeField] private Animator _animator;
 
     public bool EventActive => _qteActive;
 
@@ -80,7 +83,7 @@ public class LoveButtonModule : MonoBehaviour, IAutoPressable
 
         _ui.SetActive(true);
         _qteActive = true;
-
+        _animator.SetTrigger("ResetValve");
 
         while (_qteActive)
         {
@@ -97,12 +100,26 @@ public class LoveButtonModule : MonoBehaviour, IAutoPressable
 
     public void OnPress()
     {
+        Playsfx(_sfx.Object);
+        _animator.SetTrigger("TurnValve");
         if (_qteActive)
         {
             _building.PayOut(_event.Reward);
             _building.CountProduction();
             _qteActive = false;
         }
+    }
+    
+    public void Playsfx(EventReference sfx)
+    {
+        if (sfx.IsNull)
+        {
+            Debug.LogError("ERROR: [FMOD] Event not found.");
+            return;
+        }
+        EventInstance instance = RuntimeManager.CreateInstance(sfx);
+        instance.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position)); //added to prevent warnings
+        RuntimeManager.PlayOneShot(sfx, transform.position);
     }
 
     private void StartLoop() => StartCoroutine(RandomTrigger());

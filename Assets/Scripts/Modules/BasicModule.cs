@@ -12,6 +12,8 @@ public class BasicModule : MonoBehaviour, IAutoPressable
     [SerializeField] GameObject _ui;
     [SerializeField] private TMP_Text _labelText;
     [SerializeField] private Image _image;
+    [SerializeField] private Animator _animator;
+    
 
     public bool EventActive => _qteActive;
 
@@ -82,7 +84,7 @@ public class BasicModule : MonoBehaviour, IAutoPressable
         
         _ui.SetActive(true);
         Playsfx(_sfx.Appear);
-
+        _animator.SetTrigger("ResetValve");
         
         while (_qteActive)
         {
@@ -101,6 +103,8 @@ public class BasicModule : MonoBehaviour, IAutoPressable
     public void OnPress()
     {
         Playsfx(_sfx.Press);
+        Playsfx(_sfx.Object);
+        _animator.SetTrigger("TurnValve");
         if (_qteActive) 
         {
             _building.PayOut(_event.Reward);
