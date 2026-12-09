@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: PrestigeButton
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Prestige Button
-  Description: Press button within 2 seconds to produce 300 Canisters. Every Failure
-    reduces cans produced by 100. Get 1 coin when event is Succeeded if this module
-    has never failed an event
+  Description: "\u03F912s: Press Button within 3s <br> \u03F2: +300\u03F0. If 300
+    or more \u03F0 were produced this way, +1 \u03F7 <br>\u03F1: Permanently reduce
+    this machine's \u03F0 production by 100\u03F0  "
   structureIcon: {fileID: 0}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

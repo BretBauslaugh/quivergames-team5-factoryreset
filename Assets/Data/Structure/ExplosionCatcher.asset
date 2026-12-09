@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ExplosionCatcher
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Explosion Catcher
-  Description: Produces Canisters when Adjacent Modules explode equal to 300xtheir
-    Coin value
+  Description: "\u03F3\u03F4\u03F5\u03F6: If a machine EXPLODES, make \u03F0 = to
+    300x its cost"
   structureIcon: {fileID: 0}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DoublerModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Multiplier Module
-  Description: Adjacent Modules produce 25% more Canisters
+  Description: "\u03F3\u03F4\u03F5\u03F6: 1.25x \u03F0 production "
   structureIcon: {fileID: 21300000, guid: 2e4fdfbeec04f544392cb460305d16d5, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

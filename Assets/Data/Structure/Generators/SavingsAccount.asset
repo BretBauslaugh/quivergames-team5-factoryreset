@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SavingsAccount
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Savings Account
-  Description: Makes Canisters equal to 10x amount of Coins you have, then increase
-    Coins amount by 10%
+  Description: "\u03F845s: +\u03F010 per \u03F7 , then +\u03F7 = 10% of \u03F7 (Max
+    10)"
   structureIcon: {fileID: 21300000, guid: f59b9df1c0753d143b59b245c227181d, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

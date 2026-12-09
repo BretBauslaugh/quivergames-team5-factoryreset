@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Wreckage
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Wreckage
-  Description: Does Nothing. (COSTS 1 Coin to sell)
+  Description: "Does Nothing. <br>(COSTS 1 \u03F7 to sell)"
   structureIcon: {fileID: 0}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

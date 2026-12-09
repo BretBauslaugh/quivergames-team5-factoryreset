@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AirPumpModule
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Air Pump
-  Description: Produces 10 Canisters every second. Only produces for a limited time.
-    Completing event extends duration
+  Description: "\u03F81s:+10\u03F0. Activates 20 times <br><br>\u03F920s:Press up
+    to 20 times. Each \u03F2 increases activation count by 1 "
   structureIcon: {fileID: 0}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

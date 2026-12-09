@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TimeSkipper
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Time Skipper
-  Description: Modules to sides with Timers have their max time reduced by 25%
+  Description: "\u03F4\u03F6: \u03F8 on machines have max time reduced by 25%"
   structureIcon: {fileID: 21300000, guid: 895e38506b50e9e4c8ca495fc502f61a, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

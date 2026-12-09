@@ -16,9 +16,11 @@ public class PlaceObject : MonoBehaviour
     [SerializeField] private BuildingGrid _buildingGrid;
     [SerializeField] private Resource _resource;
     [SerializeField] private ResourceType _coin;
-    [SerializeField] private Shop _shopReference; //reference needed so we can detect if its freebie mode and disable it
+    [Header("References")]
+    [SerializeField] private Shop _shopReference; //referenced so we can detect if its freebie mode and disable it=
+    [SerializeField] private QuotaManager _quotaManager; //referenced so we can check if its night or day
     [SerializeField] private UI.Tutorial tutorial;
-    [SerializeField] private ShopHover shopHover; //referenced needed so all shop hovers are disabled when cancelling a placement.
+    [SerializeField] private ShopHover shopHover; //referenced so all shop hovers are disabled when cancelling a placement.
     
 
     [Header("FMOD")]
@@ -105,8 +107,8 @@ public class PlaceObject : MonoBehaviour
             SetLayer(placed, LayerMask.NameToLayer("Placeable"));
             _canPlace = false;
             PlaySFX(_placeItemSFX);
-            if (tutorial != null && tutorial.tutorialIndex == 1) tutorial.UpdateTutorial(2); //update tutorial slide if tutorial is active
-            //if (_shopReference.currentPool == 0) _shopReference.currentPool = 1;  
+            if (tutorial.tutorialIndex == 1 && _quotaManager._isNight) tutorial.UpdateTutorial(2); //update tutorial slide if tutorial is active
+            if (tutorial.tutorialIndex == 1 && !_quotaManager._isNight) tutorial.UpdateTutorial(3); //update tutorial slide if tutorial is active
             _shopReference.PlacedObject();
             lastButtonHit.BuyItem();
             Destroy(_previewObject);

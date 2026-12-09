@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: LonerModule
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Loner Module
-  Description: 'Produces 20 canisters. Produces 25% less Canisters for every adjacent
-    Module to this one '
+  Description: "\u03F82s: +30\u03F0. -25% \u03F0 for every adjacent machine. EXPLODES
+    if surrounded "
   structureIcon: {fileID: 21300000, guid: 4cc4a7e277546a5468e59c2596d4777b, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
@@ -77,5 +77,5 @@ MonoBehaviour:
       Path: event:/SFX/SFX_UnstableModule_Explode
   Production:
   - Type: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
-    Amount: 15
-  GeneratePeriod: 1
+    Amount: 30
+  GeneratePeriod: 2
