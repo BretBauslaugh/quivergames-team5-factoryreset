@@ -1548,6 +1548,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 148ef5e7057e71046a7643e757aafe2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopButton
+--- !u!114 &820253812 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 483304692135486381, guid: 4a5e7b6ae9b7ae946b3925e8a09266f2, type: 3}
+  m_PrefabInstance: {fileID: 1636328634}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &869694168 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4722722267368581743, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
@@ -3030,6 +3041,10 @@ PrefabInstance:
       propertyPath: m_RenderMode
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 483304692135486381, guid: 4a5e7b6ae9b7ae946b3925e8a09266f2, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3381552788934723352, guid: 4a5e7b6ae9b7ae946b3925e8a09266f2, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
@@ -3132,6 +3147,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8052455035028142990, guid: 4a5e7b6ae9b7ae946b3925e8a09266f2, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8627819803563274598, guid: 4a5e7b6ae9b7ae946b3925e8a09266f2, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -4245,6 +4264,9 @@ MonoBehaviour:
   tutorial: {fileID: 1117429491}
   grandpaSpawner: {fileID: 1484664661}
   _startDayButton: {fileID: 1734002839}
+  backgroundImage: {fileID: 820253812}
+  dayBackground: {fileID: 21300000, guid: d634aa065c2a5db47b343948e8ae4ce7, type: 3}
+  nightBackground: {fileID: 21300000, guid: 58b6395b4df2a09448646ce81a77367c, type: 3}
   _timerText: {fileID: 6294713457654171980}
   _timeWarningText: {fileID: 7151996003369012943}
   _canisterText: {fileID: 5294976088633135579}

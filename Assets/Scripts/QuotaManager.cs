@@ -3,10 +3,9 @@ using System.Collections;
 using FMOD.Studio;
 using FMODUnity;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
+using UnityEngine.UI;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class QuotaManager : MonoBehaviour
@@ -27,6 +26,11 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private UI.Tutorial tutorial;
     [SerializeField] private GameObject grandpaSpawner; //object with grandpaspawner
     [SerializeField] private GameObject _startDayButton; //start day button that should only appear in nighttime
+    //background images
+    [SerializeField] private Image backgroundImage;
+    [SerializeField] private Sprite dayBackground;
+    [SerializeField] private Sprite nightBackground;
+    
     
     [Header("Labels")]
     [SerializeField] private TMP_Text _timerText;
@@ -102,7 +106,7 @@ public class QuotaManager : MonoBehaviour
     }
 
     void Start()
-    {   
+    {  
         _timeTickingInstance = RuntimeManager.CreateInstance(timeTickingSfx);
         Time.timeScale = 1f;
         _quota = _startQuota;
@@ -119,6 +123,7 @@ public class QuotaManager : MonoBehaviour
         _previousCanister = $"{_resource.Get(_canister)}";
         RefreshUI();
         _scrappyAnimator.SetBool("Happy", false);
+        if (backgroundImage) backgroundImage.sprite = nightBackground;
     }
 
     void Update()
@@ -366,6 +371,7 @@ public class QuotaManager : MonoBehaviour
 
     private void StartDay()
     {
+        if (backgroundImage) backgroundImage.sprite = dayBackground;
         RuntimeManager.StudioSystem.setParameterByName("Time", 1); //FMOD Music Global Parameter
         if (_startDayButton) _startDayButton.SetActive(false);
         if (tutorial.tutorialIndex == 2) tutorial.UpdateTutorial(3); //update tutorial to 4-FirstDay
@@ -379,6 +385,7 @@ public class QuotaManager : MonoBehaviour
 
     private void StartNight()
     {
+        if (backgroundImage) backgroundImage.sprite = nightBackground;
         RuntimeManager.StudioSystem.setParameterByName("Time", 0); //FMOD Music Global Parameter
         if (_startDayButton) _startDayButton.SetActive(true);
         _isNight = true;
