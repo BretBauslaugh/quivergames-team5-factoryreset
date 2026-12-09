@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Money Printer
   Description: "\u03F815s: +1\u03F7"
-  structureIcon: {fileID: 21300000, guid: 835eccb2b4dcbe947b5513b6ca20a5bb, type: 3}
+  structureIcon: {fileID: 21300000, guid: a6682595253671f44a1a83c87df4c052, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 4
@@ -74,6 +74,13 @@ MonoBehaviour:
         Data3: -1266880631
         Data4: 1956712973
       Path: event:/SFX/SFX_UnstableModule_Explode
+    Object:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
   Production:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 1
