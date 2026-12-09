@@ -76,11 +76,11 @@ MonoBehaviour:
       Path: event:/SFX/SFX_UnstableModule_Explode
     Object:
       Guid:
-        Data1: 0
-        Data2: 0
-        Data3: 0
-        Data4: 0
-      Path: 
+        Data1: 1830617312
+        Data2: 1282173936
+        Data3: -1229448807
+        Data4: 1391449873
+      Path: event:/SFX/SFX_ValveTurn
   Production:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 1

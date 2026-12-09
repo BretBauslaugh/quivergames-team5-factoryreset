@@ -47,6 +47,7 @@ public class BasicModule : MonoBehaviour, IAutoPressable
     void OnEnable()
     {
         if (_building != null) StartLoop();
+        _animator.SetTrigger("ResetValve");
     }
 
     void OnDisable()
