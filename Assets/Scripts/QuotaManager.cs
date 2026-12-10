@@ -237,7 +237,7 @@ public class QuotaManager : MonoBehaviour
     private void YouWin(int total)
     {
         Time.timeScale = 0f;
-        total = _victoryTotal;
+        _victoryTotal = total;
         if (_gameAudio) _gameAudio.SetActive(false);
         if (pauseButton) pauseButton.SetActive(false);
         if (_victoryPanel) _victoryPanel.SetActive(true);
@@ -285,7 +285,6 @@ public class QuotaManager : MonoBehaviour
         float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
         int reward = Mathf.RoundToInt((_coinBase + _coinPerRound * (_round - 1)) * coinMult);
         _resource.Add(_coin, reward);
-            
         _resource.Add(_canister, -total);
         _quota = (int)System.Math.Min(System.Math.Round(_quota * (1.0 + growth)), Resource.maxAmount);
         _round++;
@@ -393,6 +392,7 @@ public class QuotaManager : MonoBehaviour
         _scrappyAnimator.SetBool("Happy", false);
         if (tutorial.tutorialIndex == 3) tutorial.UpdateTutorial(4); //show refresh shop tutorial
         if (_pauseButton) _pauseButton.SetActive(true);
+        _quotaMet = false;
 
         StartNight();
 
