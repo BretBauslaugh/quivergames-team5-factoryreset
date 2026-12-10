@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AirPumpModule
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Air Pump
-  Description: "\u03F81s:+10\u03F0. Activates 20 times <br><br>\u03F920s:Press up
-    to 20 times. Each \u03F2 increases activation count by 1 "
+  Description: "\u03F81s:+20\u03F0. Activates 20 times <br><br>\u03F920s:Press up
+    to 10 times. Each \u03F2 increases activation count by 2 "
   structureIcon: {fileID: 21300000, guid: 775e4f0ad94d194459a0b9e849640ebe, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
@@ -28,7 +28,7 @@ MonoBehaviour:
     MaxTime: 20
     MinValue: 1
     MaxValue: 1
-    PressNeeded: 20
+    PressNeeded: 10
     Reward: []
     FailLost: []
     Chance: 0.1
@@ -84,5 +84,5 @@ MonoBehaviour:
       Path: event:/SFX/SFX_WrenchTurn
   Production:
   - Type: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
-    Amount: 10
+    Amount: 20
   GeneratePeriod: 1

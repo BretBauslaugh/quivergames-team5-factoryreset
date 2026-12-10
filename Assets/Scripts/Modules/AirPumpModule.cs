@@ -24,8 +24,8 @@ public class AirPumpModule : TimeModule, IAutoPressable
     private bool _qteActive = false;
     private Camera _cam;
     private bool _success;
-    private int _pressed = 0;
-    private int _counter;
+    [SerializeField]private int _pressed = 0;
+    [SerializeField]private int _counter;
 
     protected override void Start()
     {
@@ -84,7 +84,7 @@ public class AirPumpModule : TimeModule, IAutoPressable
             yield return null;
 
         }
-        _counter += Mathf.Min (_pressed, _event.PressNeeded);
+        _counter += Mathf.Min (_pressed*2, _event.PressNeeded*2);
         _qteActive = false;
         _labelText.text = $"PRESS {_pressed}/{_event.PressNeeded}";
         yield return new WaitForSeconds(_uiData.UIShowTime);
@@ -120,7 +120,9 @@ public class AirPumpModule : TimeModule, IAutoPressable
     {
         foreach (var r in Data.Production)
         {
-            Building.PayOut(r.Type, r.Amount * _counter);
+            if(_counter>0){
+                Building.PayOut(r.Type, r.Amount);
+            }
         }
         Building.CountProduction();
         if(_counter > 0) _counter--;
