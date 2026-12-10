@@ -281,7 +281,7 @@ public class QuotaManager : MonoBehaviour
         _totalCanisters += total; //adding current canisters to total for the game over screen
         _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
         float overshoot = (total - _quota) / (float)_quota;
-        float growth = 0.7f;
+        float growth = _baseGrowth;
         float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
         int reward = Mathf.RoundToInt((_coinBase + _coinPerRound * (_round - 1)) * coinMult);
         _resource.Add(_coin, reward);

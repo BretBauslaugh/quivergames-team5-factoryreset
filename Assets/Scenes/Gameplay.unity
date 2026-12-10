@@ -5797,7 +5797,7 @@ MonoBehaviour:
   _roundTime: 60
   _nightTime: 60
   _startQuota: 1000
-  _baseGrowth: 0.2
+  _baseGrowth: 0.7
   _overshootWeight: 0
   _maxGrowth: 1
   _intermissionTime: 3
@@ -5810,7 +5810,7 @@ MonoBehaviour:
   firstWarning: 30
   secondWarning: 10
   _effectStart: {x: 0, y: 0, z: 0}
-  victoryRound: 8
+  victoryRound: 10
   _gameOverExplodeTime: 0.15
   _gameOverPanelTimeDelay: 1.5
   _gameOver: 0
@@ -8624,6 +8624,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2b279cc156007f842b6c8003ad1027a9, type: 2}
   - {fileID: 11400000, guid: 5e4e1e5bb8502fe44bbbeb702e839c0d, type: 2}
   - {fileID: 11400000, guid: 998292d378bdb784b83ff7879bc8f298, type: 2}
+  - {fileID: 11400000, guid: 9509b53481ea6a745907014973bfadba, type: 2}
+  - {fileID: 11400000, guid: a717d240cf1bec241b96d8161651e095, type: 2}
   pool1:
   - {fileID: 11400000, guid: 36b12eeb59a20564280b9bdd2607c4d2, type: 2}
   - {fileID: 11400000, guid: 8b111406482f5c649a1c162fff7c789e, type: 2}
