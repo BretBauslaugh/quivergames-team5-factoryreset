@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: 1616241700200198128}
   - component: {fileID: 5331957769142904864}
   - component: {fileID: 3852694330255984869}
+  - component: {fileID: 8157023068594602558}
   m_Layer: 7
   m_Name: Piggy Bank
   m_TagString: Module
@@ -248,6 +249,29 @@ MonoBehaviour:
   _ui: {fileID: 7707422721437893792}
   _labelText: {fileID: 4742610785494420793}
   _image: {fileID: 1003058114864397184}
+  _animator: {fileID: 8157023068594602558}
+--- !u!95 &8157023068594602558
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035708025594728392}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bc1ab1133b5bfc345ad40c23503acb9f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &3556943408520174146
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -350,35 +374,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5900482969850269656, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5900482969850269656, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5900482969850269656, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 150
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5900482969850269656, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -47.50225
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6071503968545260991, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6071503968545260991, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6071503968545260991, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 150
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6071503968545260991, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -140.4845
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6605242497152556770, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_Name
@@ -386,23 +410,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6605242497152556770, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6885757737779932925, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6885757737779932925, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6885757737779932925, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 150
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6885757737779932925, guid: fae2c49b10dd3ca4aaaa60942d2a509c, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -240.21736
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

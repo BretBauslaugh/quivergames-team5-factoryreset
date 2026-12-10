@@ -26,6 +26,9 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private UI.Tutorial tutorial;
     [SerializeField] private GameObject grandpaSpawner; //object with grandpaspawner
     [SerializeField] private GameObject _startDayButton; //start day button that should only appear in nighttime
+    [SerializeField] private GameObject pauseButton; //disabling pause button just for victory panel
+
+    
     //background images
     [SerializeField] private Image backgroundImage;
     [SerializeField] private Sprite dayBackground;
@@ -62,6 +65,8 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private float firstWarning = 30f;
     [SerializeField] private float secondWarning = 10f;
     [SerializeField] private Vector3 _effectStart = new Vector3(0f,0f,0f);
+    [SerializeField] private int victoryRound = 8; //meeting this day/round will make you win the game. 
+    
     [Header("GAME OVER")]
     [SerializeField] private float _gameOverExplodeTime = 0.15f; //the time in between each module would explode when time reaches 0
     [SerializeField] private float _gameOverPanelTimeDelay = 1.5f; //the delay in when the game over pop up appears
@@ -96,6 +101,7 @@ public class QuotaManager : MonoBehaviour
     private string _extra;
     private int _explodedModules; //For the game over explosion section, we are counting how many modules have exploded and checking if it matches with the number of modules on the board so we can finish the sequence and display the game over panel. (check DestroyAll function)
     private float _addedTime;
+    private int _victoryTotal; //carrying over total for victory panel, so value can be saved when player clicks on Continue Playing
     public bool _isNight { get; private set; } //public get so placeobject can read it 
 
     public static QuotaManager Instance { get; private set; }
@@ -218,46 +224,74 @@ public class QuotaManager : MonoBehaviour
         if(total >= _quota)
         {
             // QUOTA MET!
-            if (tutorial) tutorial.ClearTutorial(); //wipe out any remaining tutorial popups
-            _totalCanisters += total; //adding current canisters to total for the game over screen
-            _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
-            float overshoot = (total - _quota) / (float)_quota;
-            float growth = 0.8f;
-            float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
-            int reward = Mathf.RoundToInt((_coinBase + _coinPerRound * (_round - 1)) * coinMult);
-            _resource.Add(_coin, reward);
-            
-            _resource.Add(_canister, -total);
-            _quota = (int)System.Math.Min(System.Math.Round(_quota * (1.0 + growth)), Resource.maxAmount);
-            _round++;
-            _quotaMet = false;
-            CheckRoundPoolChanges();
-            _currentRoundTime = Mathf.Min(_currentRoundTime + _timePerRound, _maxRoundTime);
-            StartCoroutine(Intermission(reward));
+            if (_round == victoryRound) YouWin(total); //victory panel
+            else QuotaMet(total);
         }
         else
         {
             // GAME OVER
-            if (tutorial) tutorial.ClearTutorial(); //wipe out any remaining tutorial popups
-            _totalCanisters += _resource.Get(_canister);  //adding current quota to total (including any quota made during the current round) 
-            _running = false;
-            _timeLeft = 0f;
-            _gameAudio.SetActive(false); //disables ambience and music gameobject, which would turn those sounds off.
-            _pauseButton.SetActive(false); //disables pause button when game is over
-            _shopCanvas.SetActive(false);
-            StartCoroutine(DestroyAll(_gameOverExplodeTime)); //modules will start exploding
-            StartCoroutine(ShowGameOverPanel(_gameOverPanelTimeDelay));
-            _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
-            if (_postGameDetails) //updating game over panel
-            {
-                if (_totalCanisters == 0)
-                {
-                    _postGameDetails.text = $"and you didn't even make any steam canisters!";
-                    return;
-                }
-                _postGameDetails.text = $"But hey, you got to Day {_round}\nand made {_totalCanisters} steam canisters!";
-            }
+            GameOver();
         }
+    }
+
+    private void YouWin(int total)
+    {
+        Time.timeScale = 0f;
+        _victoryTotal = total;
+        if (_gameAudio) _gameAudio.SetActive(false);
+        if (pauseButton) pauseButton.SetActive(false);
+        if (_victoryPanel) _victoryPanel.SetActive(true);
+        _scrappyAnimator.SetBool("Happy", true);
+    }
+
+    public void ContinuePlaying()
+    {
+        Time.timeScale = 1f;
+        if (_victoryPanel) _victoryPanel.SetActive(false);
+        if (pauseButton) pauseButton.SetActive(true);
+        QuotaMet(_victoryTotal);
+    }
+
+    private void GameOver()
+    {
+        if (tutorial) tutorial.ClearTutorial(); //wipe out any remaining tutorial popups
+        _totalCanisters += _resource.Get(_canister);  //adding current quota to total (including any quota made during the current round) 
+        _running = false;
+        _timeLeft = 0f;
+        _gameAudio.SetActive(false); //disables ambience and music gameobject, which would turn those sounds off.
+        _pauseButton.SetActive(false); //disables pause button when game is over
+        _shopCanvas.SetActive(false);
+        StartCoroutine(DestroyAll(_gameOverExplodeTime)); //modules will start exploding
+        StartCoroutine(ShowGameOverPanel(_gameOverPanelTimeDelay));
+        _timeTickingInstance.stop(STOP_MODE.IMMEDIATE); //stops ticking sfx
+        if (_postGameDetails) //updating game over panel
+        {
+            if (_totalCanisters == 0)
+            {
+                _postGameDetails.text = $"and you didn't even make any steam canisters!";
+                return;
+            }
+            _postGameDetails.text = $"But hey, you got to Day {_round}\nand made {_totalCanisters} steam canisters!";
+        }
+    }
+
+    private void QuotaMet(int total)
+    {
+        if (tutorial) tutorial.ClearTutorial(); //wipe out any remaining tutorial popups
+        _totalCanisters += total; //adding current canisters to total for the game over screen
+        _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
+        float overshoot = (total - _quota) / (float)_quota;
+        float growth = 0.8f;
+        float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
+        int reward = Mathf.RoundToInt((_coinBase + _coinPerRound * (_round - 1)) * coinMult);
+        _resource.Add(_coin, reward);
+        _resource.Add(_canister, -total);
+        _quota = (int)System.Math.Min(System.Math.Round(_quota * (1.0 + growth)), Resource.maxAmount);
+        _round++;
+        _quotaMet = false;
+        CheckRoundPoolChanges();
+        _currentRoundTime = Mathf.Min(_currentRoundTime + _timePerRound, _maxRoundTime);
+        StartCoroutine(Intermission(reward));
     }
 
     public IEnumerator DestroyAll(float time)
@@ -338,6 +372,7 @@ public class QuotaManager : MonoBehaviour
     {
         _running = false;
         Time.timeScale = 0f;
+        if (_pauseButton) _pauseButton.SetActive(false);
         if (_gameAudio) _gameAudio.SetActive(false); //turns off ambience and music
         if (_nextRoundPanel) _nextRoundPanel.SetActive(true);
         if (_nextRoundText)
@@ -356,6 +391,8 @@ public class QuotaManager : MonoBehaviour
         Time.timeScale = 1f;
         _scrappyAnimator.SetBool("Happy", false);
         if (tutorial.tutorialIndex == 3) tutorial.UpdateTutorial(4); //show refresh shop tutorial
+        if (_pauseButton) _pauseButton.SetActive(true);
+        _quotaMet = false;
 
         StartNight();
 
