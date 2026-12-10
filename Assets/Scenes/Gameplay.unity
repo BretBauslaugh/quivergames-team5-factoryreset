@@ -2454,7 +2454,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -155, y: 191}
+  m_AnchoredPosition: {x: -185, y: 302}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1005098593
@@ -6694,8 +6694,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: This is something! wow!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d86103f54310bd2468acb1d260594147, type: 2}
-  m_sharedMaterial: {fileID: -2047282862877442007, guid: d86103f54310bd2468acb1d260594147, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b8fb7cc345f14db41bdbc324e2c2c3c4, type: 2}
+  m_sharedMaterial: {fileID: 3778928977810596141, guid: b8fb7cc345f14db41bdbc324e2c2c3c4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6719,7 +6719,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 54.55
+  m_fontSize: 52.6
   m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 1

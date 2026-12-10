@@ -15,7 +15,7 @@ MonoBehaviour:
   DisplayName: Loner Module
   Description: "\u03F82s: +30\u03F0. -25% \u03F0 for every adjacent machine. EXPLODES
     if surrounded "
-  structureIcon: {fileID: 21300000, guid: 4cc4a7e277546a5468e59c2596d4777b, type: 3}
+  structureIcon: {fileID: 21300000, guid: 398528ae34062e44fa9a18880acf5dc1, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 5

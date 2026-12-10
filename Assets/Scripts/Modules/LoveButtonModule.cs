@@ -82,8 +82,9 @@ public class LoveButtonModule : MonoBehaviour, IAutoPressable
         _image.color = Color.white;
 
         _ui.SetActive(true);
+        Playsfx(_sfx.Appear);
         _qteActive = true;
-        _animator.SetTrigger("ResetValve");
+        //_animator.SetTrigger("ResetValve");
 
         while (_qteActive)
         {
@@ -93,6 +94,7 @@ public class LoveButtonModule : MonoBehaviour, IAutoPressable
             yield return null;
 
         }
+        Playsfx(_sfx.Complete);
         _image.color = Color.green;
         yield return new WaitForSeconds(_uiData.UIShowTime);
         _ui.SetActive(false);
