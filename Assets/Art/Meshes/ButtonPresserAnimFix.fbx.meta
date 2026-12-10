@@ -1,39 +1,9 @@
 fileFormatVersion: 2
-guid: 49e69d2daf2b64c4a9311f7da8f65363
+guid: 9c2e2e6994e3e4e849810f8b2686dfa4
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material
-    second: {fileID: 2100000, guid: 1b72f1d7f034d4090a68222054619c00, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: color_-1712775891
-    second: {fileID: 2100000, guid: 29d2215b6cb354ce680373da46efca37, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: color_15277357
-    second: {fileID: 2100000, guid: 29d2215b6cb354ce680373da46efca37, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: color_16089887
-    second: {fileID: 2100000, guid: 29d2215b6cb354ce680373da46efca37, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: color_16089887.001
-    second: {fileID: 2100000, guid: 29d2215b6cb354ce680373da46efca37, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: color_4634441
-    second: {fileID: 2100000, guid: 29d2215b6cb354ce680373da46efca37, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -61,7 +31,7 @@ ModelImporter:
     extraExposedTransformPaths: []
     extraUserProperties: []
     clipAnimations: []
-    isReadable: 1
+    isReadable: 0
   meshes:
     lODScreenPercentages: []
     globalScale: 1
