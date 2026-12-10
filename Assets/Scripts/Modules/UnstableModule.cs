@@ -13,13 +13,10 @@ public class UnstableModule : MonoBehaviour, IAutoPressable
     [SerializeField] private TMP_Text _labelText;
     [SerializeField] private TMP_Text _timeText;
     [SerializeField] private Image _image;
-    [SerializeField] private Animator _animator; //animator for the valve turn
     
-    [Header("FMOD")]
-    [SerializeField] private EventReference valveTurn;
-
+    [Header("References")]
+    [SerializeField] private Animator _animator;
     
-
     public bool EventActive => _qteActive;
 
     private EventSettings _event;
@@ -121,6 +118,8 @@ public class UnstableModule : MonoBehaviour, IAutoPressable
         Playsfx(_sfx.Press);
         if (Time.timeScale == 0f) return;
         if (_qteActive) _pressed++;
+        _animator.SetTrigger("PlayAnim");
+        Playsfx(_sfx.Object);
     }
 
     private void OnFailed()

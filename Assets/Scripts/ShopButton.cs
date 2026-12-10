@@ -15,9 +15,10 @@ public class ShopButton : MonoBehaviour
     private string modDescription;
     private bool itemBought;
     public Sprite lockedIcon;
+    public Image shopHoverImage; //will be called so we know which hover to highlight.
     [SerializeField] private GameObject keyboardButton; //gameobject that holds keyboard image and inputactionlistener for keyboard controls
     [SerializeField] private ShopHover shopHover; //shop hover for when the player is placing an object, so players can know which item they are placing down and spending.
-
+    
     private Button _button;
     private EventTrigger _eventTrigger;
 

@@ -76,10 +76,12 @@ public class PlaceObject : MonoBehaviour
         if (_resource.TryGetMissing(data.Cost , out var missing) && !shopButton.GetBought())
         {
             ErrorText.Show($"Not enough {missing.DisplayName}s!");
+            shopHover.HideHover(); //hiding all hovers if shop hover game object is referenced.
             CancelPlacement();
             PlaySFX(_cannotBuyItemSFX);
             return;
         }
+        shopHover.ShowHover(shopButton.shopHoverImage);
         PlaySFX(_buyItemSFX);
         SelectPlaceable(prefab);
         lastButtonHit = shopButton;
@@ -211,6 +213,7 @@ public class PlaceObject : MonoBehaviour
     public void CancelPlacement()
     {
         if(_previewObject != null) LastCancelFrame = Time.frameCount;
+        shopHover.HideHover(); //hiding all hovers if shop hover game object is referenced.
 
         _canPlace = false;
         _placeable = null;
@@ -219,7 +222,6 @@ public class PlaceObject : MonoBehaviour
             Destroy(_previewObject);
             _previewObject = null;
         }
-        if (shopHover) shopHover.HideHover(); //hiding all hovers if shop hover game object is referenced.
     }
 
     // FMOD

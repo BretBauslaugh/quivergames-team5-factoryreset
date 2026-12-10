@@ -9339,9 +9339,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65c34ff855ede0949a1a9f06e47f84ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopRefreshButton
+  _onCooldown: 0
   _playerResource: {fileID: 11400000, guid: ff5d5703e3f67aa4886368787cbc2d70, type: 2}
   _shop: {fileID: 2629033665121117818}
-  _onCooldown: 0
+  shopHover: {fileID: 716906197}
+  placer: {fileID: 185777785}
   _costAmount:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 2

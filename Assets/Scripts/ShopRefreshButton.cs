@@ -5,9 +5,13 @@ using UnityEngine;
 public class ShopRefreshButton : MonoBehaviour
 {
 
+    [SerializeField] private bool _onCooldown;
+    [Header("References")]
     [SerializeField] private Resource _playerResource;
     [SerializeField] private Shop _shop;
-    [SerializeField] private bool _onCooldown;
+    [SerializeField] private ShopHover shopHover; //needed so hover can be reset when refreshing
+    [SerializeField] private PlaceObject placer; //needed so placement will be cancelled if an item was selected
+    
     [SerializeField] private ResourceAmount[] _costAmount;
     [Header("FMOD")]
     [SerializeField] private EventReference _resetSFX; 
@@ -27,6 +31,8 @@ public class ShopRefreshButton : MonoBehaviour
             {
                 _playerResource.Spend(_costAmount);
                 _shop.RefreshShop();
+                shopHover.HideHover();
+                placer.CancelPlacement();
                 PlaySFX(_resetSFX);
             }
         }

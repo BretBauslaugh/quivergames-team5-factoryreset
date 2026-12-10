@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using FMOD.Studio;
+using FMODUnity;
 
 public class AirPumpModule : TimeModule, IAutoPressable
 {
@@ -9,7 +11,9 @@ public class AirPumpModule : TimeModule, IAutoPressable
     [SerializeField] GameObject _ui;
     [SerializeField] private TMP_Text _labelText;
     [SerializeField] private TMP_Text _timeText;
-    [SerializeField] private Image _image;
+    [SerializeField] private Image _image;    
+    [Header("References")]
+    [SerializeField] private Animator _animator;
 
     public bool EventActive => _qteActive;
 
@@ -89,11 +93,27 @@ public class AirPumpModule : TimeModule, IAutoPressable
 
     public void OnPress()
     {
+        Playsfx(_sfx.Press);
         if (Time.timeScale == 0f) return;
         if (_qteActive)
         {
             _pressed++;
+            _animator.SetTrigger("PlayAnim");
+            Playsfx(_sfx.Object);
         }
+        
+    }
+    
+    public void Playsfx(EventReference sfx)
+    {
+        if (sfx.IsNull)
+        {
+            Debug.LogError("ERROR: [FMOD] Event not found.");
+            return;
+        }
+        EventInstance instance = RuntimeManager.CreateInstance(sfx);
+        instance.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position)); //added to prevent warnings
+        RuntimeManager.PlayOneShot(sfx, transform.position);
     }
 
     protected override void OnTick()

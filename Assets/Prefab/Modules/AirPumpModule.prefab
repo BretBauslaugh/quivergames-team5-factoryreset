@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1205306036728966052}
   - component: {fileID: 2566533553457340915}
   - component: {fileID: 5265315447062467155}
+  - component: {fileID: 5883591658025119742}
   m_Layer: 7
   m_Name: AirPumpModule
   m_TagString: Module
@@ -148,6 +149,7 @@ MonoBehaviour:
   _labelText: {fileID: 835869432134048195}
   _timeText: {fileID: 419056282741859407}
   _image: {fileID: 5162019877672808314}
+  _animator: {fileID: 5883591658025119742}
 --- !u!65 &5265315447062467155
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -169,6 +171,28 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5.4, y: 3, z: 4.788935}
   m_Center: {x: 1, y: 1, z: 0}
+--- !u!95 &5883591658025119742
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2165590706215970693}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bc1ab1133b5bfc345ad40c23503acb9f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8490408460682164375
 GameObject:
   m_ObjectHideFlags: 0

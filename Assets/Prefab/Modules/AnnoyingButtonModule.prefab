@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5097442846447244043}
   - component: {fileID: 2912923662690758299}
   - component: {fileID: 4314190126426503988}
+  - component: {fileID: 3775040702797564553}
   m_Layer: 7
   m_Name: AnnoyingButtonModule
   m_TagString: Module
@@ -126,6 +127,7 @@ MonoBehaviour:
   _labelText: {fileID: 2078138904451455381}
   _timeText: {fileID: 1341610874023175193}
   _image: {fileID: 5831527348100132652}
+  _animator: {fileID: 3775040702797564553}
 --- !u!135 &4314190126426503988
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -147,6 +149,28 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 2.427643
   m_Center: {x: 0, y: 1.44, z: 0}
+--- !u!95 &3775040702797564553
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2589483517643626316}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bc1ab1133b5bfc345ad40c23503acb9f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7213712825472108123
 GameObject:
   m_ObjectHideFlags: 0

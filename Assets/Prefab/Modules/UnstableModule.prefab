@@ -117,6 +117,7 @@ GameObject:
   - component: {fileID: 3858909220154745640}
   - component: {fileID: 7628008840675524351}
   - component: {fileID: 8439689023678706971}
+  - component: {fileID: 7888554444462990695}
   m_Layer: 7
   m_Name: UnstableModule
   m_TagString: Module
@@ -263,6 +264,29 @@ MonoBehaviour:
   _labelText: {fileID: 8091731619284877773}
   _timeText: {fileID: 9080040391944305729}
   _image: {fileID: 4355311116100958068}
+  _animator: {fileID: 7888554444462990695}
+--- !u!95 &7888554444462990695
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5842111772823241907}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bc1ab1133b5bfc345ad40c23503acb9f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &55860996531705526
 PrefabInstance:
   m_ObjectHideFlags: 0
