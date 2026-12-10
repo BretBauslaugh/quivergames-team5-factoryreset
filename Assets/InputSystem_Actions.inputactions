@@ -165,6 +165,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "Refresh",
+                    "type": "Button",
+                    "id": "8774baa0-68e2-450e-9113-5874bbc83146",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -484,6 +494,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "CancelPlacement",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0b57e8cd-57d5-492e-88cf-94b18c6b48da",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Refresh",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

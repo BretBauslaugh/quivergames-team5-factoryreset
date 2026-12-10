@@ -19,7 +19,7 @@ MonoBehaviour:
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 2
-  prefab: {fileID: 0}
+  prefab: {fileID: 2165590706215970693, guid: aa3daebdafb0e6c4c9944a1a0da46a46, type: 3}
   Event:
     Enabled: 267
     LookAtResource: {fileID: 0}

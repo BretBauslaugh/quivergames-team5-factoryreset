@@ -21,7 +21,7 @@ MonoBehaviour:
     Amount: 5
   prefab: {fileID: 5529647541411014743, guid: 6eaafa59ec3b040488568e7adc306c06, type: 3}
   Event:
-    Enabled: 256
+    Enabled: 1280
     LookAtResource: {fileID: 0}
     Time: 1
     MinTime: 1
@@ -34,7 +34,7 @@ MonoBehaviour:
     Chance: 0.1
     Multiplier: 0.25
     Divider: 0
-    DestroyOnFail: 0
+    DestroyOnFail: 1
   UI:
     Prompt: ' '
     ScreenOffset: {x: 0, y: 200}

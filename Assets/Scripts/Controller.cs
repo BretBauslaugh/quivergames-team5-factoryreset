@@ -43,18 +43,18 @@ public class Controller : MonoBehaviour
 
     public void OnRotateRight(InputValue value)
     {
-        if (_placeObject != null)
-        {
-            _placeObject.TryRotateRight();
-        }
+        //if (_placeObject != null)
+        //{
+        //    _placeObject.TryRotateRight();
+        //}
     }
 
     public void OnRotateLeft(InputValue value)
     {
-        if (_placeObject != null)
-        {
-            _placeObject.TryRotateLeft();
-        }
+        //if (_placeObject != null)
+        //{
+        //    _placeObject.TryRotateLeft();
+        //}
     }
 
     public void OnRemove(InputValue value)

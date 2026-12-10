@@ -5927,6 +5927,7 @@ GameObject:
   - component: {fileID: 5201950230888354992}
   - component: {fileID: 6105914308936170627}
   - component: {fileID: 4311022659690944479}
+  - component: {fileID: 6105914308936170628}
   m_Layer: 5
   m_Name: RefreshShopButton
   m_TagString: Untagged
@@ -11515,6 +11516,23 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6105914308936170628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1619421967143433343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c551701dcf77ce4e92ec710741b3ee7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputActionListener
+  _action: {fileID: 1317104611691129270, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _activateButton: {fileID: 6105914308936170627}
+  OnPerformed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!224 &6134217671224747958
 RectTransform:
   m_ObjectHideFlags: 0
