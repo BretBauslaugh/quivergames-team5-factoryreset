@@ -65,7 +65,7 @@ public class QuotaManager : MonoBehaviour
     [SerializeField] private float firstWarning = 30f;
     [SerializeField] private float secondWarning = 10f;
     [SerializeField] private Vector3 _effectStart = new Vector3(0f,0f,0f);
-    [SerializeField] private int victoryRound = 8; //meeting this day/round will make you win the game. 
+    [SerializeField] private int victoryRound = 10; //meeting this day/round will make you win the game. 
     
     [Header("GAME OVER")]
     [SerializeField] private float _gameOverExplodeTime = 0.15f; //the time in between each module would explode when time reaches 0
@@ -281,7 +281,7 @@ public class QuotaManager : MonoBehaviour
         _totalCanisters += total; //adding current canisters to total for the game over screen
         _timeTickingInstance.stop(STOP_MODE.IMMEDIATE);
         float overshoot = (total - _quota) / (float)_quota;
-        float growth = 0.8f;
+        float growth = 0.7f;
         float coinMult = Mathf.Min(1f + overshoot * _coinOvershootWeight, _maxCoinMultiplier);
         int reward = Mathf.RoundToInt((_coinBase + _coinPerRound * (_round - 1)) * coinMult);
         _resource.Add(_coin, reward);

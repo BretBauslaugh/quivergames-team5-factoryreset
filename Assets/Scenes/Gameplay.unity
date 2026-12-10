@@ -579,7 +579,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: '<b>Congratulations!</b>
 
-    You made it Quota #8 without blowing the
+    You made it Quota #10 without blowing the
     factory up!
 
     Your grandpa must be proud of you!
@@ -5796,7 +5796,7 @@ MonoBehaviour:
   _nextRoundPanel: {fileID: 1062154472}
   _roundTime: 60
   _nightTime: 60
-  _startQuota: 800
+  _startQuota: 1000
   _baseGrowth: 0.2
   _overshootWeight: 0
   _maxGrowth: 1
