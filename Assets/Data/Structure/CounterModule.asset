@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CounterModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Counter
-  Description: "\u03F6\u03F4Whenever machine makes \u03F0, Counter+1 <br><br>\u03F815s:
+  Description: "\u03F3\u03F5Whenever machine makes \u03F0, Counter+1 <br><br>\u03F815s:
     +5\u03F0 x Counter"
   structureIcon: {fileID: 21300000, guid: a814043aa06e9c147971dd7b12597296, type: 3}
   Cost:

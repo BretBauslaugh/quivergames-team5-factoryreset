@@ -18,6 +18,6 @@ MonoBehaviour:
   - Type: {fileID: 11400000, guid: 0551ed216f377b046962d3efed441be1, type: 2}
     Amount: 0
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
-    Amount: 10
+    Amount: 15
   _onChanged: {fileID: 11400000, guid: 7ce843d09b786bd43b816a96d6beb777, type: 2}
   _VFX: {fileID: 2433282508537954060, guid: 3ef3ae421f71c5c4e97fe12dc2fc6312, type: 3}

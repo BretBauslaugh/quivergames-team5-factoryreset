@@ -35,7 +35,7 @@ public class AirPumpModule : TimeModule, IAutoPressable
         _uiData = Building.Data.UI;
         _sfx = Building.Data.Sfx;
 
-        _counter = _event.PressNeeded;
+        _counter = _event.PressNeeded*2;
 
         _ui.SetActive(false);
         _cam = Camera.main;
