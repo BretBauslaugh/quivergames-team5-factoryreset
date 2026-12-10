@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using FMOD.Studio;
+using FMODUnity;
 
 public class PiggyBank : TimeModule
 {
@@ -10,6 +12,7 @@ public class PiggyBank : TimeModule
     [SerializeField] GameObject _ui;
     [SerializeField] private TMP_Text _labelText;
     [SerializeField] private Image _image;
+    [SerializeField] private Animator _animator;
 
     public bool EventActive => _qteActive;
 
@@ -84,11 +87,14 @@ public class PiggyBank : TimeModule
 
     public void OnPress()
     {
+        Playsfx(_sfx.Press);
+        _animator.SetTrigger("PlayAnim");
         if (Time.timeScale == 0f) return;
         if (_qteActive)
         {
             _counter++;
             Building.PayOut(_event.Reward);
+            Playsfx(_sfx.Object);
 
         }
         Debug.Log(_counter);
@@ -106,6 +112,18 @@ public class PiggyBank : TimeModule
 
     }
 
+    public void Playsfx(EventReference sfx)
+    {
+        if (sfx.IsNull)
+        {
+            Debug.LogError("ERROR: [FMOD] Event not found.");
+            return;
+        }
+        EventInstance instance = RuntimeManager.CreateInstance(sfx);
+        instance.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(transform.position)); //added to prevent warnings
+        RuntimeManager.PlayOneShot(sfx, transform.position);
+    }
+    
     private void OnFailed()
     {
 
