@@ -6181,7 +6181,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -6297,7 +6297,7 @@ PrefabInstance:
       objectReference: {fileID: 9191249002244242380, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 7462539327518824394, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: OnPerformed.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7462539327518824394, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: OnPerformed.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
@@ -6363,6 +6363,10 @@ PrefabInstance:
       propertyPath: keyboardButton
       value: 
       objectReference: {fileID: 2066033972}
+    - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
+      propertyPath: shopHoverImage
+      value: 
+      objectReference: {fileID: 2100926389}
     - target: {fileID: 9017515588554048760, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6424,7 +6428,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Middle Click or WASD to move board around | Scroll Wheel to Zoom In/Out
-    \nPress G to sell selected for 50% value"
+    \nPress G to sell selected for 50% value | R to Quick Shop Refresh"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 019ba51b2db05ca4a8c7864f52284c72, type: 2}
   m_sharedMaterial: {fileID: -2956449108751519674, guid: 019ba51b2db05ca4a8c7864f52284c72, type: 2}
@@ -7699,7 +7703,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -7815,7 +7819,7 @@ PrefabInstance:
       objectReference: {fileID: -5147286202186353041, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 7462539327518824394, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: OnPerformed.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7462539327518824394, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: OnPerformed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -7893,6 +7897,10 @@ PrefabInstance:
       propertyPath: keyboardButton
       value: 
       objectReference: {fileID: 2144668061}
+    - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
+      propertyPath: shopHoverImage
+      value: 
+      objectReference: {fileID: 1601899021}
     - target: {fileID: 9017515588554048760, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -10477,7 +10485,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -10597,7 +10605,7 @@ PrefabInstance:
       objectReference: {fileID: 2581808628327915608, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 7462539327518824394, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: OnPerformed.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7462539327518824394, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: OnPerformed.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
@@ -10663,6 +10671,10 @@ PrefabInstance:
       propertyPath: keyboardButton
       value: 
       objectReference: {fileID: 629295726}
+    - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
+      propertyPath: shopHoverImage
+      value: 
+      objectReference: {fileID: 1778702130}
     - target: {fileID: 9017515588554048760, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -14224,7 +14236,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4190070492217997358, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -14340,7 +14352,7 @@ PrefabInstance:
       objectReference: {fileID: 5151985242968698583, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 7462539327518824394, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: OnPerformed.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7462539327518824394, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: OnPerformed.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
@@ -14406,6 +14418,10 @@ PrefabInstance:
       propertyPath: keyboardButton
       value: 
       objectReference: {fileID: 869694168}
+    - target: {fileID: 8396785684870570073, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
+      propertyPath: shopHoverImage
+      value: 
+      objectReference: {fileID: 1891011716}
     - target: {fileID: 9017515588554048760, guid: 0b62cf0fb7e6a6a40b41bc08019f5fb8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
