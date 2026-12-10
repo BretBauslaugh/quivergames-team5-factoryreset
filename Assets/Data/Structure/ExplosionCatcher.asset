@@ -15,7 +15,7 @@ MonoBehaviour:
   DisplayName: Explosion Catcher
   Description: "\u03F3\u03F4\u03F5\u03F6: If a machine EXPLODES, make \u03F0 = to
     300x its cost"
-  structureIcon: {fileID: 0}
+  structureIcon: {fileID: 21300000, guid: c34434b394723b741a9188ca3450e246, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 5
