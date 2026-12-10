@@ -25,6 +25,7 @@ public class PiggyBank : TimeModule
     protected override void Start()
     {
         base.Start();
+        if (!enabled) return;
         _event = Building.Data.Event;
         _uiData = Building.Data.UI;
         _sfx = Building.Data.Sfx;
