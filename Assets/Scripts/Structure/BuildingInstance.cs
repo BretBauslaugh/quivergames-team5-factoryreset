@@ -50,6 +50,17 @@ public  class BuildingInstance : MonoBehaviour
         _outline.enabled = false;
         _indicator = GetComponent<AdjacencyIndicator>();
         FixQTERaycast();
+        TriggerButtonOnPress();
+    }
+
+    private void TriggerButtonOnPress()
+    {
+        foreach(var b in GetComponentsInChildren<Button>(true))
+        {
+            if (b.GetComponent<PressOnDown>() != null) continue;
+            b.gameObject.AddComponent<PressOnDown>();
+            b.enabled = false;
+        }
     }
 
     private void FixQTERaycast()
