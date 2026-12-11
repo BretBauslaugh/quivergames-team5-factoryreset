@@ -49,6 +49,21 @@ public  class BuildingInstance : MonoBehaviour
         _outline.OutlineWidth = 4f;
         _outline.enabled = false;
         _indicator = GetComponent<AdjacencyIndicator>();
+        FixQTERaycast();
+    }
+
+    private void FixQTERaycast()
+    {
+        var keep = new HashSet<Graphic>();
+        foreach (var s in GetComponentsInChildren<Selectable>(true))
+        {
+            if (s.targetGraphic != null) keep.Add(s.targetGraphic);
+            var own = s.GetComponent<Graphic>();
+            if (own != null) keep.Add(own);
+        }
+        foreach (var g in GetComponentsInChildren<Graphic>(true))
+            if (!keep.Contains(g) && g.GetComponent<IEventSystemHandler>() == null)
+                g.raycastTarget = false;
     }
 
     private void OnNightChanged(bool night)
