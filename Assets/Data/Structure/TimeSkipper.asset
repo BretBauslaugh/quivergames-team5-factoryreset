@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95edc24e2b77ada46b4c053552cc8f16, type: 3}
   m_Name: TimeSkipper
   m_EditorClassIdentifier: Assembly-CSharp::Structure
-  DisplayName: Time Skipper
-  Description: "\u03F3\u03F5: \u03F8 on machines have max time reduced by 25%"
+  DisplayName: Clock Skipper
+  Description: "\u03F3\u03F5: \u03F8 on machines have max time reduced by 33%"
   structureIcon: {fileID: 21300000, guid: 895e38506b50e9e4c8ca495fc502f61a, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

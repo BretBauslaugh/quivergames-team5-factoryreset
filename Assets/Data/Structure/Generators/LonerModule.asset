@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 183a7dbc8cbf992408f4c117b0d6b523, type: 3}
   m_Name: LonerModule
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
-  DisplayName: Loner Module
+  DisplayName: Edgy Generator
   Description: "\u03F82s: +30\u03F0. -25% \u03F0 for every adjacent machine. EXPLODES
     if surrounded "
   structureIcon: {fileID: 21300000, guid: 398528ae34062e44fa9a18880acf5dc1, type: 3}

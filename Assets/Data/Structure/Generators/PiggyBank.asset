@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
   DisplayName: Piggy Bank
   Description: "\u03F815s: +25\u03F0 + 25\u03F0 per \u03F2 on this machine<br>\u03F915s:
-    Press once to insert a coin <br>\u03F2: -1 \u03F7, increase production "
+    Press to Insert a coin <br>\u03F2: -1 \u03F7, increase production "
   structureIcon: {fileID: 21300000, guid: 3d7942bf544469342b4a156cab5c3090, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

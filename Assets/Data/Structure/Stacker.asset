@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95edc24e2b77ada46b4c053552cc8f16, type: 3}
   m_Name: Stacker
   m_EditorClassIdentifier: Assembly-CSharp::Structure
-  DisplayName: Stacker Module
+  DisplayName: Stacking Device
   Description: "\u03F4: When machine produces \u03F0, this machine produces 20\u03F0.
     If that machine is a Stacker Module, instead make 2x the amount of \u03F0 that
     machine made "

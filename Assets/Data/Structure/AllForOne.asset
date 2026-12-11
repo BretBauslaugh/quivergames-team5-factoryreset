@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95edc24e2b77ada46b4c053552cc8f16, type: 3}
   m_Name: AllForOne
   m_EditorClassIdentifier: Assembly-CSharp::Structure
-  DisplayName: All For One Module
+  DisplayName: Funnelling Apparatus
   Description: "\u03F3\u03F6\u03F5: 0.75x \u03F0 production <br><br>\u03F4:3x \u03F0
     production. Only active if machine has 4 adjacent machines "
   structureIcon: {fileID: 21300000, guid: 3c52b6d432a65ab449674e077051a20d, type: 3}

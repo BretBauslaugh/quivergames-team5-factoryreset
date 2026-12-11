@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95edc24e2b77ada46b4c053552cc8f16, type: 3}
   m_Name: BasicModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
-  DisplayName: Basic Button
-  Description: "\u03F910s: Press Button <br> \u03F2:+100\u03F0 "
+  DisplayName: Button Gizmo
+  Description: "\u03F910s: Turn the valve <br> \u03F2:+100\u03F0 "
   structureIcon: {fileID: 21300000, guid: 4fdab65196145b342af7bf3e95850c4e, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}

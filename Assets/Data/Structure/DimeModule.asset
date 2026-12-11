@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95edc24e2b77ada46b4c053552cc8f16, type: 3}
   m_Name: DimeModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
-  DisplayName: Dime Module
+  DisplayName: Can Replicator
   Description: "\u03F3\u03F4\u03F5\u03F6: Whenever a machine produces \u03F0, it
     produces an additional 10\u03F0 "
   structureIcon: {fileID: 21300000, guid: 692ec12c0b69f1b4cbc32474470cb6be, type: 3}

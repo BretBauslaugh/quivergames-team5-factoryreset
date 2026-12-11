@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95edc24e2b77ada46b4c053552cc8f16, type: 3}
   m_Name: StonksModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
-  DisplayName: Stonks Module
+  DisplayName: Stonks Viewer
   Description: "\u03F4: 1.1x \u03F0 production. <br>On machine \u03F2, increase production
     bonus by 0.1x. <br>On machine \u03F1, this machine EXPLODES "
   structureIcon: {fileID: 21300000, guid: 6766b78d76f74f44fb226f7826a126a4, type: 3}

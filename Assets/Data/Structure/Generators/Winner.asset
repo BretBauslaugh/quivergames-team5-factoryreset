@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 183a7dbc8cbf992408f4c117b0d6b523, type: 3}
   m_Name: Winner
   m_EditorClassIdentifier: Assembly-CSharp::Generators_SO
-  DisplayName: Winner Module
+  DisplayName: Luck Spreader
   Description: "\u03F820s: All adjacent machines become Lucky <br>Lucky: Next time
     they would make \u03F0, they make 3x that amount "
   structureIcon: {fileID: 21300000, guid: 2308b71f41aecb242a6c8a36f50f556b, type: 3}
