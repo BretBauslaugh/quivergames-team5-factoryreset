@@ -477,17 +477,6 @@
                 },
                 {
                     "name": "",
-                    "id": "7435ef9f-207e-4612-b282-50cfbe0f1d47",
-                    "path": "<Keyboard>/m",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "AddCoin",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "874cbf82-3a47-43f0-b6c6-caa0b53033da",
                     "path": "<Mouse>/rightButton",
                     "interactions": "",
