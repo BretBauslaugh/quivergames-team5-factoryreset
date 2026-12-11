@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95edc24e2b77ada46b4c053552cc8f16, type: 3}
   m_Name: PrestigeButton
   m_EditorClassIdentifier: Assembly-CSharp::Structure
-  DisplayName: Occult Contraption
+  DisplayName: Perfectionist Gadget
   Description: "\u03F912s: Fix within 3s <br> \u03F2: +300\u03F0. If 300 or more
     \u03F0 were produced this way, +1 \u03F7 <br>\u03F1: Permanently reduce this
     machine's \u03F0 production by 100\u03F0  "
