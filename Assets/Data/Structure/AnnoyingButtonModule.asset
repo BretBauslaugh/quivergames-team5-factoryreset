@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   DisplayName: Annoying Button
   Description: "\u03F94s: Fix within 2s <br>\u03F2:+75\u03F0"
-  structureIcon: {fileID: 21300000, guid: 585ce09dd16b30042a9b303766c850eb, type: 3}
+  structureIcon: {fileID: 21300000, guid: 66dbf1a871f12394391f4bc10f2466e3, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 4

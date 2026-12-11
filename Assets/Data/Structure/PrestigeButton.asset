@@ -16,7 +16,7 @@ MonoBehaviour:
   Description: "\u03F912s: Fix within 3s <br> \u03F2: +300\u03F0. If 300 or more
     \u03F0 were produced this way, +1 \u03F7 <br>\u03F1: Permanently reduce this
     machine's \u03F0 production by 100\u03F0  "
-  structureIcon: {fileID: 21300000, guid: 837456b3ba7f1fa4a9c0fa897dd349a3, type: 3}
+  structureIcon: {fileID: 21300000, guid: c2fe3a00d656a8f4bba06c7a2aad1d93, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
     Amount: 5
