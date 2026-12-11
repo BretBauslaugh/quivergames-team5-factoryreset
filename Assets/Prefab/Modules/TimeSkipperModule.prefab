@@ -63,7 +63,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e743b3810771ff46a50826f8e87d6fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeSkipper
-  _timeMuliplier: 0.25
+  _timeMuliplier: 0.66
 --- !u!65 &7212132265627222173
 BoxCollider:
   m_ObjectHideFlags: 0

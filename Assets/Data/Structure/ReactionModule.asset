@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95edc24e2b77ada46b4c053552cc8f16, type: 3}
   m_Name: ReactionModule
   m_EditorClassIdentifier: Assembly-CSharp::Structure
-  DisplayName: Reaction Button
-  Description: "\u03F95-12s: Press the button within 3s <br>\u03F2:+150\u03F0"
+  DisplayName: Reaction Tester
+  Description: "\u03F95-12s: Fix within 3s <br>\u03F2:+150\u03F0"
   structureIcon: {fileID: 21300000, guid: 2d749d51ec9aa3344808b7ab06e11269, type: 3}
   Cost:
   - Type: {fileID: 11400000, guid: 9d4940bdd39a24f418f8aec219a9b721, type: 2}
